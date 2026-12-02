@@ -6,7 +6,9 @@ A responsive, cinematic website concept built with plain HTML, CSS and JavaScrip
 - `index.html` — page structure and content
 - `styles.css` — responsive visual design
 - `script.js` — mobile navigation and sound controls
-- `assets/` — folder for authorized video, poster and audio files
+- `assets/triumph-hero.mp4` — supplied 1080p homepage film (upload this file into the folder)
+- `assets/triumph-original-cinematic-bgm.mp3` — original cinematic score (upload this file into the folder)
+- `assets/` — media assets and favicon
 
 ## Preview locally
 Open `index.html` in a browser. For best results, run a local static server or use GitHub Pages.
@@ -19,7 +21,7 @@ Open `index.html` in a browser. For best results, run a local static server or u
 5. Wait for GitHub Pages to publish and use the URL shown in Settings → Pages.
 
 ## Important media note
-This repository does not yet contain the actual promotional film, official logo files, motorcycle photography or music. Add assets you own or have permission to use in `assets/` using the filenames listed in `assets/README.md`.
+The homepage code is configured to loop `assets/triumph-hero.mp4` and play `assets/triumph-original-cinematic-bgm.mp3` after the visitor presses the sound button. Upload both supplied media files into `assets/` using those exact filenames. Add only footage and brand assets you have permission to publish.
 
 ## Concept status
 This is an independent design presentation and is not an official Triumph Motorcycles website or an endorsement by Triumph. Replace placeholder visuals and verify all commercial/product information and brand-asset permissions before launch.
