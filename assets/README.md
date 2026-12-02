@@ -1,13 +1,11 @@
 # Media assets to add
 
-Place your licensed/authorized media in this folder using these exact filenames:
+Upload the selected media into this folder using these exact filenames:
 
-- `triumph-hero.mp4` — wide cinematic hero footage. The page is already configured for autoplay, muted playback and seamless looping.
-- `hero-poster.jpg` — still frame shown while the hero video loads or if video playback is unavailable.
-- `original-cinematic-bgm.mp3` — original music you own or are licensed to use. The sound button starts playback after a visitor clicks it.
+- `triumph-hero.mp4` — the supplied 45.9-second, 1920×1080 Triumph promotional video. The homepage is configured for autoplay, muted playback and continuous looping.
+- `triumph-original-cinematic-bgm.mp3` — the original cinematic background score supplied separately. The sound button starts it after a visitor clicks.
+- `hero-poster.jpg` — optional still frame shown while the video loads.
 
-Recommended video export: MP4 (H.264), 1920×1080 or higher, 16:9, optimized for web. Keep the file reasonably compressed for mobile visitors.
+The video and music are separate assets. Keep the video muted by default because browsers block autoplay with sound; the sound button enables the music after a user gesture.
 
-The repository currently contains no supplied Triumph video, bike photography, logo artwork or music. The page therefore uses designed visual placeholders until authorized assets are added. Do not use copyrighted music or promotional footage without permission.
-
-The navigation and model links currently point to Triumph's public website as a temporary destination. Verify model availability and specifications before presenting this concept as a live official product catalogue.
+Only publish promotional footage, logos and music that you own or have permission to use. This is an independent concept presentation, not an official Triumph Motorcycles website.
