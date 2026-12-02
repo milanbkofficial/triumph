@@ -17,6 +17,8 @@ nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => 
   menuButton?.setAttribute("aria-expanded", "false");
 }));
 
+if (heroVideo) heroVideo.loop = true;
+if (audio) audio.loop = true;
 heroVideo?.addEventListener("canplay", () => heroVideo.classList.add("ready"));
 heroVideo?.addEventListener("error", () => heroVideo.classList.remove("ready"));
 
@@ -34,7 +36,7 @@ soundButton?.addEventListener("click", async () => {
       soundButton.innerHTML = 'SOUND ON <span>◖</span>';
     } catch (error) {
       soundButton.setAttribute("aria-pressed", "false");
-      soundButton.innerHTML = 'AUDIO NOT READY <span>◖</span>';
+      soundButton.innerHTML = 'BGM FILE MISSING <span>◖</span>';
     }
   } else {
     if (audio) audio.pause();
