@@ -191,13 +191,19 @@ engineSoundButton?.addEventListener("click", () => {
     if (film.paused) film.play().catch(() => {});
   });
 
+  // Let the poster and page UI paint before requesting the large film file.
   film.muted = true;
   film.playsInline = true;
+  film.preload = "metadata";
   const startFilm = () => film.play().catch(() => {
     if (sound) sound.textContent = "PRESS TO PLAY FILM";
   });
-  if (film.readyState >= 2) startFilm();
-  else film.addEventListener("canplay", startFilm, { once: true });
+  window.setTimeout(() => {
+    if (!overlay.isConnected || finished) return;
+    film.load();
+    if (film.readyState >= 3) startFilm();
+    else film.addEventListener("canplay", startFilm, { once: true });
+  }, 180);
 })();
 
  /* SECTION-TO-SECTION CINEMATIC NAVIGATION */
