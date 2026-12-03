@@ -650,3 +650,32 @@ h1 em{color:transparent;-webkit-text-stroke:1px rgba(218,222,226,.72);text-shado
 .bike-card:hover .bike-photo{transform:scale(1.055);filter:brightness(1) contrast(1.08) saturate(1.02)}
 .visual-roadster,.visual-modern,.visual-adventure{background:#080a0c}
 @media(prefers-reduced-motion:reduce){.bike-photo{transition:none}.bike-card:hover .bike-photo{transform:none}}
+
+
+/* COMPLETE MODEL RANGE — category cards and compact model directory */
+.intro-video-frame video{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.015);background:#030608}
+.bike-family-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.bike-family-card .bike-visual{display:block;height:clamp(170px,24vh,280px);border:1px solid rgba(255,255,255,.16)}
+.bike-family-card .bike-info{padding:13px 2px 12px}
+.bike-family-card .bike-info h3{font-size:clamp(20px,2.2vw,29px)}
+.bike-model-list{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 12px}
+.bike-model-list a{display:inline-flex;align-items:center;min-height:27px;padding:6px 9px;border:1px solid rgba(20,25,28,.18);background:rgba(255,255,255,.52);color:#282a2b;font-size:8px;line-height:1.25;font-weight:700;letter-spacing:.01em;transition:background .2s,color .2s,border-color .2s}
+.bike-model-list a:hover{background:#17191b;color:#fff;border-color:#17191b}
+.visual-sport{background:radial-gradient(ellipse at 50% 60%,#3b4249,#111 70%)}
+.visual-rocket{background:radial-gradient(ellipse at 50% 60%,#424242,#111 70%)}
+#sectionStage>.motorcycles{overflow-y:auto!important;justify-content:flex-start!important;scrollbar-width:thin;scrollbar-color:#a8a29a transparent}
+#sectionStage>.motorcycles .section-heading{flex-shrink:0}
+#sectionStage>.motorcycles .bike-family-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5vw,20px)}
+#sectionStage>.motorcycles .bike-family-card .bike-visual{height:clamp(125px,22vh,230px)}
+#sectionStage>.motorcycles .bike-model-list{gap:4px;padding-bottom:6px}
+#sectionStage>.motorcycles .bike-model-list a{font-size:7px;min-height:23px;padding:5px 7px}
+#sectionStage>.motorcycles .disclaimer{flex-shrink:0}
+@media(max-width:900px){
+  #sectionStage>.motorcycles .bike-family-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  #sectionStage>.motorcycles{padding:20px 7% 55px}
+  #sectionStage>.motorcycles .bike-family-grid{grid-template-columns:1fr;gap:14px}
+  #sectionStage>.motorcycles .bike-family-card .bike-visual{height:150px}
+  #sectionStage>.motorcycles .bike-model-list a{font-size:7px}
+}
