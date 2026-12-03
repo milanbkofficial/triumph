@@ -206,3 +206,34 @@ engineSoundButton?.addEventListener("click", () => {
     }
   }, 7000);
 })();
+
+/* SECTION-TO-SECTION CINEMATIC NAVIGATION */
+(() => {
+ const stage=document.querySelector("main"),agentSection=document.querySelector(".agent-section"),footer=document.querySelector(".footer");
+ if(!stage)return;
+ if(agentSection)stage.appendChild(agentSection);
+ if(footer)stage.appendChild(footer);
+ stage.id="sectionStage";
+ const panels=[...stage.querySelectorAll(":scope > section, :scope > footer")];
+ const titles=["HOME","OUR STORY","MOTORCYCLES","EXPERIENCE","RACING","OWNERS","TEST RIDE","AI CONCIERGE","FINISH"];
+ panels.forEach((p,i)=>{p.dataset.panelIndex=String(i);p.classList.toggle("is-active",i===0);p.setAttribute("aria-hidden",String(i!==0));});
+ let current=0,transitioning=false,touchY=0,touchX=0;
+ const flash=document.createElement("div");flash.className="section-transition-flash";document.body.appendChild(flash);
+ const controls=document.createElement("nav");controls.className="section-controls";controls.setAttribute("aria-label","Section navigation");
+ const label=document.createElement("span");label.className="section-controls-label";label.textContent="EXPLORE";controls.appendChild(label);
+ const dots=panels.map((p,i)=>{const b=document.createElement("button");b.className="section-dot";b.type="button";b.title=titles[i]||("SECTION "+(i+1));b.setAttribute("aria-label","Go to "+(titles[i]||("section "+(i+1))));b.setAttribute("aria-current",String(i===0));b.addEventListener("click",()=>go(i));controls.appendChild(b);return b;});
+ document.body.appendChild(controls);
+ const stepper=document.createElement("div");stepper.className="section-stepper";
+ const prev=document.createElement("button");prev.type="button";prev.setAttribute("aria-label","Previous section");prev.textContent="‹";
+ const count=document.createElement("span");count.className="section-stepper-count";
+ const next=document.createElement("button");next.type="button";next.setAttribute("aria-label","Next section");next.textContent="›";
+ stepper.append(prev,count,next);document.body.appendChild(stepper);
+ function updateUI(){count.textContent=String(current+1).padStart(2,"0")+" / "+String(panels.length).padStart(2,"0");prev.disabled=current===0;next.disabled=current===panels.length-1;dots.forEach((d,i)=>d.setAttribute("aria-current",String(i===current)));document.querySelectorAll(".main-nav a").forEach(a=>a.setAttribute("aria-current",a.hash==="#"+panels[current].id?"page":"false"));}
+ function go(index){if(index<0||index>=panels.length||index===current||transitioning)return;transitioning=true;const old=panels[current],target=panels[index];old.classList.remove("is-active");old.classList.add("is-exiting");old.setAttribute("aria-hidden","true");flash.classList.remove("is-running");void flash.offsetWidth;flash.classList.add("is-running");target.classList.add("is-active");target.setAttribute("aria-hidden","false");current=index;updateUI();if(target.id)history.replaceState(null,"","#"+target.id);setTimeout(()=>{old.classList.remove("is-exiting");flash.classList.remove("is-running");transitioning=false;},880);}
+ prev.addEventListener("click",()=>go(current-1));next.addEventListener("click",()=>go(current+1));
+ document.addEventListener("click",event=>{const link=event.target.closest('a[href^="#"]');if(!link)return;const id=link.getAttribute("href").slice(1);if(!id||id==="top"){event.preventDefault();go(0);return;}const idx=panels.findIndex(p=>p.id===id);if(idx>=0){event.preventDefault();go(idx);document.querySelector(".main-nav")?.classList.remove("open");document.querySelector(".menu-toggle")?.setAttribute("aria-expanded","false");}});
+ document.addEventListener("keydown",event=>{if(["INPUT","TEXTAREA"].includes(document.activeElement?.tagName))return;if(event.key==="ArrowDown"||event.key==="PageDown"){event.preventDefault();go(current+1);}if(event.key==="ArrowUp"||event.key==="PageUp"){event.preventDefault();go(current-1);}if(event.key==="Home"){event.preventDefault();go(0);}if(event.key==="End"){event.preventDefault();go(panels.length-1);}});
+ stage.addEventListener("touchstart",e=>{touchY=e.changedTouches[0].clientY;touchX=e.changedTouches[0].clientX;},{passive:true});
+ stage.addEventListener("touchend",e=>{const dy=e.changedTouches[0].clientY-touchY,dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dy)>55&&Math.abs(dy)>Math.abs(dx))go(current+(dy<0?1:-1));},{passive:true});
+ updateUI();
+})();
