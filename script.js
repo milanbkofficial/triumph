@@ -3,6 +3,8 @@ const nav = document.querySelector(".main-nav");
 const soundButton = document.getElementById("soundToggle");
 const audio = document.getElementById("siteAudio");
 const hero = document.querySelector(".hero");
+const heroLoopVideo = document.getElementById("heroLoopVideo");
+const rideAudioToggle = document.getElementById("rideAudioToggle");
 
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
@@ -19,6 +21,29 @@ nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => 
 }));
 
 if (audio) audio.loop = true;
+
+
+// Homepage motorcycle footage: seamless muted loop for autoplay compatibility.
+if (heroLoopVideo) {
+  heroLoopVideo.loop = true;
+  heroLoopVideo.muted = true;
+  heroLoopVideo.playsInline = true;
+  heroLoopVideo.addEventListener("canplay", () => heroLoopVideo.classList.add("ready"), { once: true });
+  const startHeroLoop = () => heroLoopVideo.play().catch(() => {});
+  startHeroLoop();
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") startHeroLoop();
+    else heroLoopVideo.pause();
+  });
+}
+rideAudioToggle?.addEventListener("click", () => {
+  if (!heroLoopVideo) return;
+  heroLoopVideo.muted = !heroLoopVideo.muted;
+  const on = !heroLoopVideo.muted;
+  rideAudioToggle.setAttribute("aria-pressed", String(on));
+  rideAudioToggle.innerHTML = on ? 'RIDE AUDIO ON <span>◖</span>' : 'RIDE AUDIO OFF <span>◖</span>';
+  if (on) heroLoopVideo.play().catch(() => {});
+});
 
 // The visual reveal must never depend on whether the browser allows audio.
 window.addEventListener("DOMContentLoaded", () => {
