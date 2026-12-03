@@ -23,21 +23,48 @@ nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => 
 if (audio) audio.loop = true;
 
 
-// Homepage motorcycle footage: keep the loop stopped behind the cinematic opening.
+// Homepage motorcycle footage: preload during the intro, then start once the video has buffered.
+let heroStartRequested = false;
+let heroPlaybackStarted = false;
+
+function startHeroLoop() {
+  if (!heroLoopVideo || document.getElementById("cinematicIntro")) return;
+  if (document.visibilityState !== "visible") return;
+  if (!heroLoopVideo.paused && !heroLoopVideo.ended) return;
+
+  // Wait for enough media data before requesting playback. This avoids repeated
+  // play() calls while the browser is still buffering the large MP4.
+  if (heroLoopVideo.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) {
+    if (!heroStartRequested) {
+      heroStartRequested = true;
+      heroLoopVideo.addEventListener("canplay", () => {
+        heroStartRequested = false;
+        heroLoopVideo.classList.add("ready");
+        startHeroLoop();
+      }, { once: true });
+    }
+    return;
+  }
+
+  heroLoopVideo.play().then(() => {
+    heroPlaybackStarted = true;
+  }).catch(error => {
+    console.warn("Triumph hero video playback was blocked:", error);
+  });
+}
+
 if (heroLoopVideo) {
   heroLoopVideo.loop = true;
   heroLoopVideo.muted = true;
   heroLoopVideo.playsInline = true;
-  heroLoopVideo.preload = "none";
+  heroLoopVideo.preload = "auto";
   heroLoopVideo.addEventListener("canplay", () => heroLoopVideo.classList.add("ready"), { once: true });
-  const startHeroLoop = () => {
-    if (document.getElementById("cinematicIntro")) return;
-    heroLoopVideo.play().catch(() => {});
-  };
-  startHeroLoop();
+  // Begin fetching the hero clip behind the opening film, so playback is not
+  // triggered against an empty buffer when the intro closes.
+  heroLoopVideo.load();
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") startHeroLoop();
-    else heroLoopVideo.pause();
+    if (document.visibilityState === "visible" && heroPlaybackStarted) startHeroLoop();
+    else if (document.visibilityState !== "visible") heroLoopVideo.pause();
   });
 }
 rideAudioToggle?.addEventListener("click", () => {
@@ -46,7 +73,7 @@ rideAudioToggle?.addEventListener("click", () => {
   const on = !heroLoopVideo.muted;
   rideAudioToggle.setAttribute("aria-pressed", String(on));
   rideAudioToggle.innerHTML = on ? 'RIDE AUDIO ON <span>◖</span>' : 'RIDE AUDIO OFF <span>◖</span>';
-  if (on) heroLoopVideo.play().catch(() => {});
+  if (on) startHeroLoop();
 });
 
 // The visual reveal must never depend on whether the browser allows audio.
@@ -177,7 +204,7 @@ engineSoundButton?.addEventListener("click", () => {
     overlay.classList.add("is-leaving");
     window.setTimeout(() => {
       overlay.remove();
-      heroLoopVideo?.play().catch(() => {});
+      startHeroLoop();
     }, 950);
   };
 
