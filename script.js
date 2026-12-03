@@ -208,7 +208,7 @@ engineSoundButton?.addEventListener("click", () => {
  if(footer)stage.appendChild(footer);
  stage.id="sectionStage";
  const panels=[...stage.querySelectorAll(":scope > section, :scope > footer")];
- const titles=["HOME","OUR STORY","MOTORCYCLES","EXPERIENCE","RACING","OWNERS","TEST RIDE","AI CONCIERGE","FINISH"];
+ const titleById={story:"OUR STORY",motorcycles:"MOTORCYCLES",accessories:"ACCESSORIES",configure:"CONFIGURE",clothing:"CLOTHING",experience:"EXPERIENCE",discover:"DISCOVER",racing:"RACING",owners:"OWNERS",book:"TEST RIDE",agent:"AI CONCIERGE"}; const titles=panels.map((p,i)=>titleById[p.id]||(i===0?"HOME":i===panels.length-1?"FINISH":"SECTION "+(i+1)));
  panels.forEach((p,i)=>{p.dataset.panelIndex=String(i);p.classList.toggle("is-active",i===0);p.setAttribute("aria-hidden",String(i!==0));});
  let current=0,transitioning=false,touchY=0,touchX=0;
  const flash=document.createElement("div");flash.className="section-transition-flash";document.body.appendChild(flash);
