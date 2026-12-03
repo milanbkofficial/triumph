@@ -156,17 +156,27 @@ engineSoundButton?.addEventListener("click", () => {
 });
 
 
-// CINEMATIC LOGO INTRO — no embedded video player or YouTube controls.
+// RESTORED ORIGINAL CINEMATIC OPENING FILM — autoplay muted, with optional sound.
 (() => {
  const overlay=document.getElementById("cinematicIntro");
  const enter=document.getElementById("introEnter");
+ const sound=document.getElementById("introSound");
+ const player=document.getElementById("triumphIntroPlayer");
  if(!overlay)return;
+ const command=(func)=>player?.contentWindow?.postMessage(JSON.stringify({event:"command",func,args:[]}),"*");
  const close=()=>{
   if(overlay.classList.contains("is-leaving"))return;
   overlay.classList.add("is-leaving");
+  command("pauseVideo");
   window.setTimeout(()=>overlay.remove(),1000);
  };
  enter?.addEventListener("click",close);
+ sound?.addEventListener("click",()=>{
+  const enabled=sound.getAttribute("aria-pressed")!=="true";
+  command(enabled?"unMute":"mute");
+  sound.setAttribute("aria-pressed",String(enabled));
+  sound.textContent=enabled?"VIDEO SOUND ON":"VIDEO SOUND OFF";
+ });
  if(sessionStorage.getItem("triumphIntroSeen")==="1"){overlay.remove();return;}
  sessionStorage.setItem("triumphIntroSeen","1");
 })();
