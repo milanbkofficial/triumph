@@ -16,7 +16,7 @@
   <div class="announcement">FOR THOSE WHO KNOW THE DIFFERENCE <span>—</span> EXPLORE THE TRIUMPH EXPERIENCE</div>
   <header class="site-header" id="top">
     <a class="brand" href="#top" aria-label="Triumph home">
-      <span class="brand-mark">T</span><span class="brand-name">TRIUMPH</span>
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 12h34L24 36 7 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 18h20M18 24h12M21 30h6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 7h40" stroke="#d72d3b" stroke-width="1.5"/></svg></span><span class="brand-lockup"><span class="brand-name">TRIUMPH</span><span class="brand-sub">MOTORCYCLES · EST. 1902</span></span>
     </a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><i></i><i></i></button>
     <nav class="main-nav" aria-label="Main navigation">
@@ -25,6 +25,7 @@
       <a href="#experience">EXPERIENCE</a>
       <a href="#racing">RACING</a>
       <a href="#owners">OWNERS</a>
+      <a href="#agent">AI CONCIERGE</a>
     </nav>
     <a class="header-cta" href="#book">BOOK A TEST RIDE <span>↗</span></a>
   </header>
@@ -33,6 +34,8 @@
     <section class="hero" aria-label="Triumph cinematic introduction">
       <div class="reveal-scene" aria-label="Cinematic Triumph Street Triple 798 RS reveal">
         <div class="reveal-backlight"></div>
+        <div class="hero-grid"></div><div class="hero-scan"></div>
+        <div class="hero-hud"><span>TRIUMPH / PERFORMANCE SYSTEM</span><span>STREET TRIPLE 798 RS <i>● LIVE REVEAL</i></span></div>
         <div class="reveal-smoke reveal-smoke-one"></div>
         <div class="reveal-smoke reveal-smoke-two"></div>
         <div class="reveal-smoke reveal-smoke-three"></div>
@@ -53,10 +56,11 @@
         </div>
       </div>
       <div class="hero-bottom"><span>01 / 04</span><span class="scroll-note">SCROLL TO EXPLORE <b>↓</b></span><span>MADE TO MOVE YOU</span></div>
-      <div class="hero-media-note">CINEMATIC FILM · LOOPING HERO EXPERIENCE</div>
+      <div class="hero-media-note">IMMERSIVE MOTORCYCLE EXPERIENCE · 01</div>
+      <div class="hero-side-index">T / 1902<br><span>ENGINEERED FOR THE EXTRAORDINARY</span></div>
     </section>
 
-    <section class="intro section-pad" id="story">
+    <section class="intro section-pad reveal-on-scroll" id="story">
       <div class="section-kicker">01 — THE TRIUMPH SPIRIT</div>
       <div class="intro-grid">
         <h2>BUILT ON<br><span>CHARACTER.</span></h2>
@@ -64,7 +68,7 @@
       </div>
     </section>
 
-    <section class="motorcycles section-pad" id="motorcycles">
+    <section class="motorcycles section-pad reveal-on-scroll" id="motorcycles">
       <div class="section-heading"><div><div class="section-kicker">02 — FIND YOUR TRIUMPH</div><h2>CHOOSE YOUR<br><span>ADVENTURE.</span></h2></div><a class="under-link" href="https://www.triumphmotorcycles.in/" target="_blank" rel="noreferrer">OFFICIAL MODEL RANGE <span>↗</span></a></div>
       <div class="bike-grid">
         <article class="bike-card bike-card-large">
@@ -83,17 +87,17 @@
       <p class="disclaimer">Concept presentation only. Model names are used for navigation; confirm current India availability, variants and specifications on Triumph's official website.</p>
     </section>
 
-    <section class="feature-band" id="experience">
+    <section class="feature-band reveal-on-scroll" id="experience">
       <div class="feature-image"><div class="feature-orbit"></div><span>CRAFTED FOR THE<br>FEELING OF FREEDOM.</span></div>
       <div class="feature-copy"><div class="section-kicker">03 — BEHIND EVERY DETAIL</div><h2>MORE THAN<br>A MACHINE.</h2><p>Every line, component and control has a purpose. Discover the design thinking, technology and attention to detail that shape the ride.</p><a class="button button-outline" href="https://www.triumphmotorcycles.in/" target="_blank" rel="noreferrer">DISCOVER TRIUMPH <b>↗</b></a></div>
     </section>
 
-    <section class="racing section-pad" id="racing">
+    <section class="racing section-pad reveal-on-scroll" id="racing">
       <div class="racing-copy"><div class="section-kicker">04 — THE COMPETITIVE EDGE</div><h2>BUILT TO RACE.<br><span>BORN TO PUSH.</span></h2><p>Competition is a proving ground for focus, precision and performance. Step into the world of Triumph racing.</p><a class="under-link" href="https://www.triumphmotorcycles.in/" target="_blank" rel="noreferrer">EXPLORE RACING <span>↗</span></a></div>
       <div class="racing-visual"><div class="racing-number">765</div><div class="racing-caption">PERFORMANCE<br>WITHOUT COMPROMISE</div></div>
     </section>
 
-    <section class="owners section-pad" id="owners">
+    <section class="owners section-pad reveal-on-scroll" id="owners">
       <div class="section-heading"><div><div class="section-kicker">05 — YOUR NEXT CHAPTER</div><h2>MAKE IT<br><span>YOURS.</span></h2></div><p class="owners-lead">The ride is only the beginning. Find your dealer, explore accessories and clothing, or plan your first ride with Triumph.</p></div>
       <div class="owner-links">
         <a href="https://www.triumphmotorcycles.in/" target="_blank" rel="noreferrer"><span>01</span><b>ACCESSORIES</b><i>↗</i></a>
@@ -108,12 +112,18 @@
     </section>
   </main>
 
+  <section class="agent-section" id="agent">
+    <div class="agent-orbit"></div><div class="agent-copy"><div class="section-kicker">06 — YOUR DIGITAL TRIUMPH GUIDE</div><p class="agent-kicker">TRIUMPH INTELLIGENCE / 01</p><h2>MEET YOUR<br><span>RIDE GUIDE.</span></h2><p>Explore the Triumph range, discover key features and find your next step. Your digital concierge is ready.</p><button class="agent-open-inline" id="agentOpenInline" type="button">OPEN AI CONCIERGE <b>↗</b></button></div><div class="agent-visual"><div class="agent-core"><span>T</span></div><div class="agent-ring ring-one"></div><div class="agent-ring ring-two"></div><div class="agent-data data-one">SYSTEM ONLINE<br><b>TRIUMPH / AI</b></div><div class="agent-data data-two">RIDE INTELLIGENCE<br><b>READY</b></div></div>
+  </section>
+
   <footer class="footer">
-    <a class="brand footer-brand" href="#top"><span class="brand-mark">T</span><span class="brand-name">TRIUMPH</span></a>
+    <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 12h34L24 36 7 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 18h20M18 24h12M21 30h6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 7h40" stroke="#d72d3b" stroke-width="1.5"/></svg></span><span class="brand-lockup"><span class="brand-name">TRIUMPH</span><span class="brand-sub">MOTORCYCLES · EST. 1902</span></span></a>
     <div class="footer-note">FOR THE RIDE. FOR THE ROAD. FOR THE FEELING.</div>
     <div class="footer-bottom"><span>© <span id="year"></span> CONCEPT WEBSITE PRESENTATION</span><span>UNOFFICIAL DESIGN CONCEPT · NOT AFFILIATED WITH TRIUMPH MOTORCYCLES</span><a href="#top">BACK TO TOP ↑</a></div>
   </footer>
-  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">SOUND OFF <span>◖</span></button>
+  <div class="sound-dock"><button class="engine-toggle" id="engineSoundButton" type="button" disabled title="Add an approved Triumph engine recording to enable this control">ENGINE SOUND <span>FILE REQUIRED</span></button><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">BGM OFF <span>◖</span></button></div>
+  <button class="agent-fab" id="agentFab" type="button" aria-label="Open Triumph AI concierge"><span class="agent-fab-pulse"></span><b>AI</b><small>AGENT</small></button>
+  <aside class="agent-panel" id="agentPanel" aria-label="Triumph AI concierge" aria-hidden="true"><div class="agent-panel-head"><div><span class="agent-status-dot"></span><strong>TRIUMPH AI</strong><small>DIGITAL CONCIERGE</small></div><button id="agentClose" type="button" aria-label="Close assistant">×</button></div><div class="agent-chat" id="agentChat"><div class="agent-message agent-bot">Welcome to Triumph Intelligence. Ask me about motorcycle families, features, the Triumph experience or how to find official model information.</div><div class="agent-suggestions"><button type="button" data-prompt="Tell me about the Street Triple">Street Triple</button><button type="button" data-prompt="What is the Tiger range?">Tiger range</button><button type="button" data-prompt="How do I book a test ride?">Book a test ride</button></div></div><form class="agent-input-row" id="agentForm"><input id="agentInput" type="text" placeholder="Ask your Triumph guide..." autocomplete="off" aria-label="Ask your Triumph guide"><button type="submit" aria-label="Send message">↗</button></form><p class="agent-disclaimer">AI concept assistant · Verify specifications with Triumph India.</p></aside>
   <audio id="siteAudio" loop preload="metadata"><source src="assets/Triumph-Reveal-BGM%20(1).mp3" type="audio/mpeg"></audio>
   <script src="script.js"></script>
 </body>
