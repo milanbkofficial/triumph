@@ -679,3 +679,70 @@ h1 em{color:transparent;-webkit-text-stroke:1px rgba(218,222,226,.72);text-shado
   #sectionStage>.motorcycles .bike-family-card .bike-visual{height:150px}
   #sectionStage>.motorcycles .bike-model-list a{font-size:7px}
 }
+
+
+/* EXPANDED TRIUMPH SITE AREAS — Accessories, Configure, Clothing, Discover */
+.main-nav{gap:clamp(9px,1.35vw,20px)}
+.main-nav a{white-space:nowrap;font-size:clamp(7px,.62vw,9px);letter-spacing:.11em}
+.portal-section{background:#e9e6e0;color:#111;overflow:hidden}
+.portal-section:nth-of-type(even){background:#f4f1ec}
+.portal-section .section-kicker{color:#6d6a64}
+.portal-section .section-heading h2{font-size:clamp(52px,7vw,94px)}
+.portal-intro{max-width:700px;color:#575650;font-size:13px;line-height:1.85;margin:-22px 0 28px}
+.portal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.portal-card{min-height:210px;padding:22px 18px;background:#111416;color:#f4f1ec;display:flex;flex-direction:column;align-items:flex-start;position:relative;overflow:hidden;transition:transform .3s,background .3s}
+.portal-card:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(210,36,48,.16),transparent 58%);pointer-events:none}
+.portal-card:hover{transform:translateY(-5px);background:#24282b}
+.portal-index{font-size:7px;letter-spacing:.18em;color:#e34a55;font-weight:800}
+.portal-card b{font-family:var(--display);font-size:clamp(20px,2vw,29px);line-height:.98;margin-top:28px;letter-spacing:.035em;position:relative}
+.portal-card p{font-size:10px;line-height:1.7;color:#bdbab4;margin:12px 0 18px;position:relative}
+.portal-card i{font-style:normal;font-size:7px;letter-spacing:.12em;font-weight:800;margin-top:auto;color:#fff;position:relative}
+.portal-section .disclaimer{margin-top:18px}
+.configure-section{background:#101315;color:#f4f1ec}
+.configure-section .section-kicker{color:#b7b5b0}
+.configure-section .section-heading h2 span{color:#8b9296}
+.configure-section .portal-intro{color:#b8b9b7}
+.configure-feature{display:grid;grid-template-columns:.7fr 1.3fr;gap:28px;align-items:center;padding:clamp(24px,4vw,52px);background:linear-gradient(115deg,#202629,#080a0c);border:1px solid rgba(255,255,255,.16);position:relative;overflow:hidden}
+.configure-number{font:800 clamp(54px,10vw,130px)/.8 var(--display);color:rgba(255,255,255,.13);letter-spacing:-.04em}
+.configure-feature h3{font:800 clamp(30px,4vw,52px)/.9 var(--display);margin:15px 0}
+.configure-feature p{max-width:540px;color:#b7b8b6;font-size:11px;line-height:1.8}
+.configure-feature .button{margin-top:8px}
+.configure-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.configure-links a{padding:11px 14px;border:1px solid rgba(255,255,255,.3);font-size:8px;letter-spacing:.12em;font-weight:800}
+.configure-links a:hover{background:#e9e6e0;color:#111}
+.tech-strip{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding:18px 0;border-top:1px solid #c8c4bc;margin-top:25px}
+.tech-strip span{font-size:7px;letter-spacing:.18em;color:#777;font-weight:800}
+.tech-strip b{font-size:8px;letter-spacing:.1em}
+.discover-section{background:#121619;color:#f4f1ec}
+.discover-section .section-kicker{color:#b4b9bb}
+.discover-section .section-heading h2 span{color:#899196}
+.discover-section .portal-intro{color:#bdc0c0}
+.discover-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.discover-grid .portal-card{min-height:185px;background:#202629;border:1px solid rgba(255,255,255,.08)}
+.discover-grid .portal-card:hover{background:#2b3236}
+#sectionStage>.portal-section{overflow-y:auto!important;justify-content:flex-start!important;scrollbar-width:thin;scrollbar-color:#9e9b94 transparent}
+#sectionStage>.portal-section .section-heading{flex-shrink:0}
+#sectionStage>.portal-section .portal-grid{flex-shrink:0}
+#sectionStage>.portal-section .portal-card{min-height:clamp(120px,17vh,190px);padding:16px 14px}
+#sectionStage>.portal-section .portal-card b{margin-top:18px}
+#sectionStage>.portal-section .portal-card p{font-size:9px;margin:8px 0 12px}
+#sectionStage>.portal-section .portal-intro{font-size:11px;margin:-10px 0 18px}
+#sectionStage>.configure-section .configure-feature{padding:22px}
+#sectionStage>.owners .owner-links a{padding:clamp(8px,1.25vh,15px) 4px}
+#sectionStage>.owners .owner-links b{font-size:clamp(17px,2vw,25px)}
+@media(max-width:1000px){
+ .main-nav{gap:8px}.main-nav a{font-size:6px;letter-spacing:.06em}
+ .portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #sectionStage>.portal-section .portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .main-nav{gap:18px}.main-nav a{font-size:10px;letter-spacing:.1em}
+ .portal-section .section-heading h2{font-size:clamp(43px,12vw,68px)}
+ .portal-intro{font-size:11px;margin:-8px 0 18px}
+ .portal-grid,#sectionStage>.portal-section .portal-grid,.discover-grid{grid-template-columns:1fr}
+ #sectionStage>.portal-section{padding:24px 7% 58px}
+ #sectionStage>.portal-section .portal-card{min-height:125px}
+ .configure-feature{grid-template-columns:1fr;gap:16px}
+ .configure-number{font-size:54px}
+ .tech-strip{gap:10px}
+}
