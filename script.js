@@ -199,7 +199,7 @@ engineSoundButton?.addEventListener("click", () => {
   // Buffer the opening film before playback to reduce stutter and audio/video mismatch.
   film.muted = true;
   film.playsInline = true;
-  film.preload = "auto";
+  film.preload = "metadata";
   const startFilm = () => {
     if (!overlay.isConnected || finished) return;
     film.play().catch(() => {
