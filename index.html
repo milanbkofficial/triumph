@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <section class="cinematic-intro" id="cinematicIntro" aria-label="Triumph cinematic brand introduction">
-    <div class="intro-video-frame"><iframe id="triumphIntroPlayer" src="https://www.youtube-nocookie.com/embed/xKRBQMzZz0I?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&playsinline=1&loop=1&playlist=xKRBQMzZz0I&enablejsapi=1&iv_load_policy=3&disablekb=1&fs=0" title="Triumph cinematic opening film" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <section class="cinematic-intro" id="cinematicIntro" aria-label="Triumph cinematic opening">
+    <div class="intro-video-frame"><iframe id="triumphIntroPlayer" src="https://www.youtube-nocookie.com/embed/xKRBQMzZz0I?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&playsinline=1&enablejsapi=1&iv_load_policy=3&disablekb=1&fs=0" title="Triumph cinematic opening film" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     <div class="intro-vignette"></div>
     <div class="intro-interface">
       <div class="intro-topline"><span>TRIUMPH MOTORCYCLES</span><span>EST. 1902 · THE RIDE IS EVERYTHING</span></div>
@@ -24,10 +24,15 @@
         <p class="intro-subtitle">ENGINEERED TO EXHILARATE</p>
       </div>
       <div class="intro-controls">
-        <button class="intro-enter" id="introEnter" type="button">ENTER WEBSITE <span>↗</span></button>
-        <button class="intro-sound" id="introSound" type="button" aria-pressed="false">ENABLE VIDEO SOUND</button>
+        <button class="intro-enter" id="introEnter" type="button">SKIP INTRO <span>↗</span></button>
+        <button class="intro-sound" id="introSound" type="button" aria-pressed="false">ENABLE FILM SOUND</button>
       </div>
-      <div class="intro-bottomline"><span>TRIUMPH FILM EXPERIENCE</span><span>01 / TRIUMPH EXPERIENCE</span></div>
+      <div class="intro-bottomline"><span>THE TRIUMPH FILM EXPERIENCE</span><span>01 / TRIUMPH EXPERIENCE</span></div>
+    </div>
+    <div class="intro-brand-reveal" id="introBrandReveal" aria-hidden="true">
+      <img src="assets/triumph-emblem.webp" alt="">
+      <span>TRIUMPH</span>
+      <small>MOTORCYCLES · EST. 1902</small>
     </div>
   </section>
   <div class="announcement">FOR THOSE WHO KNOW THE DIFFERENCE <span>—</span> EXPLORE THE TRIUMPH EXPERIENCE</div>
