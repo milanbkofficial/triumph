@@ -49,6 +49,7 @@
 
   <main>
     <section class="hero" aria-label="Triumph cinematic introduction">
+      <video class="hero-video" id="heroLoopVideo" autoplay muted loop playsinline preload="metadata" poster="assets/favicon.svg" aria-label="Triumph motorcycle cinematic loop"><source src="assets/triumph-home-loop.mp4" type="video/mp4"></video>
       <div class="reveal-scene" aria-label="Cinematic Triumph Street Triple 798 RS reveal">
         <div class="reveal-backlight"></div>
         <div class="hero-grid"></div><div class="hero-scan"></div>
@@ -138,7 +139,7 @@
     <div class="footer-note">FOR THE RIDE. FOR THE ROAD. FOR THE FEELING.</div>
     <div class="footer-bottom"><span>© <span id="year"></span> CONCEPT WEBSITE PRESENTATION</span><span>UNOFFICIAL DESIGN CONCEPT · NOT AFFILIATED WITH TRIUMPH MOTORCYCLES</span><a href="#top">BACK TO TOP ↑</a></div>
   </footer>
-  <div class="sound-dock"><button class="engine-toggle" id="engineSoundButton" type="button" disabled title="Add an approved Triumph engine recording to enable this control">ENGINE SOUND <span>FILE REQUIRED</span></button><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">BGM OFF <span>◖</span></button></div>
+  <div class="sound-dock"><button class="ride-audio-toggle" id="rideAudioToggle" type="button" aria-pressed="false">RIDE AUDIO OFF <span>◖</span></button><button class="engine-toggle" id="engineSoundButton" type="button" disabled title="Add an approved Triumph engine recording to enable this control">ENGINE SOUND <span>FILE REQUIRED</span></button><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">BGM OFF <span>◖</span></button></div>
   <button class="agent-fab" id="agentFab" type="button" aria-label="Open Triumph AI concierge"><span class="agent-fab-pulse"></span><b>AI</b><small>AGENT</small></button>
   <aside class="agent-panel" id="agentPanel" aria-label="Triumph AI concierge" aria-hidden="true"><div class="agent-panel-head"><div><span class="agent-status-dot"></span><strong>TRIUMPH AI</strong><small>DIGITAL CONCIERGE</small></div><button id="agentClose" type="button" aria-label="Close assistant">×</button></div><div class="agent-chat" id="agentChat"><div class="agent-message agent-bot">Welcome to Triumph Intelligence. Ask me about motorcycle families, features, the Triumph experience or how to find official model information.</div><div class="agent-suggestions"><button type="button" data-prompt="Tell me about the Street Triple">Street Triple</button><button type="button" data-prompt="What is the Tiger range?">Tiger range</button><button type="button" data-prompt="How do I book a test ride?">Book a test ride</button></div></div><form class="agent-input-row" id="agentForm"><input id="agentInput" type="text" placeholder="Ask your Triumph guide..." autocomplete="off" aria-label="Ask your Triumph guide"><button type="submit" aria-label="Send message">↗</button></form><p class="agent-disclaimer">AI concept assistant · Verify specifications with Triumph India.</p></aside>
   <audio id="siteAudio" loop preload="metadata"><source src="assets/Triumph-Reveal-BGM%20(1).mp3" type="audio/mpeg"></audio>
