@@ -819,3 +819,25 @@ h1 em{color:transparent;-webkit-text-stroke:1px rgba(218,222,226,.72);text-shado
 @media(max-width:650px){
   .intro-video-frame video{object-fit:cover;object-position:center}
 }
+
+
+/* PERFORMANCE PASS — reduce GPU load while preserving the reveal */
+.reveal-smoke{
+  filter:blur(12px) !important;
+  will-change:opacity,transform;
+}
+.reveal-smoke-four,.reveal-smoke-five,.reveal-smoke-six,.reveal-smoke-seven{
+  display:none !important;
+}
+.reveal-smoke-two,.reveal-smoke-three{filter:blur(16px) !important}
+.reveal-backlight{filter:blur(6px)}
+.site-header{backdrop-filter:none !important}
+.hero-video{will-change:opacity}
+@media(max-width:800px){
+  .reveal-smoke{filter:blur(8px) !important}
+  .reveal-smoke-two,.reveal-smoke-three{filter:blur(10px) !important}
+  .reveal-backlight{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal-smoke,.reveal-backlight,.reveal-bike-wrap,.reveal-model,.reveal-floor{animation:none !important;transition:none !important}
+}
