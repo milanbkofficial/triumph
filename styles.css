@@ -424,3 +424,106 @@ h1 em{-webkit-text-stroke:1px rgba(218,235,244,.8);text-shadow:0 0 30px rgba(140
 .ride-audio-toggle span{color:#ed4653;margin-left:7px}
 .ride-audio-toggle[aria-pressed=true]{border-color:#e32b3b;box-shadow:0 0 20px rgba(227,43,59,.15)}
 @media(max-width:650px){.sound-dock{left:10px;right:10px;justify-content:flex-end;flex-wrap:wrap}.ride-audio-toggle{padding:11px 9px;font-size:6px}}
+
+/* IMMERSIVE FULL-SCREEN SECTION NAVIGATION */
+html,body{height:100%;overflow:hidden}body{overflow:hidden}
+.announcement{position:fixed;top:0;left:0;right:0;z-index:40;height:28px}
+.site-header{position:fixed!important;top:28px;left:0;right:0;height:88px;z-index:40}
+main#sectionStage{position:fixed;top:116px;left:0;right:0;bottom:0;height:auto;margin:0;overflow:hidden;isolation:isolate;background:#05080b}
+#sectionStage>.hero,#sectionStage>.intro,#sectionStage>.motorcycles,#sectionStage>.feature-band,#sectionStage>.racing,#sectionStage>.owners,#sectionStage>.test-ride,#sectionStage>.agent-section,#sectionStage>.footer{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;margin:0;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;transform:translate3d(5%,0,0) scale(.985);transition:opacity .65s ease,transform .85s cubic-bezier(.18,.72,.18,1),visibility .65s}
+#sectionStage>.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:translate3d(0,0,0) scale(1);z-index:2}
+#sectionStage>.is-exiting{opacity:0;transform:translate3d(-4%,0,0) scale(.985);z-index:1}
+#sectionStage>.section-pad{padding:clamp(24px,5vh,64px) clamp(28px,8vw,120px);display:flex;flex-direction:column;justify-content:center}
+#sectionStage>.hero{height:100%;min-height:0}
+#sectionStage>.feature-band{min-height:0;grid-template-columns:1.05fr .95fr}
+#sectionStage>.feature-band .feature-image{min-height:0;height:100%}
+#sectionStage>.feature-band .feature-copy{padding:clamp(28px,5vw,76px)}
+#sectionStage>.racing{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:clamp(28px,6vh,75px) clamp(28px,8vw,120px)}
+#sectionStage>.racing .racing-visual{height:min(62vh,520px)}
+#sectionStage>.owners .section-heading{margin-bottom:clamp(20px,4vh,48px)}
+#sectionStage>.owners .owner-links a{padding:clamp(12px,2vh,22px) 4px}
+#sectionStage>.test-ride{min-height:0;padding:clamp(28px,7vh,80px) clamp(28px,9vw,130px)}
+#sectionStage>.agent-section{min-height:0;padding:clamp(24px,5vh,60px) clamp(28px,8vw,120px)}
+#sectionStage>.footer{padding:clamp(28px,6vh,72px) clamp(28px,6vw,90px) 22px;display:flex;flex-direction:column;justify-content:center}
+#sectionStage>.footer .footer-note{padding-bottom:clamp(22px,5vh,55px)}
+#sectionStage .reveal-on-scroll{opacity:1;transform:none}
+#sectionStage>.intro .intro-grid{margin-top:clamp(22px,4vh,52px)}
+#sectionStage>.motorcycles .section-heading{margin-bottom:clamp(18px,3vh,38px)}
+#sectionStage>.motorcycles .bike-visual,#sectionStage>.motorcycles .bike-card-large .bike-visual{height:clamp(145px,31vh,330px)}
+#sectionStage>.motorcycles .bike-info{padding:13px 2px 16px}
+#sectionStage>.motorcycles .disclaimer{margin-top:12px}
+.section-transition-flash{position:fixed;inset:28px 0 0;z-index:60;pointer-events:none;opacity:0;visibility:hidden;background:linear-gradient(110deg,transparent 22%,rgba(224,35,53,.08) 38%,rgba(238,245,248,.2) 49%,rgba(218,35,52,.28) 51%,transparent 70%);transform:translateX(-120%) skewX(-12deg)}
+.section-transition-flash.is-running{visibility:visible;opacity:1;animation:sectionEnergySweep .82s cubic-bezier(.6,0,.25,1) both}
+@keyframes sectionEnergySweep{0%{transform:translateX(-120%) skewX(-12deg);opacity:0}25%{opacity:1}100%{transform:translateX(120%) skewX(-12deg);opacity:0}}
+.section-controls{position:fixed;z-index:45;right:clamp(14px,2.5vw,34px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 9px;background:rgba(5,10,14,.48);border:1px solid rgba(200,225,235,.13);backdrop-filter:blur(14px)}
+.section-dot{width:7px;height:7px;border:1px solid rgba(225,238,244,.65);border-radius:50%;background:transparent;padding:0;cursor:pointer;transition:.25s}
+.section-dot[aria-current=true]{height:23px;border-radius:8px;background:#e32b3b;border-color:#e32b3b;box-shadow:0 0 15px rgba(227,43,59,.5)}
+.section-controls-label{writing-mode:vertical-rl;font:700 6px var(--body);letter-spacing:.2em;color:#91a2ab;margin:4px 0}
+.section-stepper{position:fixed;z-index:45;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:8px 13px;background:rgba(5,10,14,.72);border:1px solid rgba(200,225,235,.18);backdrop-filter:blur(14px);color:#eaf1f4;font:700 7px var(--body);letter-spacing:.2em}
+.section-stepper button{border:0;background:none;color:#fff;font-size:16px;cursor:pointer;padding:2px 7px}
+.section-stepper button:disabled{opacity:.3;cursor:default}
+.section-stepper-count{min-width:40px;text-align:center;color:#e44a57}
+.main-nav a[aria-current=page]{color:#fff;text-shadow:0 0 14px rgba(227,43,59,.65)}
+.sound-dock{z-index:50}.agent-fab{z-index:50}.agent-panel{z-index:51}
+@media(max-width:900px){
+ .site-header{padding-inline:4%}.main-nav{gap:10px}.main-nav a{font-size:6px}
+ #sectionStage>.section-pad{padding:24px 6%}
+ #sectionStage>.motorcycles .bike-visual,#sectionStage>.motorcycles .bike-card-large .bike-visual{height:clamp(130px,25vh,240px)}
+ #sectionStage>.agent-section{grid-template-columns:1fr 1fr}
+}
+@media(max-width:650px){
+ .announcement{height:26px;font-size:6px}.site-header{top:26px;height:74px;padding-inline:5%}main#sectionStage{top:100px}
+ #sectionStage>.hero{min-height:0;height:100%}
+ #sectionStage>.section-pad{padding:24px 7%}
+ #sectionStage>.intro .intro-grid{grid-template-columns:1fr;gap:16px;margin-top:18px}
+ #sectionStage>.intro h2,#sectionStage>.motorcycles .section-heading h2{font-size:clamp(42px,10vw,68px)}
+ #sectionStage>.intro-text .lead{font-size:clamp(14px,3.7vw,18px);margin-bottom:8px}
+ #sectionStage>.intro-text p:not(.lead){font-size:9px;line-height:1.6;margin-bottom:8px}
+ #sectionStage .under-link{margin-top:10px;padding-bottom:7px}
+ #sectionStage>.motorcycles .section-heading{gap:8px;margin-bottom:12px}
+ #sectionStage>.motorcycles .section-heading>.under-link{font-size:6px}
+ #sectionStage>.motorcycles .bike-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #sectionStage>.motorcycles .bike-card-large{grid-column:auto}
+ #sectionStage>.motorcycles .bike-visual,#sectionStage>.motorcycles .bike-card-large .bike-visual{height:clamp(100px,20vh,180px)}
+ #sectionStage>.motorcycles .visual-ghost{font-size:clamp(20px,5vw,40px)}
+ #sectionStage>.motorcycles .visual-label{top:8px;left:8px;font-size:5px}
+ #sectionStage>.motorcycles .bike-info{padding:8px 1px}
+ #sectionStage>.motorcycles .bike-info p{font-size:5px}
+ #sectionStage>.motorcycles .bike-info h3{font-size:clamp(11px,3vw,17px)}
+ #sectionStage>.motorcycles .bike-info>a{width:24px;height:24px}
+ #sectionStage>.motorcycles .disclaimer{font-size:6px;line-height:1.4;margin-top:7px}
+ #sectionStage>.feature-band{grid-template-columns:1fr;grid-template-rows:38% 62%}
+ #sectionStage>.feature-band .feature-copy{padding:18px 7%}
+ #sectionStage>.feature-copy h2{font-size:clamp(38px,10vw,62px);margin:10px 0}
+ #sectionStage>.feature-copy p{font-size:9px;line-height:1.55;margin-bottom:6px}
+ #sectionStage>.feature-image{padding:18px}
+ #sectionStage>.feature-image span{font-size:clamp(25px,7vw,42px)}
+ #sectionStage>.racing{grid-template-columns:1fr;grid-template-rows:42% 58%;gap:8px;padding:20px 7%}
+ #sectionStage>.racing .racing-visual{height:100%;grid-row:1}
+ #sectionStage>.racing h2{font-size:clamp(40px,10vw,65px);margin:10px 0}
+ #sectionStage>.racing-copy p{font-size:9px;line-height:1.55;margin-bottom:5px}
+ #sectionStage>.owners .section-heading{gap:10px;margin-bottom:12px}
+ #sectionStage>.owners h2{font-size:clamp(42px,11vw,66px)}
+ #sectionStage>.owners-lead{font-size:8px;line-height:1.5;margin:0}
+ #sectionStage>.owners .owner-links a{padding:9px 3px;grid-template-columns:28px 1fr 24px}
+ #sectionStage>.owners .owner-links b{font-size:18px}
+ #sectionStage>.test-ride{padding:28px 7%}
+ #sectionStage>.test-ride h2{font-size:clamp(58px,15vw,90px);margin:16px 0}
+ #sectionStage>.agent-section{grid-template-columns:1fr;grid-template-rows:42% 58%;padding:16px 7%}
+ #sectionStage>.agent-section .agent-visual{height:100%;grid-row:1}
+ #sectionStage>.agent-section .agent-core{width:90px;height:90px}
+ #sectionStage>.agent-section .agent-core span{font-size:60px}
+ #sectionStage>.agent-section .agent-ring{width:180px;height:180px}
+ #sectionStage>.agent-section .agent-ring.ring-two{width:230px;height:230px}
+ #sectionStage>.agent-section .agent-copy h2{font-size:clamp(42px,11vw,68px);margin-bottom:12px}
+ #sectionStage>.agent-section .agent-copy>p:not(.agent-kicker){font-size:8px;line-height:1.5}
+ #sectionStage>.agent-section .agent-open-inline{margin-top:8px;padding:12px}
+ #sectionStage>.footer{padding:24px 7%}
+ #sectionStage>.footer .footer-note{font-size:clamp(23px,6vw,38px);padding-bottom:24px}
+ #sectionStage>.footer .footer-bottom{font-size:6px;gap:8px}
+ .section-controls{right:7px;gap:9px;padding:9px 6px}.section-dot{width:6px;height:6px}.section-dot[aria-current=true]{height:18px}
+ .section-stepper{bottom:9px;padding:6px 9px;gap:9px}
+ .sound-dock{bottom:54px;left:8px;right:8px;justify-content:flex-start}
+ .agent-fab{bottom:112px;right:12px}.agent-panel{bottom:172px;right:12px;max-height:calc(100svh - 190px)}
+}
+@media(prefers-reduced-motion:reduce){.section-transition-flash.is-running{animation:none;opacity:.15}#sectionStage>section{transition:none!important}}
