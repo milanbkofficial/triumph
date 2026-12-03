@@ -577,3 +577,18 @@ h1 em{color:transparent;-webkit-text-stroke:1px rgba(218,222,226,.72);text-shado
  .brand-mark,.brand-name,h1,h2,.section-kicker{transition:color .45s ease,text-shadow .45s ease}
  .brand:hover .brand-mark{box-shadow:0 0 22px rgba(210,220,228,.22);border-color:#f0f0ed}
 }
+
+
+/* ORIGINAL TRIUMPH FILM → EMBLEM REVEAL → HOMEPAGE */
+.intro-brand-reveal{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;background:radial-gradient(ellipse at center,rgba(35,42,47,.94),rgba(2,4,6,.99) 68%);opacity:0;visibility:hidden;transform:scale(1.06);pointer-events:none}
+.intro-brand-reveal img{width:clamp(74px,10vw,132px);height:auto;max-height:22vh;object-fit:contain;filter:drop-shadow(0 0 24px rgba(255,255,255,.16))}
+.intro-brand-reveal>span{font:800 clamp(40px,8vw,94px)/.9 var(--display);letter-spacing:.2em;padding-left:.2em;color:#f1f3f4;text-shadow:0 0 32px rgba(255,255,255,.18)}
+.intro-brand-reveal small{font:700 8px var(--body);letter-spacing:.38em;color:rgba(235,241,244,.62)}
+.intro-brand-reveal::after{content:"";position:absolute;left:-35%;top:0;width:24%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.36),transparent);transform:skewX(-18deg)}
+.cinematic-intro.is-brand-reveal .intro-interface{opacity:0;transition:opacity .45s ease}
+.cinematic-intro.is-brand-reveal .intro-brand-reveal{visibility:visible;animation:triumphBrandIn 1.05s cubic-bezier(.2,.75,.2,1) forwards}
+.cinematic-intro.is-brand-reveal .intro-brand-reveal::after{animation:triumphMetalSweep 1.25s .25s ease-out both}
+.cinematic-intro.is-leaving .intro-brand-reveal{transform:translateY(-16vh) scale(.72);opacity:0;transition:transform .9s cubic-bezier(.2,.75,.2,1),opacity .8s ease}
+@keyframes triumphBrandIn{0%{opacity:0;transform:scale(1.08);filter:blur(8px)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes triumphMetalSweep{0%{left:-35%}100%{left:125%}}
+@media(prefers-reduced-motion:reduce){.intro-brand-reveal,.intro-brand-reveal::after{animation:none!important;transition:none!important}}
