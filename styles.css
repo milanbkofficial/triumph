@@ -926,3 +926,15 @@ h1 em{color:transparent;-webkit-text-stroke:1px rgba(218,222,226,.72);text-shado
   55%{transform:translate3d(2%,-5%,0) scale(1.08)}
   100%{transform:translate3d(10%,-22%,0) scale(1.38)}
 }
+
+
+/* OFFICIAL MODEL PHOTOGRAPHY */
+.model-product-art{background:#f1f1ef !important;isolation:isolate;justify-content:flex-end;align-items:flex-start;padding:12px 14px;box-sizing:border-box}
+.model-product-art:before,.model-product-art:after{display:none}
+.model-product-art .model-bike-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#f1f1ef;padding:4px;box-sizing:border-box;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.model-product:hover .model-bike-photo{transform:scale(1.045)}
+.model-product-art:has(.model-bike-photo):after{display:block;content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.68));z-index:1;transform:none}
+.model-product-art span,.model-product-art b,.model-product-art small{z-index:2;text-shadow:0 2px 8px rgba(0,0,0,.7);color:#fff}
+.model-product-art span{align-self:flex-start;font-size:7px}
+.model-product-art b{font-size:clamp(25px,3vw,40px);line-height:.9;margin-top:auto}
+.model-product-art small{font-size:7px;letter-spacing:.12em;margin-top:5px;text-align:left}
