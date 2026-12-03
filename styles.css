@@ -904,3 +904,25 @@ h1 em{color:transparent;-webkit-text-stroke:1px rgba(218,222,226,.72);text-shado
     transition:none !important;
   }
 }
+
+
+/* LIGHTWEIGHT POST-INTRO BIKE REVEAL — smoke without expensive blur filters */
+.hero .reveal-smoke{
+  display:block !important;
+  filter:none !important;
+  opacity:0;
+  will-change:transform,opacity;
+}
+.hero.reveal-active .reveal-smoke{
+  display:block !important;
+  opacity:.24 !important;
+  filter:none !important;
+  animation:smokeDriftLite 5.8s ease-out both !important;
+}
+.hero.reveal-active .reveal-smoke-two{animation-delay:.25s !important}
+.hero.reveal-active .reveal-smoke-three{animation-delay:.5s !important}
+@keyframes smokeDriftLite{
+  0%{transform:translate3d(-7%,16%,0) scale(.68)}
+  55%{transform:translate3d(2%,-5%,0) scale(1.08)}
+  100%{transform:translate3d(10%,-22%,0) scale(1.38)}
+}
