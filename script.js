@@ -156,22 +156,20 @@ engineSoundButton?.addEventListener("click", () => {
 });
 
 
-// ORIGINAL OPENING: film plays first, then the Triumph emblem/wordmark reveal, then the homepage.
+// LOCAL OPENING FILM: use the repository MP4 instead of a remote YouTube iframe/API.
 (() => {
   const overlay = document.getElementById("cinematicIntro");
   const enter = document.getElementById("introEnter");
   const sound = document.getElementById("introSound");
-  const iframe = document.getElementById("triumphIntroPlayer");
-  if (!overlay || !iframe) return;
+  const film = document.getElementById("triumphIntroPlayer");
+  if (!overlay || !film) return;
 
   let finished = false;
-  let playerReady = false;
-  let ytPlayer = null;
   const finishFilm = () => {
     if (finished) return;
     finished = true;
+    film.pause();
     overlay.classList.add("is-brand-reveal");
-    if (ytPlayer?.pauseVideo) ytPlayer.pauseVideo();
     window.setTimeout(() => {
       overlay.classList.add("is-leaving");
       window.setTimeout(() => overlay.remove(), 1050);
@@ -179,41 +177,30 @@ engineSoundButton?.addEventListener("click", () => {
   };
 
   enter?.addEventListener("click", finishFilm);
+  film.addEventListener("ended", finishFilm);
+  film.addEventListener("error", () => {
+    if (sound) sound.textContent = "FILM UNAVAILABLE";
+  }, { once: true });
+
   sound?.addEventListener("click", () => {
-    if (!ytPlayer || !playerReady) return;
     const enabled = sound.getAttribute("aria-pressed") !== "true";
-    if (enabled) ytPlayer.unMute(); else ytPlayer.mute();
+    film.muted = !enabled;
+    film.volume = 0.72;
     sound.setAttribute("aria-pressed", String(enabled));
     sound.textContent = enabled ? "FILM SOUND ON" : "ENABLE FILM SOUND";
+    if (film.paused) film.play().catch(() => {});
   });
 
-  const initPlayer = () => {
-    if (!window.YT?.Player || ytPlayer) return;
-    ytPlayer = new window.YT.Player(iframe, {
-      events: {
-        onReady: event => {
-          playerReady = true;
-          event.target.mute();
-          event.target.playVideo();
-        },
-        onStateChange: event => {
-          if (event.data === window.YT.PlayerState.ENDED) finishFilm();
-        }
-      }
-    });
-  };
-
-  if (window.YT?.Player) {
-    initPlayer();
-  } else {
-    window.onYouTubeIframeAPIReady = initPlayer;
-    const api = document.createElement("script");
-    api.src = "https://www.youtube.com/iframe_api";
-    document.head.appendChild(api);
-  }
+  film.muted = true;
+  film.playsInline = true;
+  const startFilm = () => film.play().catch(() => {
+    if (sound) sound.textContent = "PRESS TO PLAY FILM";
+  });
+  if (film.readyState >= 2) startFilm();
+  else film.addEventListener("canplay", startFilm, { once: true });
 })();
- 
-/* SECTION-TO-SECTION CINEMATIC NAVIGATION */
+
+ /* SECTION-TO-SECTION CINEMATIC NAVIGATION */
 (() => {
  const stage=document.querySelector("main"),agentSection=document.querySelector(".agent-section"),footer=document.querySelector(".footer");
  if(!stage)return;
