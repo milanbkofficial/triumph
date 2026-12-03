@@ -156,57 +156,21 @@ engineSoundButton?.addEventListener("click", () => {
 });
 
 
-// CINEMATIC YOUTUBE INTRO — muted autoplay is used because browsers restrict autoplay with sound.
+// CINEMATIC LOGO INTRO — no embedded video player or YouTube controls.
 (() => {
-  const overlay = document.getElementById("cinematicIntro");
-  const enterButton = document.getElementById("introEnter");
-  const soundButton = document.getElementById("introSound");
-  if (!overlay) return;
-  let player = null;
-  let finished = false;
-  const closeIntro = () => {
-    if (finished) return;
-    finished = true;
-    overlay.classList.add("is-leaving");
-    try { player?.stopVideo(); } catch (_) {}
-    window.setTimeout(() => overlay.remove(), 1000);
-  };
-  enterButton?.addEventListener("click", closeIntro);
-  soundButton?.addEventListener("click", () => {
-    if (!player) return;
-    player.unMute();
-    player.setVolume(85);
-    soundButton.textContent = "VIDEO SOUND ON";
-  });
-  if (sessionStorage.getItem("triumphIntroSeen") === "1") {
-    overlay.remove();
-    return;
-  }
-  sessionStorage.setItem("triumphIntroSeen", "1");
-  window.onYouTubeIframeAPIReady = () => {
-    player = new YT.Player("triumphIntroPlayer", {
-      videoId: "xKRBQMzZz0I",
-      playerVars: {autoplay:1,mute:1,controls:0,rel:0,playsinline:1,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0},
-      events: {
-        onReady: event => { event.target.mute(); event.target.playVideo(); },
-        onStateChange: event => { if (event.data === YT.PlayerState.ENDED) closeIntro(); }
-      }
-    });
-  };
-  const api = document.createElement("script");
-  api.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(api);
-  // Keep the site accessible if the embedded player cannot load or the clip stalls.
-  window.setTimeout(() => {
-    if (!player && !finished) {
-      const note = document.createElement("p");
-      note.className = "intro-subtitle";
-      note.textContent = "VIDEO NOT AVAILABLE? ENTER THE WEBSITE";
-      document.querySelector(".intro-controls")?.appendChild(note);
-    }
-  }, 7000);
+ const overlay=document.getElementById("cinematicIntro");
+ const enter=document.getElementById("introEnter");
+ if(!overlay)return;
+ const close=()=>{
+  if(overlay.classList.contains("is-leaving"))return;
+  overlay.classList.add("is-leaving");
+  window.setTimeout(()=>overlay.remove(),1000);
+ };
+ enter?.addEventListener("click",close);
+ if(sessionStorage.getItem("triumphIntroSeen")==="1"){overlay.remove();return;}
+ sessionStorage.setItem("triumphIntroSeen","1");
 })();
-
+ 
 /* SECTION-TO-SECTION CINEMATIC NAVIGATION */
 (() => {
  const stage=document.querySelector("main"),agentSection=document.querySelector(".agent-section"),footer=document.querySelector(".footer");
