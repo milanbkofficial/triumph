@@ -23,13 +23,17 @@ nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => 
 if (audio) audio.loop = true;
 
 
-// Homepage motorcycle footage: seamless muted loop for autoplay compatibility.
+// Homepage motorcycle footage: keep the loop stopped behind the cinematic opening.
 if (heroLoopVideo) {
   heroLoopVideo.loop = true;
   heroLoopVideo.muted = true;
   heroLoopVideo.playsInline = true;
+  heroLoopVideo.preload = "none";
   heroLoopVideo.addEventListener("canplay", () => heroLoopVideo.classList.add("ready"), { once: true });
-  const startHeroLoop = () => heroLoopVideo.play().catch(() => {});
+  const startHeroLoop = () => {
+    if (document.getElementById("cinematicIntro")) return;
+    heroLoopVideo.play().catch(() => {});
+  };
   startHeroLoop();
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") startHeroLoop();
@@ -172,7 +176,7 @@ engineSoundButton?.addEventListener("click", () => {
     overlay.classList.add("is-brand-reveal");
     window.setTimeout(() => {
       overlay.classList.add("is-leaving");
-      window.setTimeout(() => overlay.remove(), 1050);
+      window.setTimeout(() => { overlay.remove(); heroLoopVideo?.play().catch(() => {}); }, 1050);
     }, 2450);
   };
 
