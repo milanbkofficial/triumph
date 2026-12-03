@@ -184,7 +184,8 @@ engineSoundButton?.addEventListener("click", () => {
   enter?.addEventListener("click", finishFilm);
   film.addEventListener("ended", finishFilm);
   film.addEventListener("error", () => {
-    if (sound) sound.textContent = "FILM UNAVAILABLE";
+    if (sound) sound.textContent = "FILM COULD NOT LOAD";
+    console.error("Triumph opening film failed to load:", film.currentSrc);
   }, { once: true });
 
   sound?.addEventListener("click", () => {
@@ -199,11 +200,11 @@ engineSoundButton?.addEventListener("click", () => {
   // Buffer the opening film before playback to reduce stutter and audio/video mismatch.
   film.muted = true;
   film.playsInline = true;
-  film.preload = "metadata";
+  film.preload = "auto";
   const startFilm = () => {
     if (!overlay.isConnected || finished) return;
     film.play().catch(() => {
-      if (sound) sound.textContent = "PRESS TO PLAY FILM";
+      if (sound) sound.textContent = "TAP TO PLAY WITH SOUND";
     });
   };
   if (film.readyState >= 3) startFilm();
