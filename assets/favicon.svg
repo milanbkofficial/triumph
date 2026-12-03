@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="13" fill="#070a0d"/><path d="M10 17h44L32 49 10 17Z" fill="none" stroke="#eaf0f3" stroke-width="2.4"/><path d="M19 25h26M24 33h16M28 41h8" stroke="#eaf0f3" stroke-width="2"/><path d="M7 10h50" stroke="#e32b3b" stroke-width="2.5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<rect width="128" height="128" rx="18" fill="#fff"/>
+<path d="M25 8H103Q119 8 112 25L69 119Q64 130 59 119L16 25Q9 8 25 8Z" fill="#050505"/>
+<text x="64" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="-.5" fill="#fff">TRIUMPH</text>
+<path d="M31 42H97L89 50H74V105H54V50H39Z" fill="#fff"/>
+<path d="M34 55L51 48V57L37 65ZM94 55L77 48V57L91 65Z" fill="#fff"/>
+</svg>
