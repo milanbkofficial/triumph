@@ -938,3 +938,10 @@ h1 em{color:transparent;-webkit-text-stroke:1px rgba(218,222,226,.72);text-shado
 .model-product-art span{align-self:flex-start;font-size:7px}
 .model-product-art b{font-size:clamp(25px,3vw,40px);line-height:.9;margin-top:auto}
 .model-product-art small{font-size:7px;letter-spacing:.12em;margin-top:5px;text-align:left}
+
+
+/* REAL MOVING-BIKE REVEAL: let the existing Triumph loop footage show through the smoke. */
+.reveal-scene .hero-video{z-index:1;opacity:0;}
+.reveal-scene .hero-video.ready{opacity:.92;}
+.reveal-scene .reveal-backlight{z-index:0;}
+.reveal-scene .reveal-smoke{z-index:3;}
