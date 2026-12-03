@@ -173,11 +173,12 @@ engineSoundButton?.addEventListener("click", () => {
     if (finished) return;
     finished = true;
     film.pause();
-    overlay.classList.add("is-brand-reveal");
+    // No logo reveal at the start: transition directly from the film to the homepage.
+    overlay.classList.add("is-leaving");
     window.setTimeout(() => {
-      overlay.classList.add("is-leaving");
-      window.setTimeout(() => { overlay.remove(); heroLoopVideo?.play().catch(() => {}); }, 1050);
-    }, 2450);
+      overlay.remove();
+      heroLoopVideo?.play().catch(() => {});
+    }, 950);
   };
 
   enter?.addEventListener("click", finishFilm);
