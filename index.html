@@ -108,5 +108,31 @@
   <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">SOUND OFF <span>◖</span></button>
   <audio id="siteAudio" loop preload="metadata"><source src="assets/triumph-original-cinematic-bgm.mp3" type="audio/mpeg"></audio>
   <script src="script.js"></script>
+  <audio id="triumphBGM"
+       src="assets/audio/Triumph-Reveal-BGM.mp3"
+       loop
+       preload="auto">
+</audio>
+
+<button id="musicToggle">🔊 MUSIC ON</button>
+
+<script>
+const bgm = document.getElementById("triumphBGM");
+const toggle = document.getElementById("musicToggle");
+
+toggle.addEventListener("click", async () => {
+  if (bgm.paused) {
+    try {
+      await bgm.play();
+      toggle.textContent = "🔊 MUSIC ON";
+    } catch (error) {
+      toggle.textContent = "TAP TO PLAY";
+    }
+  } else {
+    bgm.pause();
+    toggle.textContent = "🔇 MUSIC OFF";
+  }
+});
+</script>
 </body>
 </html>
