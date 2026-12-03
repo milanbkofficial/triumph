@@ -848,3 +848,59 @@ h1 em{color:transparent;-webkit-text-stroke:1px rgba(218,222,226,.72);text-shado
 .reveal-backlight{filter:none!important;}
 .hero.reveal-active .reveal-bike-wrap,.hero.reveal-active .reveal-model,.hero.reveal-active .reveal-floor{animation-duration:.01ms!important;}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;}}
+
+
+/* PERFORMANCE PASS — keep the cinematic look without expensive blur layers */
+.reveal-scene::before,
+.reveal-scene::after{
+  display:none !important;
+  animation:none !important;
+  filter:none !important;
+}
+.reveal-smoke,
+.reveal-smoke-two,
+.reveal-smoke-three,
+.reveal-smoke-four,
+.reveal-smoke-five,
+.reveal-smoke-six,
+.reveal-smoke-seven{
+  animation:none !important;
+  filter:none !important;
+  opacity:.12 !important;
+  transform:none !important;
+}
+.reveal-backlight{
+  animation:none !important;
+  filter:none !important;
+  opacity:.55 !important;
+}
+.reveal-data{
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+.site-header,
+.bike-visual .visual-label{
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+.hero-video{
+  transition:opacity .35s ease !important;
+}
+@media (max-width:900px){
+  .reveal-smoke,
+  .reveal-smoke-two,
+  .reveal-smoke-three,
+  .reveal-smoke-four,
+  .reveal-smoke-five,
+  .reveal-smoke-six,
+  .reveal-smoke-seven{
+    opacity:.07 !important;
+  }
+  .reveal-backlight{opacity:.38 !important}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal-bike-wrap,.reveal-model,.reveal-floor,.hero-video{
+    animation:none !important;
+    transition:none !important;
+  }
+}
