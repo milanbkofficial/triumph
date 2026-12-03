@@ -76,10 +76,7 @@ rideAudioToggle?.addEventListener("click", () => {
   if (on) startHeroLoop();
 });
 
-// The visual reveal must never depend on whether the browser allows audio.
-window.addEventListener("DOMContentLoaded", () => {
-  window.setTimeout(() => hero?.classList.add("reveal-active"), 350);
-});
+// The bike reveal is triggered by the opening-film transition, not page load.
 
 soundButton?.addEventListener("click", async () => {
   const enabled = soundButton.getAttribute("aria-pressed") !== "true";
@@ -202,6 +199,9 @@ engineSoundButton?.addEventListener("click", () => {
     film.pause();
     // No logo reveal at the start: transition directly from the film to the homepage.
     overlay.classList.add("is-leaving");
+    // Start the bike/smoke reveal during the fade so it is visible immediately
+    // as the opening film clears, with no separate loading screen.
+    window.setTimeout(() => hero?.classList.add("reveal-active"), 220);
     window.setTimeout(() => {
       overlay.remove();
       startHeroLoop();
