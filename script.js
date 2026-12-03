@@ -32,7 +32,7 @@ soundButton?.addEventListener("click", async () => {
       if (!audio) throw new Error("Audio element missing");
       await audio.play();
       soundButton.setAttribute("aria-pressed", "true");
-      soundButton.innerHTML = 'SOUND ON <span>◖</span>';
+      soundButton.innerHTML = 'BGM ON <span>◖</span>';
     } catch (error) {
       soundButton.setAttribute("aria-pressed", "false");
       soundButton.innerHTML = 'AUDIO UNAVAILABLE <span>◖</span>';
@@ -41,7 +41,7 @@ soundButton?.addEventListener("click", async () => {
   } else {
     audio?.pause();
     soundButton.setAttribute("aria-pressed", "false");
-    soundButton.innerHTML = 'SOUND OFF <span>◖</span>';
+    soundButton.innerHTML = 'BGM OFF <span>◖</span>';
   }
 });
 
