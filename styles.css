@@ -841,3 +841,10 @@ h1 em{color:transparent;-webkit-text-stroke:1px rgba(218,222,226,.72);text-shado
 @media(prefers-reduced-motion:reduce){
   .reveal-smoke,.reveal-backlight,.reveal-bike-wrap,.reveal-model,.reveal-floor{animation:none !important;transition:none !important}
 }
+
+
+/* LOW-POWER PLAYBACK MODE — prevent layered smoke filters from stalling video decoding */
+.reveal-smoke,.reveal-scene::before,.reveal-scene::after{display:none!important;animation:none!important;filter:none!important;}
+.reveal-backlight{filter:none!important;}
+.hero.reveal-active .reveal-bike-wrap,.hero.reveal-active .reveal-model,.hero.reveal-active .reveal-floor{animation-duration:.01ms!important;}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;}}
