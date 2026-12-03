@@ -195,19 +195,19 @@ engineSoundButton?.addEventListener("click", () => {
     if (film.paused) film.play().catch(() => {});
   });
 
-  // Let the poster and page UI paint before requesting the large film file.
+  // Buffer the opening film before playback to reduce stutter and audio/video mismatch.
   film.muted = true;
   film.playsInline = true;
-  film.preload = "metadata";
-  const startFilm = () => film.play().catch(() => {
-    if (sound) sound.textContent = "PRESS TO PLAY FILM";
-  });
-  window.setTimeout(() => {
+  film.preload = "auto";
+  const startFilm = () => {
     if (!overlay.isConnected || finished) return;
-    film.load();
-    if (film.readyState >= 3) startFilm();
-    else film.addEventListener("canplay", startFilm, { once: true });
-  }, 180);
+    film.play().catch(() => {
+      if (sound) sound.textContent = "PRESS TO PLAY FILM";
+    });
+  };
+  if (film.readyState >= 3) startFilm();
+  else film.addEventListener("canplay", startFilm, { once: true });
+  film.load();
 })();
 
  /* SECTION-TO-SECTION CINEMATIC NAVIGATION */
