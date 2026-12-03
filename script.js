@@ -32,6 +32,7 @@ soundButton?.addEventListener("click", async () => {
         heroVideo.muted = false;
         await heroVideo.play();
       }
+      document.querySelector(".hero")?.classList.add("reveal-active");
       soundButton.setAttribute("aria-pressed", "true");
       soundButton.innerHTML = 'SOUND ON <span>◖</span>';
     } catch (error) {
