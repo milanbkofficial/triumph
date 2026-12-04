@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 638 480">
+<rect width="638" height="480" fill="#000"/>
+<g fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">
+<path d="M258 141 Q247 141 241 151 L312 278 Q319 292 327 278 L398 151 Q404 141 391 141 Z"/>
+<path d="M258 141 H391"/>
+</g>
+<text x="319" y="168" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="900" letter-spacing="1.4" text-anchor="middle">TRIUMPH</text>
+<path d="M266 183 H372" stroke="#fff" stroke-width="2.5"/>
+<g fill="#fff">
+<path d="M273 190 H302 V239 L293 231 V201 H273 Z"/>
+<path d="M335 190 H365 L365 198 H345 L345 231 L335 239 Z"/>
+<path d="M273 213 L293 205 V213 L273 221 Z"/>
+<path d="M345 205 L365 213 V221 L345 213 Z"/>
+</g>
+<text x="319" y="338" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="38" font-weight="700" letter-spacing="1.1" text-anchor="middle">FOR THE RIDE</text>
+</svg>
