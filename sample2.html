@@ -112,19 +112,75 @@ html,body{background:#040a14!important;color:#f3f8ff}
 .eyebrow,.micro,.section-kicker,.video-status,.closing-kicker,.exp-card small{color:#83c8ff!important}
 .eyebrow:before{background:#168cff!important}
 
+
+/* BLUE DARK MOTORCYCLE SHOWROOM — remove all red styling */
+:root{--red:#238cff;--white:#f3f8ff;--muted:#afc5df;--line:#8bcaff36}
+html,body{background:#030914!important;color:#f3f8ff}
+.topbar{background:linear-gradient(180deg,#020813f2,#06152a88)!important;border-color:#77bfff35!important;backdrop-filter:blur(14px)}
+.top-cta{border-color:#75bfff99!important;color:#eaf5ff!important;background:#071a30aa!important}
+.hero{background:#030914!important}
+.hero-bike-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;filter:saturate(.78) contrast(1.08) brightness(.68)}
+.hero:after{background:linear-gradient(90deg,#020813ee 0%,#04142bb8 38%,#06162a22 82%),linear-gradient(0deg,#030914 0%,transparent 35%,#03091450 100%)!important}
+.hero-content{max-width:600px}
+.eyebrow,.section-kicker,.video-status,.closing-kicker,.exp-card small{color:#8dceff!important}
+.eyebrow:before{background:#258fff!important}
+.hero h1 em,.section h2 span{color:#9bd4ff!important}
+.hero-copy,.intro-grid p,.model-band p,.closing-copy{color:#d0deef!important}
+.btn,.closing-primary{background:linear-gradient(110deg,#086bd6,#269fff)!important;color:white!important;box-shadow:0 12px 34px #0878e955!important}
+.ghost{border-color:#8ccfff!important;color:#e3f3ff!important}
+.experience{background:linear-gradient(120deg,#091a30,#040b17 75%)!important;border-color:#75bfff35!important}
+.experience-cards{background:#5baeff35!important}
+.exp-card{background:linear-gradient(145deg,#0c1d33,#07111f)!important}
+.model-band{background:linear-gradient(100deg,#0b1d34,#050d1a)!important;border-color:#75bfff35!important}
+.footer{background:#030914;color:#9fb5d0!important;border-color:#75bfff35!important}
+.audio-control{background:#06172be8!important;border-color:#75bfff80!important;color:#edf7ff!important}
+.audio-control:before{background:#39aaff!important;box-shadow:0 0 12px #39aaff!important}
+.closing-poster{background:radial-gradient(ellipse at 78% 48%,#164d82 0%,#0a2341 32%,#030914 76%)!important}
+.closing-poster:before{background:linear-gradient(90deg,#020813f5 0%,#06152bda 48%,#06152b44 100%),repeating-linear-gradient(115deg,transparent 0 80px,#83c8ff0b 81px 82px)!important}
+.closing-poster:after{border-color:#83c8ff45!important;box-shadow:0 0 110px #168cff38,inset 0 0 90px #168cff20!important}
+.closing-kicker{color:#8dceff!important}
+.closing-poster h2 span{color:#b6ddff!important}
+.closing-secondary{border-color:#8bcaff!important;color:#f2f8ff!important}
+.closing-note{color:#b4c8df!important}
+.bike-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:52px}
+.bike-card{min-height:310px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;border:1px solid #82c7ff42;background:linear-gradient(145deg,#15385d,#071426 70%);isolation:isolate;transition:transform .3s,border-color .3s,box-shadow .3s}
+.bike-card:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 72% 32%,#3e8ed355,transparent 42%),linear-gradient(0deg,#020813f2 0%,#02081340 85%)}
+.bike-card:after{content:"";position:absolute;z-index:-1;right:-10%;top:12%;width:70%;height:55%;border:1px solid #9bd4ff30;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 50px #218fff1b}
+.bike-card:hover{transform:translateY(-5px);border-color:#9bd4ff;box-shadow:0 18px 50px #007bdb30}
+.bike-card span{font-size:12px;letter-spacing:.2em;color:#9bd4ff}
+.bike-card strong{font:800 clamp(42px,6vw,72px)/.95 'Barlow Condensed';letter-spacing:.02em;color:#f4f8ff;margin:16px 0 6px}
+.bike-card small{font-size:13px;letter-spacing:.16em;color:#bfd5ec}
+.bike-card b{font-size:12px;letter-spacing:.16em;color:#8dceff;margin-top:28px}
+.bike-speed{background:linear-gradient(135deg,#102d4b,#06101e)}
+.bike-tiger{background:linear-gradient(135deg,#173e62,#06101e)}
+.bike-bonneville{background:linear-gradient(135deg,#1b3551,#070f1b)}
+.bike-400{background:linear-gradient(135deg,#12406a,#07111f)}
+/* strip residual warm/red colours from earlier prototype */
+.closing-kicker,.closing-copy,.closing-note,.video-status span{color:#a8d8ff!important}
+@media(max-width:760px){.hero-bike-video{object-position:60% center}.bike-grid{grid-template-columns:1fr}.bike-card{min-height:260px}.hero:after{background:linear-gradient(90deg,#020813e8,#04142b66),linear-gradient(0deg,#030914 0%,transparent 50%)!important}}
+
 </style>
 </head>
 <body>
 <header class="topbar"><a class="wordmark" href="#home">TRIUMPH<small>MOTORCYCLES · EST. 1902</small></a><nav class="nav"><a href="#experience">EXPERIENCE</a><a href="#range">MOTORCYCLES</a><a href="https://www.triumphmotorcycles.in/accessories/triumph-genuine-parts" target="_blank" rel="noreferrer">ACCESSORIES</a><a href="https://www.triumphmotorcycles.in/owners/total-care" target="_blank" rel="noreferrer">OWNERS</a></nav><a class="top-cta" href="https://www.triumphmotorcycles.in/book-a-test-ride" target="_blank" rel="noreferrer">BOOK A TEST RIDE ↗</a></header>
 <main id="home">
 <section class="hero" aria-label="Interactive 360 degree Triumph video sphere">
-<canvas id="sphere"></canvas><div class="video-status">IMMERSIVE SPHERE / <span id="sphereState">360° VIEW READY</span></div><div class="crosshair"></div>
-<div class="hero-content"><p class="eyebrow">ENTER THE WORLD OF TRIUMPH</p><h1>BE INSIDE<br>THE <em>RIDE.</em></h1><p class="hero-copy">A new perspective on performance. Explore an immersive world built around the sound, movement and unmistakable character of Triumph.</p><div class="hero-actions"><a class="btn" href="#experience">ENTER EXPERIENCE ↗</a><a class="ghost" href="#range">EXPLORE THE RANGE ↓</a></div></div>
-<div class="sphere-tip"><b>360° INTERACTIVE VIEW</b><br>DRAG TO LOOK AROUND · SCROLL TO ZOOM</div>
-<div class="hero-foot"><span>TRIUMPH / IMMERSIVE CONCEPT 02</span><span>SPATIAL SOUND EXPERIENCE</span><span>SCROLL TO EXPLORE ↓</span></div>
+<video class="hero-bike-video" autoplay muted loop playsinline preload="metadata" poster="assets/triumph-tab.jpg"><source src="assets/TRIUMPH%20MOTORCYCLES%20%20FOR%20THOSE%20WHO%20KNOW%20THE%20DIFFERENCE%20(1).mp4" type="video/mp4"></video><div class="video-status">TRIUMPH MOTORCYCLES / <span>FOR THE RIDE</span></div>
+<div class="hero-content"><p class="eyebrow">ENTER THE WORLD OF TRIUMPH</p><h1>LIVE<br>TO <em>RIDE.</em></h1><p class="hero-copy">Explore the Triumph motorcycle range. Discover the details, character and performance behind every ride.</p><div class="hero-actions"><a class="btn" href="#range">EXPLORE MOTORCYCLES ↗</a><a class="ghost" href="#range">EXPLORE THE RANGE ↓</a></div></div>
+
+<div class="hero-foot"><span>TRIUMPH MOTORCYCLES</span><span>ENGINEERED FOR THE RIDE</span><span>DISCOVER THE RANGE ↓</span></div>
 </section>
-<section class="section experience" id="experience"><div class="section-kicker">01 — IMMERSION, REIMAGINED</div><div class="intro-grid"><div><h2>MORE THAN<br>A VIEWING<br><span>EXPERIENCE.</span></h2></div><div><p>Look around the scene as if you are standing inside it. The 360° sphere is designed for a panoramic Triumph film, while the sound layer can create a more immersive sense of space on supported devices.</p><p class="disclaimer">The interactive sphere is ready for a true 360° equirectangular video file. Add the approved film at <b>assets/triumph-360-sphere.mp4</b> to replace the cinematic fallback. Spatial audio playback depends on the supplied audio mix, browser and device; this concept does not claim Dolby Atmos certification.</p></div></div>
-<div class="experience-cards"><article class="exp-card"><small>01 / VISUAL</small><h3>360° VIDEO SPHERE</h3><p>Drag to explore the full panoramic scene. Works with mouse, touch and mobile movement controls.</p></article><article class="exp-card"><small>02 / SOUND</small><h3>SPATIAL AUDIO</h3><p>A dedicated sound layer for compatible stereo or spatial mixes. Audio starts only when the visitor chooses.</p></article><article class="exp-card"><small>03 / REVEAL</small><h3>CINEMATIC MACHINE</h3><p>Use a high-quality Triumph film to bring the motorcycle reveal into the centre of the experience.</p></article></div></section>
+
+<section class="section experience" id="experience">
+  <div class="section-kicker">DISCOVER YOUR NEXT RIDE</div>
+  <div class="intro-grid"><div><h2>BUILT FOR<br>EVERY KIND<br><span>OF RIDER.</span></h2></div><div><p>From modern classics to adventure motorcycles and road-focused performance, explore the character of the Triumph range. Select a family to view official models, details and specifications.</p></div></div>
+  <div class="bike-grid">
+    <a class="bike-card bike-speed" href="https://www.triumphmotorcycles.in/motorcycles/classic/speed" target="_blank" rel="noreferrer"><span>01 / MODERN CLASSIC</span><strong>SPEED</strong><small>AGILE. ICONIC. DISTINCTIVE.</small><b>EXPLORE THE RANGE ↗</b></a>
+    <a class="bike-card bike-tiger" href="https://www.triumphmotorcycles.in/motorcycles/adventure/tiger" target="_blank" rel="noreferrer"><span>02 / ADVENTURE</span><strong>TIGER</strong><small>GO BEYOND.</small><b>EXPLORE THE RANGE ↗</b></a>
+    <a class="bike-card bike-bonneville" href="https://www.triumphmotorcycles.in/our-story/bonneville" target="_blank" rel="noreferrer"><span>03 / MODERN CLASSIC</span><strong>BONNEVILLE</strong><small>TIMELESS BRITISH ICON.</small><b>EXPLORE THE RANGE ↗</b></a>
+    <a class="bike-card bike-400" href="https://www.triumphmotorcycles.in/motorcycles/classic/400cc" target="_blank" rel="noreferrer"><span>04 / 350–400 CC</span><strong>400 SERIES</strong><small>MADE FOR TODAY'S ORIGINALS.</small><b>EXPLORE THE RANGE ↗</b></a>
+  </div>
+</section>
 <section class="model-band" id="range"><div><div class="section-kicker">02 — THE TRIUMPH RANGE</div><h3>FIND YOUR TRIUMPH.</h3></div><div><p>Explore the official motorcycle range, accessories, clothing, ownership support and racing stories.</p><a class="btn" href="https://www.triumphmotorcycles.in/" target="_blank" rel="noreferrer">EXPLORE TRIUMPH INDIA ↗</a></div></section>
 </main>
 
@@ -143,19 +199,10 @@ html,body{background:#040a14!important;color:#f3f8ff}
 
 <footer class="footer"><span>TRIUMPH MOTORCYCLES · CONCEPT EXPERIENCE</span><span>UNOFFICIAL DESIGN CONCEPT · NOT AFFILIATED WITH TRIUMPH MOTORCYCLES</span><a href="#home">BACK TO TOP ↑</a></footer>
 <button class="audio-control" id="audioToggle" type="button" aria-pressed="false">SPATIAL AUDIO · OFF</button>
-<video id="sphereVideo" playsinline muted loop crossorigin="anonymous" style="display:none"><source src="assets/triumph-360-sphere.mp4" type="video/mp4"></video>
+
 <audio id="spatialAudio" loop preload="none"><source src="assets/triumph-spatial-audio.mp3" type="audio/mpeg"></audio>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
 <script>
-(()=>{const canvas=document.querySelector('#sphere'),state=document.querySelector('#sphereState'),video=document.querySelector('#sphereVideo');if(!window.THREE){state.textContent='3D VIEW UNAVAILABLE';return}
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,1100);camera.position.set(0,0,.1);
-const geometry=new THREE.SphereGeometry(500,64,40);geometry.scale(-1,1,1);
-const fallback=document.createElement('canvas');fallback.width=2048;fallback.height=1024;const ctx=fallback.getContext('2d');const grad=ctx.createLinearGradient(0,0,0,1024);grad.addColorStop(0,'#090b10');grad.addColorStop(.45,'#12365f');grad.addColorStop(1,'#08090c');ctx.fillStyle=grad;ctx.fillRect(0,0,2048,1024);for(let i=0;i<90;i++){ctx.beginPath();ctx.fillStyle='rgba(170,210,255,'+(Math.random()*.045)+')';ctx.arc(Math.random()*2048,Math.random()*1024,Math.random()*180+10,0,Math.PI*2);ctx.fill()}ctx.fillStyle='rgba(35,140,255,.18)';ctx.fillRect(650,390,750,5);const fallbackTexture=new THREE.CanvasTexture(fallback);let material=new THREE.MeshBasicMaterial({map:fallbackTexture});const sphere=new THREE.Mesh(geometry,material);scene.add(sphere);
-let lon=0,lat=0,targetLon=0,targetLat=0,down=false,lastX=0,lastY=0,zoom=72;const pointerDown=e=>{down=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture?.(e.pointerId)};const pointerMove=e=>{if(!down)return;targetLon-=(e.clientX-lastX)*.12;targetLat+=(e.clientY-lastY)*.12;targetLat=Math.max(-80,Math.min(80,targetLat));lastX=e.clientX;lastY=e.clientY};const pointerUp=()=>down=false;canvas.addEventListener('pointerdown',pointerDown);canvas.addEventListener('pointermove',pointerMove);canvas.addEventListener('pointerup',pointerUp);canvas.addEventListener('pointercancel',pointerUp);canvas.addEventListener('wheel',e=>{zoom=Math.max(48,Math.min(90,zoom+e.deltaY*.025));camera.fov=zoom;camera.updateProjectionMatrix()},{passive:true});
-video.addEventListener('loadeddata',()=>{const tex=new THREE.VideoTexture(video);tex.colorSpace=THREE.SRGBColorSpace;material.map=tex;material.needsUpdate=true;state.textContent='360° FILM LOADED'});video.addEventListener('error',()=>{state.textContent='ADD 360° FILM TO ASSETS'});video.play().catch(()=>{state.textContent='360° VIEW READY · FILM FILE REQUIRED'});
-function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}addEventListener('resize',resize);
-function animate(){requestAnimationFrame(animate);lon+=(targetLon-lon)*.08;lat+=(targetLat-lat)*.08;camera.rotation.order='YXZ';camera.rotation.y=THREE.MathUtils.degToRad(lon);camera.rotation.x=THREE.MathUtils.degToRad(lat);renderer.render(scene,camera)}animate();
-const audio=document.querySelector('#spatialAudio'),btn=document.querySelector('#audioToggle');btn.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();btn.textContent='SPATIAL AUDIO · ON';btn.setAttribute('aria-pressed','true')}catch{btn.textContent='ADD AUDIO FILE FIRST'}}else{audio.pause();btn.textContent='SPATIAL AUDIO · OFF';btn.setAttribute('aria-pressed','false')}});
-})();
+(()=>{const audio=document.querySelector('#spatialAudio'),btn=document.querySelector('#audioToggle');if(!audio||!btn)return;btn.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();btn.textContent='SPATIAL AUDIO · ON';btn.setAttribute('aria-pressed','true')}catch{btn.textContent='ADD AUDIO FILE FIRST'}}else{audio.pause();btn.textContent='SPATIAL AUDIO · OFF';btn.setAttribute('aria-pressed','false')}});})();
 </script>
 </body></html>
