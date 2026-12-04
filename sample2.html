@@ -47,6 +47,33 @@
 @media(max-width:900px){.nav{gap:13px}.nav a{font-size:9px}.header-cta{padding:12px;font-size:9px}.experience-links{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:680px){.header{height:70px;padding:0 6vw}.nav{display:none}.header-cta{font-size:9px;padding:12px}.hero{min-height:720px;padding:120px 7vw 80px}.hero-video{object-position:61% center}.hero h1{font-size:clamp(78px,19vw,116px)}.hero-copy{font-size:15px}.hero-actions{align-items:flex-start;flex-direction:column;gap:22px}.hero-meta{left:7vw;right:7vw;bottom:25px;font-size:8px;gap:10px;flex-wrap:wrap}.sound{right:7vw;bottom:85px}.section{padding:75px 7vw}.section-head{display:block}.section-intro{margin-top:22px;font-size:14px}.range-grid{grid-template-columns:1fr}.range-item{min-height:160px}.feature{grid-template-columns:1fr;gap:32px}.feature-mark{min-height:270px}.experience-links{grid-template-columns:1fr 1fr}.experience-links a{padding:24px 18px;min-height:130px}.experience-links strong{font-size:24px}.cta{padding:80px 7vw}.cta h2{font-size:clamp(66px,18vw,100px)}.cta p{font-size:15px}.footer{padding:25px 7vw;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Local motorcycle catalogue and detail viewer */
+.range-item{font:inherit;text-align:left;color:inherit;cursor:pointer;width:100%}
+.bike-modal{display:none;position:fixed;inset:0;z-index:60;background:#020811f2;backdrop-filter:blur(18px);overflow:auto;padding:34px 4vw}
+.bike-modal.open{display:block}
+.bike-shell{max-width:1240px;margin:28px auto;background:#07182a;border:1px solid #8fcaff40;box-shadow:0 30px 100px #000b;min-height:75vh}
+.bike-modal-head{display:flex;justify-content:space-between;align-items:center;padding:22px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#07182af2;z-index:2}
+.bike-modal-head strong{font:800 27px 'Barlow Condensed';letter-spacing:.12em}
+.bike-close{background:transparent;border:1px solid #8fcaff70;color:#fff;padding:10px 15px;cursor:pointer}
+.bike-modal-body{padding:28px;display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);gap:28px}
+.bike-list{display:grid;gap:9px;align-content:start}
+.bike-choice{border:1px solid #8fcaff28;background:#0b2035;color:#dcecff;text-align:left;padding:17px 18px;cursor:pointer;font-weight:800;letter-spacing:.04em}
+.bike-choice.active,.bike-choice:hover{border-color:#58b7ff;background:#123456;color:#fff}
+.bike-detail{border:1px solid #8fcaff30;background:linear-gradient(145deg,#102b47,#071525);padding:28px;min-height:460px}
+.bike-detail .eyebrow{margin-bottom:14px}
+.bike-detail h2{font:900 clamp(48px,7vw,82px)/.9 'Barlow Condensed';margin:0 0 18px}
+.bike-detail p{color:#c4d7e9;line-height:1.85}
+.bike-price{font:700 25px 'Barlow Condensed';color:#9bd4ff;margin:20px 0}
+.bike-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:24px 0}
+.bike-fact{padding:13px;background:#061323;border:1px solid #8fcaff20}
+.bike-fact small{display:block;color:#88caff;font-size:9px;letter-spacing:.15em;font-weight:800;margin-bottom:6px}
+.bike-fact b{font-size:14px}
+.bike-note{font-size:11px!important;color:#8ea8c2!important}
+.bike-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.bike-actions a{display:inline-flex;padding:13px 16px;border:1px solid #70bfff;color:#fff;font-size:10px;font-weight:800;letter-spacing:.12em}
+@media(max-width:720px){.bike-modal{padding:8px}.bike-shell{margin:8px auto}.bike-modal-body{grid-template-columns:1fr;padding:15px}.bike-modal-head{padding:16px}.bike-detail{padding:20px;min-height:0}.bike-facts{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
@@ -64,12 +91,12 @@
 <section class="section range" id="range">
 <div class="section-head"><div><div class="eyebrow">CHOOSE YOUR CHARACTER</div><h2>THE MOTORCYCLE<br><span>RANGE.</span></h2></div><p class="section-intro">Every Triumph has its own personality. Explore the families below and open the official model range for full details, specifications and available editions.</p></div>
 <div class="range-grid">
-<a class="range-item" href="https://www.triumphmotorcycles.in/motorcycles/classic/speed" target="_blank" rel="noreferrer"><div class="range-top"><span>01 / MODERN CLASSIC</span><span>ROADSTER</span></div><div class="range-name">SPEED</div><div class="range-foot"><span>Agile performance. Iconic style.</span><b>↗</b></div></a>
-<a class="range-item" href="https://www.triumphmotorcycles.in/motorcycles/adventure/tiger" target="_blank" rel="noreferrer"><div class="range-top"><span>02 / ADVENTURE</span><span>GO FURTHER</span></div><div class="range-name">TIGER</div><div class="range-foot"><span>Made for the road beyond.</span><b>↗</b></div></a>
-<a class="range-item" href="https://www.triumphmotorcycles.in/our-story/bonneville" target="_blank" rel="noreferrer"><div class="range-top"><span>03 / MODERN CLASSIC</span><span>TIMELESS ICON</span></div><div class="range-name">BONNEVILLE</div><div class="range-foot"><span>British design with a legacy.</span><b>↗</b></div></a>
-<a class="range-item" href="https://www.triumphmotorcycles.in/motorcycles/classic/400cc" target="_blank" rel="noreferrer"><div class="range-top"><span>04 / MODERN CLASSIC</span><span>NEW GENERATION</span></div><div class="range-name">350–400 CC</div><div class="range-foot"><span>Meet the next generation.</span><b>↗</b></div></a>
-<a class="range-item" href="https://www.triumphmotorcycles.in/motorcycles/classic/scrambler" target="_blank" rel="noreferrer"><div class="range-top"><span>05 / MODERN CLASSIC</span><span>ALL-ROAD SPIRIT</span></div><div class="range-name">SCRAMBLER</div><div class="range-foot"><span>Take the road less travelled.</span><b>↗</b></div></a>
-<a class="range-item" href="https://www.triumphmotorcycles.in/motorcycles/roadsters" target="_blank" rel="noreferrer"><div class="range-top"><span>06 / PERFORMANCE</span><span>PURE ROAD FOCUS</span></div><div class="range-name">ROADSTERS</div><div class="range-foot"><span>Precision with unmistakable attitude.</span><b>↗</b></div></a>
+<button class="range-item" type="button" data-family="Modern Classics"><div class="range-top"><span>01 / CLASSIC DNA</span><span>350–1200 CC</span></div><div class="range-name">MODERN CLASSICS</div><div class="range-foot"><span>Bonneville · Speed · Scrambler</span><b>↗</b></div></button>
+<button class="range-item" type="button" data-family="Roadsters"><div class="range-top"><span>02 / PERFORMANCE</span><span>ROAD FOCUS</span></div><div class="range-name">ROADSTERS</div><div class="range-foot"><span>Trident · Street Triple · Speed Triple</span><b>↗</b></div></button>
+<button class="range-item" type="button" data-family="Adventure"><div class="range-top"><span>03 / ADVENTURE</span><span>GO FURTHER</span></div><div class="range-name">TIGER</div><div class="range-foot"><span>Tiger 900 · Tiger 1200</span><b>↗</b></div></button>
+<button class="range-item" type="button" data-family="Rocket 3"><div class="range-top"><span>04 / MUSCLE ROADSTER</span><span>TRIPLE POWER</span></div><div class="range-name">ROCKET 3</div><div class="range-foot"><span>R · GT · Storm</span><b>↗</b></div></button>
+<button class="range-item" type="button" data-family="350cc Modern Classics"><div class="range-top"><span>05 / NEW GENERATION</span><span>TR SERIES</span></div><div class="range-name">350 CC RANGE</div><div class="range-foot"><span>T40 · Tracker · Thruxton · Speed</span><b>↗</b></div></button>
+<button class="range-item" type="button" data-family="Off-road"><div class="range-top"><span>06 / OFF ROAD</span><span>COMPETITION</span></div><div class="range-name">OFF-ROAD</div><div class="range-foot"><span>TF 250-X · TF 450-E</span><b>↗</b></div></button>
 </div>
 </section>
 <section class="section feature" id="experience">
@@ -86,8 +113,90 @@
 <div class="eyebrow">THE NEXT MOVE IS YOURS</div><h2>FEEL THE<br><span>DIFFERENCE.</span></h2><p>Reading about a Triumph is only the beginning. Book a test ride and experience the character, response and feeling for yourself.</p><div class="cta-actions"><a class="button" href="https://www.triumphmotorcycles.in/book-a-test-ride" target="_blank" rel="noreferrer">BOOK A TEST RIDE ↗</a><a class="outline" href="https://www.triumphmotorcycles.in/find-a-dealer" target="_blank" rel="noreferrer">FIND A DEALER ↗</a></div>
 </section>
 </main>
+
+<div class="bike-modal" id="bikeModal" aria-hidden="true">
+ <div class="bike-shell" role="dialog" aria-modal="true" aria-labelledby="bikeModalTitle">
+  <div class="bike-modal-head"><strong id="bikeModalTitle">TRIUMPH MOTORCYCLE RANGE</strong><button class="bike-close" id="bikeClose" type="button">CLOSE ✕</button></div>
+  <div class="bike-modal-body"><div class="bike-list" id="bikeList"></div><article class="bike-detail" id="bikeDetail" aria-live="polite"></article></div>
+ </div>
+</div>
+
 <footer class="footer"><span>TRIUMPH MOTORCYCLES · SAMPLE 2 CONCEPT</span><span>UNOFFICIAL DESIGN CONCEPT · NOT AFFILIATED WITH TRIUMPH MOTORCYCLES</span><a href="#home">BACK TO TOP ↑</a></footer>
 <script>
 (()=>{const video=document.getElementById('heroVideo'),button=document.getElementById('soundToggle');if(!video||!button)return;button.addEventListener('click',()=>{video.muted=!video.muted;button.textContent=video.muted?'▶ TAP FOR VIDEO SOUND':'■ VIDEO SOUND ON';button.setAttribute('aria-pressed',String(!video.muted));if(!video.muted)video.play().catch(()=>{});});})();
 </script>
+
+<script>
+(()=>{
+ const catalogue = {
+ "Modern Classics":[
+  {n:"Bonneville T40",d:"A timeless modern classic with a 350cc TR Series single-cylinder engine, heritage styling and contemporary rider technology.",p:"From ₹2,79,999",facts:[["ENGINE","350cc TR Series"],["POWER","29 PS @ 7,000 rpm"],["TORQUE","31.2 Nm @ 5,500 rpm"],["SEAT HEIGHT","790 mm"]]},
+  {n:"Bonneville T40 Black",d:"A dark, confident Bonneville interpretation with blacked-out detailing and everyday usability.",p:"See current India pricing",facts:[["ENGINE","350cc TR Series"],["STYLE","Blacked-out details"],["CHARACTER","Classic Bonneville"],["TECH","Modern rider aids"]]},
+  {n:"Bonneville T4",d:"A more accessible Bonneville expression combining familiar British design, approachable performance and modern capability.",p:"See current India pricing",facts:[["ENGINE","350cc family"],["STYLE","Timeless Bonneville"],["CHARACTER","Approachable classic"],["RANGE","Modern Classics"]]},
+  {n:"Tracker 400",d:"Flat-track-inspired attitude, stripped-back design and a characterful 350cc TR Series engine.",p:"See current India pricing",facts:[["ENGINE","349cc TR Series"],["POWER","40 PS @ 8,750 rpm"],["TORQUE","32 Nm @ 7,500 rpm"],["GEARBOX","6-speed"]]},
+  {n:"Thruxton 400",d:"A contemporary café-racer interpretation with clip-on handlebars, distinctive styling and characterful performance.",p:"See current India pricing",facts:[["ENGINE","350cc TR Series family"],["STYLE","Café racer"],["ERGONOMICS","Clip-on handlebars"],["RANGE","Modern Classics"]]},
+  {n:"Speed 400",d:"A modern classic roadster built around agile handling, responsive performance and premium finish.",p:"From ₹2,34,140",facts:[["ENGINE","349cc liquid-cooled single"],["POWER","37 PS @ 8,500 rpm"],["TORQUE","32 Nm @ 7,000 rpm"],["SEAT HEIGHT","803 mm"]]},
+  {n:"Speed T4",d:"A stripped-back Speed with accessible handling, iconic roadster styling and modern capability.",p:"From ₹2,08,971",facts:[["ENGINE","350cc TR Series family"],["STYLE","Modern roadster"],["CHARACTER","Easy handling"],["RANGE","Modern Classics"]]},
+  {n:"Scrambler 400 X",d:"A versatile modern classic with scrambler attitude, agile handling and confident road manners.",p:"From ₹2,64,978",facts:[["ENGINE","350cc TR Series family"],["STYLE","Scrambler"],["CHARACTER","All-road versatility"],["RANGE","Modern Classics"]]},
+  {n:"Scrambler 400 XC",d:"An adventure-ready 400-class scrambler with spoked wheels, rugged equipment and all-surface intent.",p:"From ₹2,99,333",facts:[["ENGINE","350cc TR Series family"],["STYLE","Rugged scrambler"],["WHEELS","Spoked"],["RANGE","Modern Classics"]]},
+  {n:"Speed Twin 900",d:"A contemporary roadster combining classic twin-cylinder character, modern technology and everyday comfort.",p:"Check current India pricing",facts:[["FAMILY","900cc Modern Classic"],["STYLE","Classic roadster"],["CHARACTER","Twin-cylinder"],["RANGE","Modern Classics"]]},
+  {n:"Bonneville T100",d:"The iconic Bonneville silhouette with a 900cc twin, modern electronics and timeless British character.",p:"Check current India pricing",facts:[["FAMILY","900cc Bonneville"],["STYLE","Classic icon"],["ENGINE","Parallel twin"],["RANGE","Modern Classics"]]},
+  {n:"Scrambler 900",d:"A rugged road-ready scrambler blending versatile character, iconic design and modern capability.",p:"Check current India pricing",facts:[["FAMILY","900cc Modern Classic"],["STYLE","Scrambler"],["CHARACTER","All-road"],["RANGE","Modern Classics"]]},
+  {n:"Speed Twin 1200",d:"A high-performance modern classic with a powerful 1200cc twin and focused roadster character.",p:"Check current India pricing",facts:[["FAMILY","1200cc Modern Classic"],["ENGINE","Parallel twin"],["STYLE","Performance classic"],["RANGE","Modern Classics"]]},
+  {n:"Bonneville T120",d:"A larger-capacity Bonneville with classic proportions, premium finish and modern rider technology.",p:"Check current India pricing",facts:[["FAMILY","1200cc Bonneville"],["ENGINE","Parallel twin"],["STYLE","Heritage icon"],["RANGE","Modern Classics"]]},
+  {n:"Bonneville Bobber",d:"A distinctive custom-inspired Bonneville with minimalist lines and unmistakable character.",p:"Check current India pricing",facts:[["FAMILY","Bonneville"],["STYLE","Bobber"],["CHARACTER","Custom-inspired"],["RANGE","Modern Classics"]]},
+  {n:"Bonneville Speedmaster",d:"A relaxed Bonneville cruiser with classic British design and touring-friendly character.",p:"Check current India pricing",facts:[["FAMILY","Bonneville"],["STYLE","Cruiser"],["CHARACTER","Relaxed ride"],["RANGE","Modern Classics"]]},
+  {n:"Scrambler 1200 X",d:"A large-capacity scrambler combining modern classic design with versatile road and trail capability.",p:"Check current India pricing",facts:[["FAMILY","1200cc Modern Classic"],["STYLE","Scrambler"],["CHARACTER","Versatile"],["RANGE","Modern Classics"]]}
+ ],
+ "Roadsters":[
+  {n:"Street Triple 798 RS",d:"The new Moto2-derived 798cc triple delivers 135PS and 86Nm, paired with a track-developed chassis and advanced rider technology.",p:"From ₹14,39,000",facts:[["ENGINE","798cc inline triple"],["POWER","135 PS @ 11,500 rpm"],["TORQUE","86 Nm @ 9,250 rpm"],["WET WEIGHT","183 kg"]]},
+  {n:"Street Triple 765",d:"A performance naked roadster powered by Triumph's triple engine, with agile handling and rider-focused technology.",p:"Check current India pricing",facts:[["ENGINE","765cc triple family"],["STYLE","Performance roadster"],["CHARACTER","Agile handling"],["RANGE","Roadsters"]]},
+  {n:"Speed Triple 1200 RS",d:"The flagship Speed Triple roadster blends triple-powered performance, precision handling and advanced technology.",p:"From ₹21,59,000",facts:[["ENGINE","1200cc triple family"],["STYLE","Hyper roadster"],["CHARACTER","Performance focus"],["RANGE","Roadsters"]]},
+  {n:"Trident 660",d:"A middleweight roadster with triple-cylinder performance, retro-modern styling and rider-focused technology.",p:"From ₹8,99,000",facts:[["ENGINE","660cc triple"],["STYLE","Roadster"],["CHARACTER","Responsive performance"],["RANGE","Roadsters"]]},
+  {n:"Daytona 660",d:"A middleweight sport motorcycle with triple-cylinder character and a dedicated supersport stance.",p:"Check current India pricing",facts:[["ENGINE","660cc triple family"],["STYLE","Supersport"],["CHARACTER","Sport-focused"],["RANGE","Roadsters"]]}
+ ],
+ "Adventure":[
+  {n:"Tiger 900 GT Pro",d:"A road-focused adventure motorcycle designed for long-distance comfort, technology and confident handling.",p:"Check current India pricing",facts:[["FAMILY","Tiger 900"],["FOCUS","Road adventure"],["TECH","Rider-focused electronics"],["RANGE","Adventure"]]},
+  {n:"Tiger 900 Rally Pro",d:"An adventure-focused Tiger with equipment and capability aimed at varied terrain.",p:"Check current India pricing",facts:[["FAMILY","Tiger 900"],["FOCUS","Adventure / off-road"],["TECH","Rider modes"],["RANGE","Adventure"]]},
+  {n:"Tiger 1200 GT Pro",d:"A long-distance adventure tourer with semi-active suspension, radar assistance and connected technology.",p:"Check current India pricing",facts:[["ENGINE","1200cc triple family"],["TANK","20 litres"],["SUSPENSION","Showa EERA"],["RANGE","Adventure"]]},
+  {n:"Tiger 1200 GT Explorer",d:"A road-focused long-distance Tiger with a 30-litre tank and extensive touring equipment.",p:"Check current India pricing",facts:[["ENGINE","1200cc triple family"],["TANK","30 litres"],["SUSPENSION","Showa EERA"],["RANGE","Adventure"]]},
+  {n:"Tiger 1200 Rally Pro",d:"A more off-road-oriented large adventure model with spoked wheels and Off-road Pro mode.",p:"Check current India pricing",facts:[["ENGINE","1200cc triple family"],["WHEELS","Spoked"],["MODE","Off-road Pro"],["RANGE","Adventure"]]},
+  {n:"Tiger 1200 Rally Explorer",d:"The long-range, off-road-focused Tiger 1200 with a 30-litre tank and advanced touring technology.",p:"Check current India pricing",facts:[["ENGINE","1200cc triple family"],["TANK","30 litres"],["WHEELS","Spoked"],["RANGE","Adventure"]]}
+ ],
+ "Rocket 3":[
+  {n:"Rocket 3 Storm R",d:"A muscular roadster powered by Triumph's high-capacity production motorcycle engine, with a roadster riding position.",p:"Check current India pricing",facts:[["FAMILY","Rocket 3 Storm"],["STYLE","Muscle roadster"],["CHARACTER","High-capacity triple"],["RANGE","Rocket 3"]]},
+  {n:"Rocket 3 Storm GT",d:"A relaxed, touring-oriented interpretation of the Rocket 3 Storm with distinctive road presence.",p:"Check current India pricing",facts:[["FAMILY","Rocket 3 Storm"],["STYLE","Muscle cruiser"],["CHARACTER","High-capacity triple"],["RANGE","Rocket 3"]]}
+ ],
+ "350cc Modern Classics":[
+  {n:"Bonneville T40",d:"A new-generation Bonneville with 350cc TR Series engine and classic design.",p:"From ₹2,79,999",facts:[["ENGINE","350cc"],["POWER","29 PS"],["TORQUE","31.2 Nm"],["SEAT HEIGHT","790 mm"]]},
+  {n:"Bonneville T40 Black",d:"A darker Bonneville T40 treatment with blacked-out styling.",p:"See current India pricing",facts:[["ENGINE","350cc"],["STYLE","Black finish"],["FAMILY","Bonneville"],["RANGE","350cc"]]},
+  {n:"Tracker 400",d:"Flat-track-inspired styling with a 349cc single-cylinder engine.",p:"See current India pricing",facts:[["ENGINE","349cc"],["POWER","40 PS"],["TORQUE","32 Nm"],["GEARBOX","6-speed"]]},
+  {n:"Thruxton 400",d:"A café-racer-inspired model with clip-on handlebars and contemporary performance.",p:"See current India pricing",facts:[["ENGINE","350cc family"],["STYLE","Café racer"],["ERGONOMICS","Clip-on bars"],["RANGE","350cc"]]},
+  {n:"Speed 400",d:"A modern classic roadster with responsive single-cylinder performance.",p:"From ₹2,34,140",facts:[["ENGINE","349cc"],["POWER","37 PS"],["TORQUE","32 Nm"],["SEAT HEIGHT","803 mm"]]},
+  {n:"Speed T4",d:"A stripped-back Speed with approachable roadster character.",p:"From ₹2,08,971",facts:[["ENGINE","350cc family"],["STYLE","Roadster"],["CHARACTER","Accessible performance"],["RANGE","350cc"]]},
+  {n:"Scrambler 400 X",d:"A versatile scrambler with confident handling and all-road attitude.",p:"From ₹2,64,978",facts:[["ENGINE","350cc family"],["STYLE","Scrambler"],["CHARACTER","All-road"],["RANGE","350cc"]]},
+  {n:"Scrambler 400 XC",d:"A rugged scrambler with spoked wheels and off-road intent.",p:"From ₹2,99,333",facts:[["ENGINE","350cc family"],["WHEELS","Spoked"],["STYLE","Scrambler"],["RANGE","350cc"]]}
+ ],
+ "Off-road":[
+  {n:"TF 250-X",d:"Triumph's motocross-focused off-road motorcycle, developed for competition use.",p:"Check local availability",facts:[["FAMILY","TF motocross"],["FOCUS","Motocross"],["RANGE","Off-road"],["DETAILS","Market availability varies"]]},
+  {n:"TF 450-E",d:"An enduro-focused off-road motorcycle from Triumph's TF range.",p:"Check local availability",facts:[["FAMILY","TF enduro"],["FOCUS","Enduro"],["RANGE","Off-road"],["DETAILS","Market availability varies"]]}
+ ]
+ };
+ const modal=document.getElementById('bikeModal'),list=document.getElementById('bikeList'),detail=document.getElementById('bikeDetail');
+ function showBike(family,index=0){
+  const bikes=catalogue[family]||[];list.innerHTML='';
+  bikes.forEach((bike,i)=>{const b=document.createElement('button');b.className='bike-choice'+(i===index?' active':'');b.type='button';b.textContent=bike.n;b.addEventListener('click',()=>showBike(family,i));list.appendChild(b)});
+  const b=bikes[index];if(!b)return;
+  detail.innerHTML='<div class="eyebrow">'+family.toUpperCase()+' / MOTORCYCLE DETAILS</div><h2>'+b.n+'</h2><p>'+b.d+'</p><div class="bike-price">'+b.p+'</div><div class="bike-facts">'+b.facts.map(x=>'<div class="bike-fact"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('')+'</div><p class="bike-note">Specifications and prices shown are a concise reference from publicly available Triumph India information where verified. Equipment, pricing and availability can vary by model year and location. This concept uses original summaries, not a copy of Triumph's full copyrighted page.</p><div class="bike-actions"><a href="https://www.triumphmotorcycles.in/book-a-test-ride" target="_blank" rel="noreferrer">BOOK A TEST RIDE ↗</a><a href="https://www.triumphmotorcycles.in/find-a-dealer" target="_blank" rel="noreferrer">FIND A DEALER ↗</a></div>';
+  [...list.children].forEach((el,i)=>el.classList.toggle('active',i===index));
+ }
+ function openFamily(family){modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('bikeModalTitle').textContent=family.toUpperCase()+' / EXPLORE THE RANGE';showBike(family)}
+ function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+ document.querySelectorAll('[data-family]').forEach(el=>el.addEventListener('click',()=>openFamily(el.dataset.family)));
+ document.getElementById('bikeClose').addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+})();
+</script>
+
 </body></html>
