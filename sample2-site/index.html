@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061426">
+<link rel="icon" type="image/png" href="../assets/triumph-for-the-ride.png?v=2">
+<link rel="apple-touch-icon" href="../assets/triumph-for-the-ride.png?v=2">
+<title>TRIUMPH MOTORCYCLES — Sample 2</title>
+<meta name="description" content="A premium blue-dark Triumph motorcycle showroom concept.">
+
+<style>
+:root{--bg:#050d18;--panel:#0a1a2c;--blue:#2c9cff;--ice:#b9ddff;--white:#f4f8fc;--muted:#a9bacb;--line:#8fcaff30}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}
+.header{height:82px;position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;justify-content:flex-start;padding:0 5.5vw;background:#04101de8;border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+.brand-logo{display:block;width:150px;height:46px;object-fit:contain;object-position:left center;flex:0 0 auto;filter:brightness(0) invert(1)}
+.nav{display:flex;align-items:center;gap:26px;margin-left:auto;margin-right:28px}.nav a{font-size:11px;font-weight:800;letter-spacing:.13em;color:#d5e5f5;transition:color .2s}.nav a:hover{color:#63baff}
+.header-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 20px;background:linear-gradient(110deg,#0875df,#31a8ff);color:#fff;font-size:11px;font-weight:800;letter-spacing:.14em;box-shadow:0 8px 28px #168cff30;transition:transform .2s,box-shadow .2s}.header-cta:hover,.button:hover{transform:translateY(-2px);box-shadow:0 14px 34px #168cff55}
+.hero{min-height:760px;height:100svh;position:relative;display:flex;align-items:center;overflow:hidden;background:#061426;padding:110px 9vw 70px}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%;filter:brightness(.58) saturate(.78) contrast(1.08)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#020916f5 0%,#06172bd9 34%,#06172b35 76%),linear-gradient(0deg,#050d18 0%,transparent 30%,#050d1850 100%);z-index:1}
+.hero-content{position:relative;z-index:2;max-width:660px;padding-top:45px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.25em;color:#8dceff}.kicker:before{content:"";display:inline-block;width:34px;height:2px;background:var(--blue);vertical-align:middle;margin-right:13px}
+.hero h1{font:900 clamp(76px,10.5vw,150px)/.78 Impact,Arial Narrow,sans-serif;letter-spacing:-.025em;margin:30px 0 26px;text-transform:uppercase}.hero h1 span{color:#8fcaff}
+.hero-copy{max-width:490px;color:#d3dfec;font-size:17px;line-height:1.9}.hero-actions{display:flex;align-items:center;gap:28px;margin-top:34px}.text-link{font-size:11px;font-weight:800;letter-spacing:.14em;border-bottom:1px solid #8fcaff;padding:0 0 8px}
+.hero-meta{position:absolute;z-index:2;bottom:34px;left:5.5vw;right:5.5vw;display:flex;justify-content:space-between;color:#d2e2f2;font-size:10px;font-weight:800;letter-spacing:.2em}
+.sound{position:absolute;z-index:3;right:5.5vw;bottom:88px;border:1px solid #a8d8ff80;background:#06172bd9;color:#fff;padding:13px 17px;font-size:10px;font-weight:800;letter-spacing:.15em;cursor:pointer}
+.sound:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#54b4ff;margin-right:10px;box-shadow:0 0 12px #54b4ff}
+.section{padding:110px 9vw}.section-head{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:44px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.23em;color:#80c6ff}.section h2{font:800 clamp(52px,7vw,92px)/.86 Impact,Arial Narrow,sans-serif;margin:17px 0 0;text-transform:uppercase}.section h2 span{color:#82c8ff}.section-intro{max-width:420px;color:var(--muted);font-size:15px;line-height:1.9}
+.range{background:linear-gradient(180deg,#071426,#050d18);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.range-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.range-item{min-height:185px;position:relative;padding:28px 30px;background:linear-gradient(110deg,#0d2742,#08182a 70%);border:1px solid #8fcaff2c;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .25s,border-color .25s,background .25s}
+.range-item:after{content:"";position:absolute;right:-35px;top:-65px;width:210px;height:210px;border:1px solid #8fcaff1c;border-radius:50%;box-shadow:0 0 55px #168cff12;pointer-events:none}
+.range-item:hover{transform:translateY(-4px);border-color:#62baff;background:linear-gradient(110deg,#12375b,#091a2d)}
+.range-top{display:flex;justify-content:space-between;align-items:center;color:#8fcaff;font-size:10px;font-weight:800;letter-spacing:.18em}
+.range-name{font:800 clamp(38px,5vw,64px)/.9 Impact,Arial Narrow,sans-serif;letter-spacing:.01em;margin-top:28px}
+.range-foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;color:#c3d8eb;font-size:11px;font-weight:700;letter-spacing:.1em}
+.range-foot b{color:#8fcaff;font-size:18px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center;background:#081526}
+.feature-copy p{font-size:16px;line-height:2;color:#b9cadd;max-width:550px}.feature-mark{min-height:390px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(140deg,#12365a,#071322);border:1px solid var(--line);overflow:hidden}
+.feature-mark:before,.feature-mark:after{content:"";position:absolute;border:1px solid #a5d7ff2c;border-radius:50%;width:330px;height:330px}.feature-mark:after{width:245px;height:245px}
+.feature-mark strong{position:relative;z-index:1;font:900 clamp(70px,10vw,130px)/.8 Impact,Arial Narrow,sans-serif;letter-spacing:.04em;color:#eaf5ff;text-shadow:0 0 50px #299dff66}
+.experience-links{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.experience-links a{background:#071322;padding:32px 25px;min-height:150px;transition:background .2s}.experience-links a:hover{background:#102b48}
+.experience-links small{display:block;color:#81c7ff;font-size:10px;font-weight:800;letter-spacing:.2em}.experience-links strong{display:block;font:700 29px Impact,Arial Narrow,sans-serif;margin:18px 0 8px}.experience-links span{font-size:11px;color:#a9bacb}
+.cta{padding:100px 9vw;background:radial-gradient(ellipse at 80% 50%,#124879 0,#0a2039 30%,#050d18 72%);border-top:1px solid var(--line)}
+.cta h2{font:900 clamp(64px,10vw,130px)/.82 Impact,Arial Narrow,sans-serif;margin:20px 0;text-transform:uppercase}.cta h2 span{color:#8fcaff}.cta p{max-width:560px;color:#d1dfed;font-size:17px;line-height:1.9}.cta-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px}.outline{border:1px solid #8fcaff;padding:15px 20px;font-size:11px;font-weight:800;letter-spacing:.13em}
+.footer{padding:28px 5.5vw;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);color:#8fa6bf;font-size:10px;letter-spacing:.12em}
+@media(max-width:900px){.brand-logo{width:118px;height:40px}.nav{gap:13px}.nav a{font-size:9px}.header-cta{padding:12px;font-size:9px}.experience-links{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.header{height:70px;padding:0 6vw}.brand-logo{width:112px;height:38px}.nav{display:none}.header-cta{font-size:9px;padding:12px}.hero{min-height:720px;padding:120px 7vw 80px}.hero-video{object-position:61% center}.hero h1{font-size:clamp(78px,19vw,116px)}.hero-copy{font-size:15px}.hero-actions{align-items:flex-start;flex-direction:column;gap:22px}.hero-meta{left:7vw;right:7vw;bottom:25px;font-size:8px;gap:10px;flex-wrap:wrap}.sound{right:7vw;bottom:85px}.section{padding:75px 7vw}.section-head{display:block}.section-intro{margin-top:22px;font-size:14px}.range-grid{grid-template-columns:1fr}.range-item{min-height:160px}.feature{grid-template-columns:1fr;gap:32px}.feature-mark{min-height:270px}.experience-links{grid-template-columns:1fr 1fr}.experience-links a{padding:24px 18px;min-height:130px}.experience-links strong{font-size:24px}.cta{padding:80px 7vw}.cta h2{font-size:clamp(66px,18vw,100px)}.cta p{font-size:15px}.footer{padding:25px 7vw;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Local motorcycle catalogue and detail viewer */
+.range-item{font:inherit;text-align:left;color:inherit;cursor:pointer;width:100%}
+.bike-modal{display:none;position:fixed;inset:0;z-index:60;background:#020811f2;backdrop-filter:blur(18px);overflow:auto;padding:34px 4vw}
+.bike-modal.open{display:block}
+.bike-shell{max-width:1240px;margin:28px auto;background:#07182a;border:1px solid #8fcaff40;box-shadow:0 30px 100px #000b;min-height:75vh}
+.bike-modal-head{display:flex;justify-content:space-between;align-items:center;padding:22px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#07182af2;z-index:2}
+.bike-modal-head strong{font:800 27px Impact,Arial Narrow,sans-serif;letter-spacing:.12em}
+.bike-close{background:transparent;border:1px solid #8fcaff70;color:#fff;padding:10px 15px;cursor:pointer}
+.bike-modal-body{padding:28px;display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);gap:28px}
+.bike-list{display:grid;gap:9px;align-content:start}
+.bike-choice{border:1px solid #8fcaff28;background:#0b2035;color:#dcecff;text-align:left;padding:17px 18px;cursor:pointer;font-weight:800;letter-spacing:.04em}
+.bike-choice.active,.bike-choice:hover{border-color:#58b7ff;background:#123456;color:#fff}
+.bike-detail{border:1px solid #8fcaff30;background:linear-gradient(145deg,#102b47,#071525);padding:28px;min-height:460px}
+.bike-detail .bike-photo{display:block;width:100%;height:clamp(210px,30vw,360px);object-fit:cover;object-position:center 52%;background:#06101d;border:1px solid #8fcaff35;margin:0 0 25px}.bike-detail .bike-photo-caption{font-size:9px!important;letter-spacing:.16em;text-transform:uppercase;color:#8fcaff!important;margin:-15px 0 22px}
+.bike-detail .eyebrow{margin-bottom:14px}
+.bike-detail h2{font:900 clamp(48px,7vw,82px)/.9 Impact,Arial Narrow,sans-serif;margin:0 0 18px}
+.bike-detail p{color:#c4d7e9;line-height:1.85}
+.bike-price{font:700 25px Impact,Arial Narrow,sans-serif;color:#9bd4ff;margin:20px 0}
+.bike-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:24px 0}
+.bike-fact{padding:13px;background:#061323;border:1px solid #8fcaff20}
+.bike-fact small{display:block;color:#88caff;font-size:9px;letter-spacing:.15em;font-weight:800;margin-bottom:6px}
+.bike-fact b{font-size:14px}
+.bike-note{font-size:11px!important;color:#8ea8c2!important}
+.bike-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.bike-actions a{display:inline-flex;padding:13px 16px;border:1px solid #70bfff;color:#fff;font-size:10px;font-weight:800;letter-spacing:.12em}
+@media(max-width:720px){.bike-modal{padding:8px}.bike-shell{margin:8px auto}.bike-modal-body{grid-template-columns:1fr;padding:15px}.bike-modal-head{padding:16px}.bike-detail{padding:20px;min-height:0}.bike-facts{grid-template-columns:1fr 1fr}}
+
+
+.header{justify-content:space-between;gap:18px}.brand-logo{width:132px;height:42px}.nav{gap:18px;margin:0;justify-content:center}.nav a{white-space:nowrap}
+.nav-drop{position:relative}.nav-menu{display:none;position:absolute;top:100%;left:-18px;min-width:180px;padding:10px;background:#07182a;border:1px solid #8fcaff55;box-shadow:0 18px 40px #0009}.nav-drop:hover .nav-menu,.nav-drop:focus-within .nav-menu{display:grid}.nav-menu a{padding:12px 10px;font-size:10px}.nav-menu a:hover{background:#123456}
+.header-tools{display:flex;align-items:center;gap:16px;flex:0 0 auto}.region{font-size:10px;font-weight:800;letter-spacing:.14em;color:#cde5fb;white-space:nowrap}
+.promo-strip{padding:65px 5.5vw;background:#061222;border-bottom:1px solid var(--line)}.promo-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}.promo-head h2{font:800 clamp(40px,5vw,68px)/.9 Impact,Arial Narrow,sans-serif;margin:12px 0 0}
+.promo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.promo-card{min-height:350px;position:relative;overflow:hidden;border:1px solid #8fcaff30;background:radial-gradient(ellipse at 70% 25%,#5eb9ff35,transparent 48%),linear-gradient(145deg,#153b60,#071526 72%);display:flex;flex-direction:column;justify-content:end;padding:28px}.promo-card:nth-child(2){background:radial-gradient(ellipse at 70% 25%,#a5c9d635,transparent 48%),linear-gradient(145deg,#24445a,#071526 72%)}.promo-card:nth-child(3){background:radial-gradient(ellipse at 70% 25%,#d8e9f035,transparent 48%),linear-gradient(145deg,#394b58,#071526 72%)}
+.promo-visual{position:absolute;inset:0;display:grid;place-items:center;color:#d7ecff35;font:900 clamp(64px,8vw,112px)/.8 Impact,Arial Narrow,sans-serif;letter-spacing:-.04em;transform:rotate(-8deg);pointer-events:none}.promo-card>*{position:relative;z-index:1}.promo-tag{font-size:10px;font-weight:800;letter-spacing:.2em;color:#94d2ff}.promo-card h3{font:800 clamp(30px,3.5vw,48px)/.9 Impact,Arial Narrow,sans-serif;margin:12px 0}.promo-card p{font-size:13px;color:#d4e5f5;margin:0 0 18px}.promo-card a{display:inline-flex;align-self:flex-start;border-bottom:1px solid #8fcaff;padding-bottom:7px;font-size:10px;font-weight:800;letter-spacing:.16em}
+.journey{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center;background:#081827}.journey-copy p{font-size:15px;line-height:1.9;color:#c0d1e2;max-width:560px}.journey-panel{min-height:320px;padding:32px;display:flex;flex-direction:column;justify-content:end;border:1px solid #8fcaff38;background:linear-gradient(145deg,#173b5b,#081525 75%);position:relative;overflow:hidden}.journey-panel:before{content:"TRIUMPH";position:absolute;top:30px;left:22px;font:900 clamp(60px,9vw,110px)/.8 Impact,Arial Narrow,sans-serif;color:#d8efff12}.journey-panel strong{font:800 34px Impact,Arial Narrow,sans-serif;position:relative}.journey-panel span{color:#a9c0d6;font-size:12px;line-height:1.7;position:relative;margin:10px 0 18px}
+.discover-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.discover-tile{min-height:150px;padding:22px;border:1px solid #8fcaff30;background:linear-gradient(145deg,#102b47,#071525);display:flex;flex-direction:column;justify-content:space-between;transition:.2s}.discover-tile:hover{border-color:#7bc5ff;transform:translateY(-3px)}.discover-tile small{font-size:9px;color:#8bcaff;letter-spacing:.16em;font-weight:800}.discover-tile strong{font:800 27px Impact,Arial Narrow,sans-serif}.discover-tile span{font-size:10px;color:#a9bfd3}
+.story-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.story-card{min-height:235px;padding:24px;display:flex;flex-direction:column;justify-content:end;border:1px solid #8fcaff30;background:radial-gradient(ellipse at 70% 20%,#70bfff30,transparent 50%),linear-gradient(145deg,#1b3a56,#071525 75%)}.story-card small{font-size:9px;letter-spacing:.18em;color:#8bcaff;font-weight:800}.story-card strong{font:800 28px Impact,Arial Narrow,sans-serif;margin-top:12px}.story-card p{font-size:12px;color:#b6c9dc;line-height:1.7}
+.site-footer{padding:60px 5.5vw 25px;background:#030a13;border-top:1px solid var(--line)}.footer-links{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-bottom:45px}.footer-links h4{font-size:10px;letter-spacing:.18em;color:#85c9ff;margin:0 0 16px}.footer-links a{display:block;color:#b4c5d7;font-size:11px;margin:11px 0}.footer-bottom{border-top:1px solid #8fcaff22;padding-top:22px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:#8198ae;font-size:9px;letter-spacing:.12em}
+@media(max-width:1050px){.header{padding:0 3vw}.brand-logo{width:105px}.nav{gap:10px}.nav a{font-size:9px}.header-tools{gap:10px}}
+@media(max-width:760px){.header{height:70px;padding:0 6vw}.brand-logo{width:112px;height:38px}.nav{display:none}.header-tools{margin-left:auto}.promo-strip{padding:55px 7vw}.promo-grid{grid-template-columns:1fr}.promo-card{min-height:285px}.promo-head{display:block}.journey{grid-template-columns:1fr}.journey-panel{min-height:250px}.discover-grid,.story-grid{grid-template-columns:repeat(2,1fr)}.footer-links{grid-template-columns:repeat(2,1fr)}}
+
+/* Cinematic midnight-blue entry sequence */
+.entry-intro{position:fixed;inset:0;z-index:1000;background:#020712;display:grid;place-items:center;overflow:hidden;transition:opacity 1.1s ease,visibility 1.1s ease}
+.entry-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.entry-intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.34) saturate(.55) contrast(1.16) hue-rotate(5deg)}
+.entry-intro:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#020713eF 0%,#061a32a8 45%,#02071375 100%),linear-gradient(0deg,#020713 0%,transparent 40%,#02071380 100%)}
+.entry-intro:after{content:"";position:absolute;inset:16px;border:1px solid #8fcaff30;z-index:2;pointer-events:none}
+.entry-copy{position:relative;z-index:3;width:min(900px,86vw);text-align:center;padding:30px}
+.entry-kicker{color:#8bcaff;font-size:11px;font-weight:800;letter-spacing:.32em}
+.entry-title{font:900 clamp(58px,10vw,132px)/.84 Impact,Arial Narrow,sans-serif;letter-spacing:-.025em;color:#f2f8ff;margin:24px 0;text-shadow:0 10px 45px #000}
+.entry-title span{color:#86caff}
+.entry-sub{font-size:12px;letter-spacing:.24em;color:#c2d9ee}
+.entry-actions{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:38px;flex-wrap:wrap}
+.entry-start{border:1px solid #8fcaff;background:linear-gradient(110deg,#075cae,#167fd0);color:white;padding:17px 27px;font-size:11px;font-weight:900;letter-spacing:.2em;cursor:pointer;box-shadow:0 0 35px #168cff40}
+.entry-skip{border:0;border-bottom:1px solid #8fcaff80;background:transparent;color:#d8eaff;padding:12px 4px;font-size:10px;font-weight:800;letter-spacing:.18em;cursor:pointer}
+@media(max-width:600px){.entry-intro:after{inset:9px}.entry-copy{padding:15px}.entry-sub{font-size:9px;line-height:1.8}}
+
+
+.entry-title-wrap{display:flex!important;align-items:center;justify-content:center;gap:clamp(20px,3.5vw,48px);margin:24px auto;position:relative;z-index:4}.entry-title-wrap .entry-title{margin:0;text-align:left;flex:0 1 auto}.entry-emblem{display:block!important;visibility:visible!important;width:clamp(100px,13vw,168px)!important;height:clamp(100px,13vw,168px)!important;max-width:30vw;object-fit:contain;object-position:center;filter:brightness(0) invert(1) drop-shadow(0 0 18px #64baff)!important;opacity:1!important;flex:0 0 auto;position:relative;z-index:5}
+@media(max-width:600px){.entry-title-wrap{gap:12px}.entry-emblem{width:76px!important;height:76px!important;max-width:24vw}.entry-title-wrap .entry-title{font-size:clamp(44px,10.5vw,68px)}}
+
+/* Visible brand lockup: transparent emblem + clear wordmark */
+.brand{display:flex;align-items:center;gap:12px;min-width:190px;flex:0 0 auto}
+.brand-logo{width:42px!important;height:42px!important;object-fit:contain;filter:none!important;opacity:1!important}
+.brand-wordmark{font:900 25px/1 Impact,Arial Narrow,sans-serif;letter-spacing:.12em;color:#f4f8fc;text-shadow:0 0 18px #3a9fff55;white-space:nowrap}
+.entry-emblem{filter:none!important;opacity:1!important;background:transparent!important}
+@media(max-width:760px){.brand{min-width:0;gap:8px}.brand-logo{width:36px!important;height:36px!important}.brand-wordmark{font-size:21px}}
+/* Cinematic topic-to-topic transitions */
+.section-wipe{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0;background:linear-gradient(100deg,transparent 8%,#168cff18 38%,#b9ddff55 50%,#168cff18 62%,transparent 92%);transform:translateX(-120%) skewX(-12deg)}
+.section-wipe.play{opacity:1;animation:sectionWipe .82s cubic-bezier(.22,.75,.25,1) both}
+@keyframes sectionWipe{0%{transform:translateX(-120%) skewX(-12deg);opacity:0}18%{opacity:1}100%{transform:translateX(120%) skewX(-12deg);opacity:0}}
+.topic-reveal{opacity:0;transform:translateY(34px) scale(.985);filter:blur(7px);transition:opacity .85s ease,transform .95s cubic-bezier(.2,.75,.2,1),filter .85s ease}
+.topic-reveal.is-visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+.topic-stagger>*{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .75s cubic-bezier(.2,.75,.2,1)}
+.topic-stagger.is-visible>*{opacity:1;transform:translateY(0)}
+.topic-stagger.is-visible>*:nth-child(2){transition-delay:.08s}
+.topic-stagger.is-visible>*:nth-child(3){transition-delay:.16s}
+.topic-stagger.is-visible>*:nth-child(4){transition-delay:.24s}
+.topic-stagger.is-visible>*:nth-child(5){transition-delay:.32s}
+.topic-stagger.is-visible>*:nth-child(6){transition-delay:.4s}
+@media(prefers-reduced-motion:reduce){.topic-reveal,.topic-stagger>*{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}.section-wipe{display:none}}
+
+
+/* Exact user-supplied Triumph lockup */
+.brand-logo{width:112px!important;height:84px!important;object-fit:contain!important;object-position:center!important;filter:none!important;opacity:1!important}
+.entry-emblem{width:clamp(150px,19vw,230px)!important;height:clamp(112px,15vw,175px)!important;object-fit:contain!important;filter:none!important;opacity:1!important}
+@media(max-width:600px){.brand-logo{width:88px!important;height:66px!important}.entry-emblem{width:118px!important;height:88px!important}}
+</style>
+</head>
+<body>
+
+<div class="entry-intro" id="entryIntro" aria-label="Triumph cinematic introduction">
+ <video id="entryVideo" autoplay muted playsinline preload="auto" poster="../assets/triumph-tab.jpg">
+  <source src="../assets/Introducing-the-NEW-SnapYT.App%20(2).mp4" type="video/mp4">
+ </video>
+ <div class="entry-copy">
+  <div class="entry-kicker">A NEW RIDING EXPERIENCE BEGINS</div>
+  <div class="entry-title-wrap"><img class="entry-emblem" src="../assets/triumph-for-the-ride.png?v=2" alt="Triumph — For the Ride"><div class="entry-title">FEEL THE<br><span>THUNDER.</span></div></div>
+  <div class="entry-sub">TRIUMPH MOTORCYCLES · MIDNIGHT BLUE EDITION</div>
+  <div class="entry-actions">
+   <button class="entry-start" id="entryStart" type="button">▶ START EXPERIENCE</button>
+   <button class="entry-skip" id="entrySkip" type="button">SKIP INTRO</button>
+  </div>
+ </div>
+</div>
+
+
+<header class="header">\n<a class="brand" href="#home" aria-label="Triumph home"><img class="brand-logo" src="../assets/triumph-for-the-ride.png?v=2" alt="Triumph — For the Ride"></a>
+<nav class="nav" aria-label="Main navigation"><div class="nav-drop"><a href="#range">MOTORCYCLES⌄</a><div class="nav-menu"><a href="#range">Adventure</a><a href="#range">Classic</a><a href="#range">Roadsters</a><a href="#range">Rocket 3</a><a href="#range">Reviews</a><a href="#offers">Offers</a></div></div><a href="#experience">ACCESSORIES</a><a href="#experience">CLOTHING</a><a href="#owners">OWNERS</a><a href="#discover">DISCOVER</a><a href="#racing">RACING</a><a href="#dealer">DEALER</a></nav><div class="header-tools"><a class="region" href="#dealer">⌖ INDIA</a><a class="header-cta" href="#contact">BOOK NOW ↗</a></div>
+</header>
+<main id="home">
+<section class="hero">
+<video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="../assets/triumph-tab.jpg"><source src="../assets/TRIUMPH%20MOTORCYCLES%20%20FOR%20THOSE%20WHO%20KNOW%20THE%20DIFFERENCE%20(1).mp4" type="video/mp4"></video>
+<div class="hero-content"><div class="kicker">THE TRIUMPH MOTORCYCLE EXPERIENCE</div><h1>MAKE<br>EVERY<br><span>RIDE</span><br>COUNT.</h1><p class="hero-copy">Distinctive British character. Engineering made to move you. Find the Triumph that turns every journey into something worth remembering.</p><div class="hero-actions"><a class="button" href="#range">EXPLORE MOTORCYCLES <span>↗</span></a><a class="text-link" href="#contact" target="_blank" rel="noreferrer">BOOK YOUR TEST RIDE</a></div></div>
+<button class="sound" id="soundToggle" type="button" aria-pressed="false">▶ TAP FOR VIDEO SOUND</button>
+<div class="hero-meta"><span>TRIUMPH MOTORCYCLES</span><span>BUILT FOR THE RIDE</span><span>SCROLL TO EXPLORE ↓</span></div>
+</section>
+
+<section class="promo-strip" id="featured"><div class="promo-head"><div><div class="eyebrow">LATEST MOTORCYCLE SPOTLIGHT</div><h2>BUILT TO MOVE YOU.</h2></div><p class="section-intro">Meet the latest machines in the Triumph range.</p></div><div class="promo-grid">
+<article class="promo-card"><div class="promo-visual">798 RS</div><div class="promo-tag">NEW / ROADSTER</div><h3>NEW STREET TRIPLE 798 RS</h3><p>Track forged.</p><a href="#range">VIEW BIKE ↗</a></article>
+<article class="promo-card"><div class="promo-visual">TIGER</div><div class="promo-tag">NEW / ADVENTURE</div><h3>NEW TIGER 1200 RANGE</h3><p>Ultimate Adventure Companion.</p><a href="#range">VIEW BIKE ↗</a></article>
+<article class="promo-card"><div class="promo-visual">T40</div><div class="promo-tag">NEW / 100% BONNEVILLE</div><h3>BONNEVILLE T40</h3><p>Bonneville T40 · Bonneville T40 Black.</p><a href="#range">VIEW BIKE ↗</a></article>
+</div></section>
+<section class="section journey" id="dealer"><div class="journey-copy"><div class="eyebrow">START YOUR NEXT CHAPTER</div><h2>YOUR TRIUMPH<br><span>JOURNEY STARTS HERE.</span></h2><p>Build your perfect ride, save your progress, and get answers when you need them. Find your local dealer to speak to an expert or book a test ride today.</p><a class="button" href="#contact">FIND A DEALER ↗</a></div><div class="journey-panel"><strong>YOUR NEXT RIDE IS CLOSER.</strong><span>Explore the range, talk to a local expert and arrange a test ride.</span><a class="text-link" href="#contact">FIND YOUR LOCAL DEALER ↗</a></div></section>
+<section class="section" id="offers"><div class="section-head"><div><div class="eyebrow">SUPPORT FOR EVERY JOURNEY</div><h2>ALWAYS BE<br><span>RIDE READY.</span></h2></div><p class="section-intro">Explore ownership, experiences and the latest from the Triumph world.</p></div><div class="story-grid">
+<article class="story-card"><small>OWNERSHIP</small><strong>OFFERS & FINANCE</strong><p>Explore finance information and available offers.</p><a class="text-link" href="#contact">EXPLORE ↗</a></article>
+<article class="story-card"><small>ON THE ROAD</small><strong>TOURING EXPERIENCES</strong><p>Find inspiration for your next ride.</p><a class="text-link" href="#discover">DISCOVER ↗</a></article>
+<article class="story-card"><small>FROM TRIUMPH</small><strong>TRIUMPH NEWS</strong><p>Stories, updates and the latest announcements.</p><a class="text-link" href="#discover">READ MORE ↗</a></article>
+<article class="story-card" id="racing"><small>COMPETITION</small><strong>TRIUMPH RACING</strong><p>Discover Triumph's racing world.</p><a class="text-link" href="#racing">EXPLORE ↗</a></article>
+</div></section>
+<section class="section range" id="discover"><div class="section-head"><div><div class="eyebrow">FIND YOUR KIND OF RIDE</div><h2>DISCOVER OUR<br><span>RANGE.</span></h2></div><p class="section-intro">From all-road adventure to modern classics, roadsters and the unmistakable Rocket 3.</p></div><div class="discover-grid">
+<a class="discover-tile" href="#range"><small>01 / GO FURTHER</small><strong>ADVENTURE</strong><span>Tiger family ↗</span></a><a class="discover-tile" href="#range"><small>02 / ICONIC DNA</small><strong>CLASSIC</strong><span>Bonneville & Scrambler ↗</span></a><a class="discover-tile" href="#range"><small>03 / PERFORMANCE</small><strong>ROADSTERS</strong><span>Trident & Street Triple ↗</span></a><a class="discover-tile" href="#range"><small>04 / MUSCLE</small><strong>ROCKET 3</strong><span>Unmistakable presence ↗</span></a>
+</div></section>
+<section class="section" id="owners"><div class="section-head"><div><div class="eyebrow">THE TRIUMPH COMMUNITY</div><h2>MADE FOR<br><span>OWNERS.</span></h2></div><p class="section-intro">Support and services for every stage of your ownership journey.</p></div><div class="experience-links">
+<a href="#owners"><small>01 / CONNECT</small><strong>MY TRIUMPH APP</strong><span>Stay connected ↗</span></a><a href="#owners"><small>02 / SUPPORT</small><strong>YOUR TRIUMPH</strong><span>Owner information ↗</span></a><a href="#owners"><small>03 / NAVIGATION</small><strong>WHAT3WORDS</strong><span>Find your way ↗</span></a><a href="#contact"><small>04 / HELP</small><strong>CONTACT US</strong><span>Talk to the team ↗</span></a>
+</div></section><section class="section range" id="range">
+<div class="section-head"><div><div class="eyebrow">CHOOSE YOUR CHARACTER</div><h2>THE MOTORCYCLE<br><span>RANGE.</span></h2></div><p class="section-intro">Every Triumph has its own personality. Explore the motorcycle families below. Select a family to open its models and view details right here in this sample.</p></div>
+<div class="range-grid">
+<button class="range-item" type="button" data-family="Modern Classics"><div class="range-top"><span>01 / CLASSIC DNA</span><span>350–1200 CC</span></div><div class="range-name">MODERN CLASSICS</div><div class="range-foot"><span>Bonneville · Speed · Scrambler</span><b>↗</b></div></button>
+<button class="range-item" type="button" data-family="Roadsters"><div class="range-top"><span>02 / PERFORMANCE</span><span>ROAD FOCUS</span></div><div class="range-name">ROADSTERS</div><div class="range-foot"><span>Trident · Street Triple · Speed Triple</span><b>↗</b></div></button>
+<button class="range-item" type="button" data-family="Adventure"><div class="range-top"><span>03 / ADVENTURE</span><span>GO FURTHER</span></div><div class="range-name">TIGER</div><div class="range-foot"><span>Tiger 900 · Tiger 1200</span><b>↗</b></div></button>
+<button class="range-item" type="button" data-family="Rocket 3"><div class="range-top"><span>04 / MUSCLE ROADSTER</span><span>TRIPLE POWER</span></div><div class="range-name">ROCKET 3</div><div class="range-foot"><span>R · GT · Storm</span><b>↗</b></div></button>
+<button class="range-item" type="button" data-family="350cc Modern Classics"><div class="range-top"><span>05 / NEW GENERATION</span><span>TR SERIES</span></div><div class="range-name">350 CC RANGE</div><div class="range-foot"><span>T40 · Tracker · Thruxton · Speed</span><b>↗</b></div></button>
+<button class="range-item" type="button" data-family="Off-road"><div class="range-top"><span>06 / OFF ROAD</span><span>COMPETITION</span></div><div class="range-name">OFF-ROAD</div><div class="range-foot"><span>TF 250-X · TF 450-E</span><b>↗</b></div></button>
+</div>
+</section>
+<section class="section feature" id="experience">
+<div class="feature-copy"><div class="eyebrow">MORE THAN A MOTORCYCLE</div><h2>YOUR RIDE.<br><span>YOUR STORY.</span></h2><p>Explore the world around your motorcycle — genuine accessories, riding clothing, ownership support, the latest stories and Triumph racing. Everything is connected to the ride.</p><a class="button" href="#experience" target="_blank" rel="noreferrer">DISCOVER TRIUMPH ↗</a></div>
+<div class="feature-mark" aria-label="For the ride"><strong>FOR<br>THE<br>RIDE.</strong></div>
+</section>
+<section class="experience-links" aria-label="Explore Triumph">
+<a href="#experience" target="_blank" rel="noreferrer"><small>01 / PERSONALISE</small><strong>ACCESSORIES</strong><span>Make it yours ↗</span></a>
+<a href="#experience" target="_blank" rel="noreferrer"><small>02 / EQUIP</small><strong>CLOTHING</strong><span>Wear the ride ↗</span></a>
+<a href="#experience" target="_blank" rel="noreferrer"><small>03 / OWNERSHIP</small><strong>OWNERS</strong><span>Care and support ↗</span></a>
+<a href="#experience" target="_blank" rel="noreferrer"><small>04 / INSPIRATION</small><strong>DISCOVER & RACING</strong><span>Stories from the road ↗</span></a>
+</section>
+<section class="cta" id="contact">
+<div class="eyebrow">THE NEXT MOVE IS YOURS</div><h2>FEEL THE<br><span>DIFFERENCE.</span></h2><p>Reading about a Triumph is only the beginning. Book a test ride and experience the character, response and feeling for yourself.</p><div class="cta-actions"><a class="button" href="#contact" target="_blank" rel="noreferrer">BOOK A TEST RIDE ↗</a><a class="outline" href="#contact" target="_blank" rel="noreferrer">FIND A DEALER ↗</a></div>
+</section>
+</main>
+
+<div class="bike-modal" id="bikeModal" aria-hidden="true">
+ <div class="bike-shell" role="dialog" aria-modal="true" aria-labelledby="bikeModalTitle">
+  <div class="bike-modal-head"><strong id="bikeModalTitle">TRIUMPH MOTORCYCLE RANGE</strong><button class="bike-close" id="bikeClose" type="button">CLOSE ✕</button></div>
+  <div class="bike-modal-body"><div class="bike-list" id="bikeList"></div><article class="bike-detail" id="bikeDetail" aria-live="polite"></article></div>
+ </div>
+</div>
+
+<footer class="site-footer"><div class="footer-links">
+<div><h4>MOTORCYCLES</h4><a href="#range">Adventure</a><a href="#range">Classic</a><a href="#range">Roadsters</a><a href="#range">Rocket 3</a><a href="#range">Reviews</a><a href="#offers">Offers</a></div>
+<div><h4>GET STARTED</h4><a href="#contact">Book Now</a><a href="#contact">Check On-Road Price</a><a href="#contact">Exchange Your Vehicle</a><a href="#offers">Finance Offers</a><a href="#contact">Customize</a><a href="#dealer">Find Dealers</a><a href="#contact">Enquire Now</a></div>
+<div><h4>FOR THE RIDE</h4><a href="#discover">Touring Experiences</a><a href="#discover">World of Triumph</a><a href="#discover">Road Less Scrambled</a><a href="#discover">Epic Rides</a><a href="#discover">Scrambler Rides</a><a href="#discover">Latest News</a><a href="#racing">Racing</a></div>
+<div><h4>OWNERS & SUPPORT</h4><a href="#owners">Owners</a><a href="#owners">My Triumph App</a><a href="#owners">What3words</a><a href="#owners">Your Triumph</a><a href="#contact">WhatsApp</a><a href="#contact">Contact Us</a><a href="#owners">Legal · CSR Policy</a></div>
+</div><div class="footer-bottom"><span>TRIUMPH MOTORCYCLES · SAMPLE 2 CONCEPT</span><span>UNOFFICIAL DESIGN CONCEPT · NOT AFFILIATED WITH TRIUMPH MOTORCYCLES</span><a href="#home">BACK TO TOP ↑</a></div></footer>
+<script>
+(()=>{const video=document.getElementById('heroVideo'),button=document.getElementById('soundToggle');if(!video||!button)return;button.addEventListener('click',()=>{video.muted=!video.muted;button.textContent=video.muted?'▶ TAP FOR VIDEO SOUND':'■ VIDEO SOUND ON';button.setAttribute('aria-pressed',String(!video.muted));if(!video.muted)video.play().catch(()=>{});});})();
+</script>
+
+<script>
+(()=>{
+ const catalogue = {
+ "Modern Classics":[
+  {n:"Bonneville T40",d:"A timeless modern classic with a 350cc TR Series single-cylinder engine, heritage styling and contemporary rider technology.",p:"From ₹2,79,999",facts:[["ENGINE","350cc TR Series"],["POWER","29 PS @ 7,000 rpm"],["TORQUE","31.2 Nm @ 5,500 rpm"],["SEAT HEIGHT","790 mm"]]},
+  {n:"Bonneville T40 Black",d:"A dark, confident Bonneville interpretation with blacked-out detailing and everyday usability.",p:"See current India pricing",facts:[["ENGINE","350cc TR Series"],["STYLE","Blacked-out details"],["CHARACTER","Classic Bonneville"],["TECH","Modern rider aids"]]},
+  {n:"Bonneville T4",d:"A more accessible Bonneville expression combining familiar British design, approachable performance and modern capability.",p:"See current India pricing",facts:[["ENGINE","350cc family"],["STYLE","Timeless Bonneville"],["CHARACTER","Approachable classic"],["RANGE","Modern Classics"]]},
+  {n:"Tracker 400",d:"Flat-track-inspired attitude, stripped-back design and a characterful 350cc TR Series engine.",p:"See current India pricing",facts:[["ENGINE","349cc TR Series"],["POWER","40 PS @ 8,750 rpm"],["TORQUE","32 Nm @ 7,500 rpm"],["GEARBOX","6-speed"]]},
+  {n:"Thruxton 400",d:"A contemporary café-racer interpretation with clip-on handlebars, distinctive styling and characterful performance.",p:"See current India pricing",facts:[["ENGINE","350cc TR Series family"],["STYLE","Café racer"],["ERGONOMICS","Clip-on handlebars"],["RANGE","Modern Classics"]]},
+  {n:"Speed 400",d:"A modern classic roadster built around agile handling, responsive performance and premium finish.",p:"From ₹2,34,140",facts:[["ENGINE","349cc liquid-cooled single"],["POWER","37 PS @ 8,500 rpm"],["TORQUE","32 Nm @ 7,000 rpm"],["SEAT HEIGHT","803 mm"]]},
+  {n:"Speed T4",d:"A stripped-back Speed with accessible handling, iconic roadster styling and modern capability.",p:"From ₹2,08,971",facts:[["ENGINE","350cc TR Series family"],["STYLE","Modern roadster"],["CHARACTER","Easy handling"],["RANGE","Modern Classics"]]},
+  {n:"Scrambler 400 X",d:"A versatile modern classic with scrambler attitude, agile handling and confident road manners.",p:"From ₹2,64,978",facts:[["ENGINE","350cc TR Series family"],["STYLE","Scrambler"],["CHARACTER","All-road versatility"],["RANGE","Modern Classics"]]},
+  {n:"Scrambler 400 XC",d:"An adventure-ready 400-class scrambler with spoked wheels, rugged equipment and all-surface intent.",p:"From ₹2,99,333",facts:[["ENGINE","350cc TR Series family"],["STYLE","Rugged scrambler"],["WHEELS","Spoked"],["RANGE","Modern Classics"]]},
+  {n:"Speed Twin 900",d:"A contemporary roadster combining classic twin-cylinder character, modern technology and everyday comfort.",p:"Check current India pricing",facts:[["FAMILY","900cc Modern Classic"],["STYLE","Classic roadster"],["CHARACTER","Twin-cylinder"],["RANGE","Modern Classics"]]},
+  {n:"Bonneville T100",d:"The iconic Bonneville silhouette with a 900cc twin, modern electronics and timeless British character.",p:"Check current India pricing",facts:[["FAMILY","900cc Bonneville"],["STYLE","Classic icon"],["ENGINE","Parallel twin"],["RANGE","Modern Classics"]]},
+  {n:"Scrambler 900",d:"A rugged road-ready scrambler blending versatile character, iconic design and modern capability.",p:"Check current India pricing",facts:[["FAMILY","900cc Modern Classic"],["STYLE","Scrambler"],["CHARACTER","All-road"],["RANGE","Modern Classics"]]},
+  {n:"Speed Twin 1200",d:"A high-performance modern classic with a powerful 1200cc twin and focused roadster character.",p:"Check current India pricing",facts:[["FAMILY","1200cc Modern Classic"],["ENGINE","Parallel twin"],["STYLE","Performance classic"],["RANGE","Modern Classics"]]},
+  {n:"Bonneville T120",d:"A larger-capacity Bonneville with classic proportions, premium finish and modern rider technology.",p:"Check current India pricing",facts:[["FAMILY","1200cc Bonneville"],["ENGINE","Parallel twin"],["STYLE","Heritage icon"],["RANGE","Modern Classics"]]},
+  {n:"Bonneville Bobber",d:"A distinctive custom-inspired Bonneville with minimalist lines and unmistakable character.",p:"Check current India pricing",facts:[["FAMILY","Bonneville"],["STYLE","Bobber"],["CHARACTER","Custom-inspired"],["RANGE","Modern Classics"]]},
+  {n:"Bonneville Speedmaster",d:"A relaxed Bonneville cruiser with classic British design and touring-friendly character.",p:"Check current India pricing",facts:[["FAMILY","Bonneville"],["STYLE","Cruiser"],["CHARACTER","Relaxed ride"],["RANGE","Modern Classics"]]},
+  {n:"Scrambler 1200 X",d:"A large-capacity scrambler combining modern classic design with versatile road and trail capability.",p:"Check current India pricing",facts:[["FAMILY","1200cc Modern Classic"],["STYLE","Scrambler"],["CHARACTER","Versatile"],["RANGE","Modern Classics"]]}
+ ],
+ "Roadsters":[
+  {n:"Street Triple 798 RS",d:"The new Moto2-derived 798cc triple delivers 135PS and 86Nm, paired with a track-developed chassis and advanced rider technology.",p:"From ₹14,39,000",facts:[["ENGINE","798cc inline triple"],["POWER","135 PS @ 11,500 rpm"],["TORQUE","86 Nm @ 9,250 rpm"],["WET WEIGHT","183 kg"]]},
+  {n:"Street Triple 765",d:"A performance naked roadster powered by Triumph's triple engine, with agile handling and rider-focused technology.",p:"Check current India pricing",facts:[["ENGINE","765cc triple family"],["STYLE","Performance roadster"],["CHARACTER","Agile handling"],["RANGE","Roadsters"]]},
+  {n:"Speed Triple 1200 RS",d:"The flagship Speed Triple roadster blends triple-powered performance, precision handling and advanced technology.",p:"From ₹21,59,000",facts:[["ENGINE","1200cc triple family"],["STYLE","Hyper roadster"],["CHARACTER","Performance focus"],["RANGE","Roadsters"]]},
+  {n:"Trident 660",d:"A middleweight roadster with triple-cylinder performance, retro-modern styling and rider-focused technology.",p:"From ₹8,99,000",facts:[["ENGINE","660cc triple"],["STYLE","Roadster"],["CHARACTER","Responsive performance"],["RANGE","Roadsters"]]},
+  {n:"Daytona 660",d:"A middleweight sport motorcycle with triple-cylinder character and a dedicated supersport stance.",p:"Check current India pricing",facts:[["ENGINE","660cc triple family"],["STYLE","Supersport"],["CHARACTER","Sport-focused"],["RANGE","Roadsters"]]}
+ ],
+ "Adventure":[
+  {n:"Tiger 900 GT Pro",d:"A road-focused adventure motorcycle designed for long-distance comfort, technology and confident handling.",p:"Check current India pricing",facts:[["FAMILY","Tiger 900"],["FOCUS","Road adventure"],["TECH","Rider-focused electronics"],["RANGE","Adventure"]]},
+  {n:"Tiger 900 Rally Pro",d:"An adventure-focused Tiger with equipment and capability aimed at varied terrain.",p:"Check current India pricing",facts:[["FAMILY","Tiger 900"],["FOCUS","Adventure / off-road"],["TECH","Rider modes"],["RANGE","Adventure"]]},
+  {n:"Tiger 1200 GT Pro",d:"A long-distance adventure tourer with semi-active suspension, radar assistance and connected technology.",p:"Check current India pricing",facts:[["ENGINE","1200cc triple family"],["TANK","20 litres"],["SUSPENSION","Showa EERA"],["RANGE","Adventure"]]},
+  {n:"Tiger 1200 GT Explorer",d:"A road-focused long-distance Tiger with a 30-litre tank and extensive touring equipment.",p:"Check current India pricing",facts:[["ENGINE","1200cc triple family"],["TANK","30 litres"],["SUSPENSION","Showa EERA"],["RANGE","Adventure"]]},
+  {n:"Tiger 1200 Rally Pro",d:"A more off-road-oriented large adventure model with spoked wheels and Off-road Pro mode.",p:"Check current India pricing",facts:[["ENGINE","1200cc triple family"],["WHEELS","Spoked"],["MODE","Off-road Pro"],["RANGE","Adventure"]]},
+  {n:"Tiger 1200 Rally Explorer",d:"The long-range, off-road-focused Tiger 1200 with a 30-litre tank and advanced touring technology.",p:"Check current India pricing",facts:[["ENGINE","1200cc triple family"],["TANK","30 litres"],["WHEELS","Spoked"],["RANGE","Adventure"]]}
+ ],
+ "Rocket 3":[
+  {n:"Rocket 3 Storm R",d:"A muscular roadster powered by Triumph's high-capacity production motorcycle engine, with a roadster riding position.",p:"Check current India pricing",facts:[["FAMILY","Rocket 3 Storm"],["STYLE","Muscle roadster"],["CHARACTER","High-capacity triple"],["RANGE","Rocket 3"]]},
+  {n:"Rocket 3 Storm GT",d:"A relaxed, touring-oriented interpretation of the Rocket 3 Storm with distinctive road presence.",p:"Check current India pricing",facts:[["FAMILY","Rocket 3 Storm"],["STYLE","Muscle cruiser"],["CHARACTER","High-capacity triple"],["RANGE","Rocket 3"]]}
+ ],
+ "350cc Modern Classics":[
+  {n:"Bonneville T40",d:"A new-generation Bonneville with 350cc TR Series engine and classic design.",p:"From ₹2,79,999",facts:[["ENGINE","350cc"],["POWER","29 PS"],["TORQUE","31.2 Nm"],["SEAT HEIGHT","790 mm"]]},
+  {n:"Bonneville T40 Black",d:"A darker Bonneville T40 treatment with blacked-out styling.",p:"See current India pricing",facts:[["ENGINE","350cc"],["STYLE","Black finish"],["FAMILY","Bonneville"],["RANGE","350cc"]]},
+  {n:"Tracker 400",d:"Flat-track-inspired styling with a 349cc single-cylinder engine.",p:"See current India pricing",facts:[["ENGINE","349cc"],["POWER","40 PS"],["TORQUE","32 Nm"],["GEARBOX","6-speed"]]},
+  {n:"Thruxton 400",d:"A café-racer-inspired model with clip-on handlebars and contemporary performance.",p:"See current India pricing",facts:[["ENGINE","350cc family"],["STYLE","Café racer"],["ERGONOMICS","Clip-on bars"],["RANGE","350cc"]]},
+  {n:"Speed 400",d:"A modern classic roadster with responsive single-cylinder performance.",p:"From ₹2,34,140",facts:[["ENGINE","349cc"],["POWER","37 PS"],["TORQUE","32 Nm"],["SEAT HEIGHT","803 mm"]]},
+  {n:"Speed T4",d:"A stripped-back Speed with approachable roadster character.",p:"From ₹2,08,971",facts:[["ENGINE","350cc family"],["STYLE","Roadster"],["CHARACTER","Accessible performance"],["RANGE","350cc"]]},
+  {n:"Scrambler 400 X",d:"A versatile scrambler with confident handling and all-road attitude.",p:"From ₹2,64,978",facts:[["ENGINE","350cc family"],["STYLE","Scrambler"],["CHARACTER","All-road"],["RANGE","350cc"]]},
+  {n:"Scrambler 400 XC",d:"A rugged scrambler with spoked wheels and off-road intent.",p:"From ₹2,99,333",facts:[["ENGINE","350cc family"],["WHEELS","Spoked"],["STYLE","Scrambler"],["RANGE","350cc"]]}
+ ],
+ "Off-road":[
+  {n:"TF 250-X",d:"Triumph's motocross-focused off-road motorcycle, developed for competition use.",p:"Check local availability",facts:[["FAMILY","TF motocross"],["FOCUS","Motocross"],["RANGE","Off-road"],["DETAILS","Market availability varies"]]},
+  {n:"TF 450-E",d:"An enduro-focused off-road motorcycle from Triumph's TF range.",p:"Check local availability",facts:[["FAMILY","TF enduro"],["FOCUS","Enduro"],["RANGE","Off-road"],["DETAILS","Market availability varies"]]}
+ ]
+ };
+ const modal=document.getElementById('bikeModal'),list=document.getElementById('bikeList'),detail=document.getElementById('bikeDetail');
+ function showBike(family,index=0){
+  const bikes=catalogue[family]||[];list.innerHTML='';
+  bikes.forEach((bike,i)=>{const b=document.createElement('button');b.className='bike-choice'+(i===index?' active':'');b.type='button';b.textContent=bike.n;b.addEventListener('click',()=>showBike(family,i));list.appendChild(b)});
+  const b=bikes[index];if(!b)return;
+  const photo='';detail.innerHTML=(photo?'<img class="bike-photo" src="'+photo+'" alt="'+b.n+' official Triumph motorcycle photograph" loading="lazy" referrerpolicy="no-referrer"><p class="bike-photo-caption">Sample motorcycle imagery</p>':'')+'<div class="eyebrow">'+family.toUpperCase()+' / MOTORCYCLE DETAILS</div><h2>'+b.n+'</h2><p>'+b.d+'</p><div class="bike-price">'+b.p+'</div><div class="bike-facts">'+b.facts.map(x=>'<div class="bike-fact"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('')+'</div><p class="bike-note">Specifications and prices shown are a concise reference from publicly available Triumph India information where verified. Equipment, pricing and availability can vary by model year and location. This concept uses original summaries, not a copy of Triumph&#39;s full copyrighted page.</p><div class="bike-actions"><a href="#contact" target="_blank" rel="noreferrer">BOOK A TEST RIDE ↗</a><a href="#contact" target="_blank" rel="noreferrer">FIND A DEALER ↗</a></div>';
+  [...list.children].forEach((el,i)=>el.classList.toggle('active',i===index));
+ }
+ function openFamily(family){modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('bikeModalTitle').textContent=family.toUpperCase()+' / EXPLORE THE RANGE';showBike(family)}
+ function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+ document.querySelectorAll('[data-family]').forEach(el=>el.addEventListener('click',()=>openFamily(el.dataset.family)));
+ document.getElementById('bikeClose').addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+})();
+</script>
+
+
+<script>
+(()=>{
+ const intro=document.getElementById('entryIntro');
+ const clip=document.getElementById('entryVideo');
+ const hero=document.getElementById('heroVideo');
+ const start=document.getElementById('entryStart');
+ const skip=document.getElementById('entrySkip');
+ if(!intro||!clip)return;
+ document.querySelectorAll('audio').forEach(a=>{a.pause();a.currentTime=0;a.removeAttribute('src');a.load();});
+ if(hero){hero.pause();hero.currentTime=0;hero.muted=true;hero.volume=0;}
+ const enter=()=>{
+   if(intro.classList.contains('is-leaving'))return;
+   intro.classList.add('is-leaving');
+   clip.pause();
+   if(hero){hero.currentTime=0;hero.muted=true;hero.volume=0;hero.play().catch(()=>{});}
+   window.setTimeout(()=>intro.remove(),1200);
+ };
+ const playIntro=()=>{
+   clip.muted=true;
+   clip.autoplay=true;
+   clip.playsInline=true;
+   const attempt=clip.play();
+   if(attempt&&typeof attempt.catch==='function'){
+     attempt.catch(()=>{
+       start.textContent='▶ TAP TO PLAY INTRO';
+       start.disabled=false;
+     });
+   }
+ };
+ start.addEventListener('click',()=>{
+   document.querySelectorAll('audio').forEach(a=>{a.pause();a.currentTime=0;});
+   if(hero){hero.muted=true;hero.volume=0;}
+   clip.muted=false;
+   clip.volume=1;
+   clip.play().catch(()=>{clip.muted=true;start.textContent='▶ TAP TO PLAY SOUND';});
+   start.textContent='SOUND ON · INTRO PLAYING';
+ });
+ skip.addEventListener('click',enter);
+ clip.addEventListener('ended',enter);
+ clip.addEventListener('error',()=>{
+   start.textContent='VIDEO UNAVAILABLE · TAP TO ENTER';
+   start.disabled=false;
+ });
+ clip.addEventListener('loadeddata',()=>{if(clip.paused)playIntro();},{once:true});
+ clip.muted=true;
+ clip.load();
+ playIntro();
+})();
+</script>
+
+
+<script>
+(()=> {
+ const wipe=document.createElement('div');
+ wipe.className='section-wipe';
+ wipe.setAttribute('aria-hidden','true');
+ document.body.appendChild(wipe);
+ document.querySelectorAll('main section, main .promo-strip, main .experience-links, main .discover-grid, main .story-grid').forEach(el=>{
+   el.classList.add('topic-reveal');
+   if(el.matches('.range,.promo-grid,.experience-links,.discover-grid,.story-grid')) el.classList.add('topic-stagger');
+ });
+ const revealTargets=[...document.querySelectorAll('.topic-reveal')];
+ if('IntersectionObserver' in window){
+   const observer=new IntersectionObserver(entries=>{
+     entries.forEach(entry=>{
+       if(entry.isIntersecting){
+         entry.target.classList.add('is-visible');
+         observer.unobserve(entry.target);
+       }
+     });
+   },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+   revealTargets.forEach(el=>observer.observe(el));
+ }else revealTargets.forEach(el=>el.classList.add('is-visible'));
+ document.querySelectorAll('a[href^="#"]').forEach(link=>{
+   link.addEventListener('click',()=>{
+     const target=document.querySelector(link.getAttribute('href'));
+     if(!target)return;
+     wipe.classList.remove('play');
+     void wipe.offsetWidth;
+     wipe.classList.add('play');
+   });
+ });
+})();
+</script>
+
+</body></html>
+<style>
+/* User-provided Triumph lockup */
+.brand{min-width:0!important;gap:0!important}.brand-logo{width:104px!important;height:78px!important;object-fit:contain!important;object-position:center!important;filter:none!important;opacity:1!important}.brand-wordmark{display:none!important}.entry-emblem{width:clamp(150px,19vw,230px)!important;height:clamp(112px,15vw,175px)!important;max-width:42vw!important;object-fit:contain!important;filter:none!important;opacity:1!important;background:#000!important;border-radius:4px}
+@media(max-width:760px){.brand-logo{width:86px!important;height:64px!important}.entry-emblem{width:125px!important;height:94px!important}}
+</style>
