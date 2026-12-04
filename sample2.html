@@ -104,6 +104,9 @@
 .entry-skip{border:0;border-bottom:1px solid #8fcaff80;background:transparent;color:#d8eaff;padding:12px 4px;font-size:10px;font-weight:800;letter-spacing:.18em;cursor:pointer}
 @media(max-width:600px){.entry-intro:after{inset:9px}.entry-copy{padding:15px}.entry-sub{font-size:9px;line-height:1.8}}
 
+
+.entry-title-wrap{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,42px);margin:24px 0}.entry-title-wrap .entry-title{margin:0;text-align:left}.entry-emblem{width:clamp(64px,9vw,116px);height:clamp(64px,9vw,116px);object-fit:contain;filter:brightness(0) invert(1);opacity:.94;flex:0 0 auto;}
+@media(max-width:600px){.entry-title-wrap{gap:14px}.entry-emblem{width:58px;height:58px}.entry-title-wrap .entry-title{font-size:clamp(46px,11vw,72px)}}
 </style>
 </head>
 <body>
@@ -114,7 +117,7 @@
  </video>
  <div class="entry-copy">
   <div class="entry-kicker">A NEW RIDING EXPERIENCE BEGINS</div>
-  <div class="entry-title">FEEL THE<br><span>THUNDER.</span></div>
+  <div class="entry-title-wrap"><img class="entry-emblem" src="assets/triumph-emblem.webp" alt="Triumph emblem"><div class="entry-title">FEEL THE<br><span>THUNDER.</span></div></div>
   <div class="entry-sub">TRIUMPH MOTORCYCLES · MIDNIGHT BLUE EDITION</div>
   <div class="entry-actions">
    <button class="entry-start" id="entryStart" type="button">▶ START EXPERIENCE</button>
