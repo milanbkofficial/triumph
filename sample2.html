@@ -1,208 +1,95 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08090b">
-<title>TRIUMPH — IMMERSIVE SPHERE EXPERIENCE</title>
-<meta name="description" content="A cinematic, interactive Triumph concept experience.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061426">
+<title>TRIUMPH MOTORCYCLES — Sample 2</title>
+<meta name="description" content="A premium blue-dark Triumph motorcycle showroom concept.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--red:#168cff;--white:#f4f2ee;--muted:#a4a4a4;--line:#ffffff26}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#08090b;color:var(--white);font-family:Manrope,Arial,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}.topbar{height:76px;position:absolute;z-index:5;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid #ffffff20;background:linear-gradient(#050506b8,transparent)}.wordmark{font:800 28px 'Barlow Condensed';letter-spacing:.18em}.wordmark small{display:block;font:600 8px Manrope;letter-spacing:.28em;color:#aaa;margin-top:2px}.nav{display:flex;gap:30px;font-size:10px;letter-spacing:.18em}.nav a{opacity:.8}.nav a:hover{color:#fff}.top-cta{font-size:10px;letter-spacing:.16em;border:1px solid #ffffff60;padding:12px 17px}.hero{height:100svh;min-height:680px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 54%,#3a1418 0,#141012 31%,#08090b 70%)}#sphere{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#07080bea 0%,#07080b88 32%,transparent 70%),linear-gradient(0deg,#08090b 0%,transparent 38%,#08090b55 100%)}.hero-content{position:absolute;z-index:2;left:9vw;top:27%;max-width:520px;pointer-events:none}.eyebrow,.micro{font-size:9px;letter-spacing:.28em;color:#a8d8ff}.eyebrow:before{content:"";display:inline-block;width:27px;height:1px;background:var(--red);vertical-align:middle;margin-right:12px}.hero h1{font:700 clamp(58px,8vw,116px)/.84 'Barlow Condensed';letter-spacing:-.025em;margin:24px 0}.hero h1 em{font-style:normal;color:#c8e5ff}.hero-copy{font-size:13px;line-height:1.9;color:#c4c0be;max-width:390px}.hero-actions{display:flex;gap:24px;align-items:center;margin-top:30px;pointer-events:auto}.btn{display:inline-block;background:var(--red);padding:16px 21px;font-size:10px;font-weight:700;letter-spacing:.16em}.ghost{font-size:10px;letter-spacing:.15em;border-bottom:1px solid #aaa;padding-bottom:7px}.hero-foot{position:absolute;z-index:2;bottom:30px;left:5vw;right:5vw;display:flex;justify-content:space-between;color:#aaa;font-size:9px;letter-spacing:.2em}.sphere-tip{position:absolute;z-index:3;right:5vw;bottom:85px;padding:13px 16px;background:#090a0dbb;border:1px solid var(--line);font-size:9px;letter-spacing:.14em;color:#ddd;backdrop-filter:blur(12px)}.sphere-tip b{color:#fff}.crosshair{position:absolute;z-index:2;left:50%;top:50%;width:38px;height:38px;border:1px solid #ffffff36;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}.crosshair:before,.crosshair:after{content:"";position:absolute;background:#ffffff60}.crosshair:before{height:1px;width:56px;left:-10px;top:18px}.crosshair:after{width:1px;height:56px;top:-10px;left:18px}.section{padding:110px 9vw}.section-kicker{font-size:9px;letter-spacing:.26em;color:#79c5ff}.section h2{font:700 clamp(45px,6vw,82px)/.9 'Barlow Condensed';margin:18px 0 24px}.section h2 span{color:#a6a1a0}.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}.intro-grid p{font-size:14px;line-height:2;color:#bcb9b7;max-width:540px}.experience{background:linear-gradient(110deg,#151012,#090a0c 65%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.experience-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:48px}.exp-card{background:#0b0c0e;padding:32px;min-height:190px}.exp-card small{color:#79c5ff;letter-spacing:.2em;font-size:9px}.exp-card h3{font:600 28px 'Barlow Condensed';margin:20px 0 10px}.exp-card p{color:#aaa;font-size:12px;line-height:1.8}.model-band{display:flex;justify-content:space-between;align-items:center;gap:40px;padding:42px 9vw;background:#0d0e10}.model-band h3{font:600 36px 'Barlow Condensed';margin:8px 0}.model-band p{color:#aaa;font-size:11px;line-height:1.8;max-width:440px}.footer{padding:38px 5vw;display:flex;justify-content:space-between;gap:20px;color:#858585;font-size:9px;letter-spacing:.15em;border-top:1px solid var(--line)}.audio-control{position:fixed;z-index:7;right:24px;top:96px;border:1px solid #ffffff45;background:#090a0dcc;padding:12px 15px;font-size:9px;letter-spacing:.16em;cursor:pointer}.audio-control:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:9px}.video-status{position:absolute;z-index:3;top:100px;left:5vw;font-size:8px;letter-spacing:.18em;color:#b8a9a9}.video-status span{color:#49b5ff}.disclaimer{font-size:9px;color:#777;line-height:1.8;margin-top:22px}
-@media(max-width:760px){.topbar{height:66px;padding:0 20px}.nav{display:none}.top-cta{padding:10px;font-size:8px}.hero{min-height:720px}.hero-content{left:7vw;right:7vw;top:25%}.hero h1{font-size:clamp(58px,17vw,92px)}.hero-copy{max-width:310px}.hero-actions{align-items:flex-start;flex-direction:column;gap:18px}.hero-foot{left:7vw;right:7vw;font-size:7px}.sphere-tip{right:7vw;bottom:80px;max-width:210px;line-height:1.6}.section{padding:75px 7vw}.intro-grid{grid-template-columns:1fr;gap:10px}.experience-cards{grid-template-columns:1fr}.exp-card{min-height:140px}.model-band{padding:36px 7vw;display:block}.footer{padding:28px 7vw;flex-direction:column}.audio-control{top:auto;bottom:20px;right:18px}.video-status{top:82px;left:7vw}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-/* Readability pass: larger typography and clearer controls */
-body{font-size:16px}
-.nav{font-size:13px;gap:32px}
-.top-cta,.btn,.ghost{font-size:13px}
-.wordmark{font-size:32px}
-.wordmark small{font-size:10px}
-.eyebrow,.micro,.section-kicker,.video-status,.sphere-tip,.hero-foot,.footer,.audio-control{font-size:12px}
-.hero-copy{font-size:17px;line-height:1.85;max-width:480px}
-.section p,.intro-grid p,.exp-card p,.model-band p{font-size:16px;line-height:1.9}
-.exp-card small{font-size:12px}
-.exp-card h3{font-size:34px}
-.model-band h3{font-size:42px}
-.disclaimer{font-size:12px;line-height:1.9}
-.audio-control{padding:14px 18px}
-@media(max-width:760px){
-  body{font-size:16px}
-  .top-cta,.btn,.ghost{font-size:13px}
-  .hero-copy{font-size:16px;line-height:1.85}
-  .eyebrow,.section-kicker,.video-status,.sphere-tip,.hero-foot,.footer,.audio-control{font-size:11px}
-  .section p,.intro-grid p,.exp-card p,.model-band p{font-size:16px;line-height:1.85}
-  .exp-card h3{font-size:32px}
-  .model-band h3{font-size:38px}
-  .hero-foot{gap:10px;flex-wrap:wrap}
-}
-
-
-/* Final purchase-intent poster */
-.closing-poster{position:relative;min-height:620px;overflow:hidden;display:flex;align-items:center;padding:110px 9vw;background:radial-gradient(ellipse at 76% 54%,#123e70 0%,#0a1b32 25%,#090a0c 68%);border-top:1px solid #ffffff26}
-.closing-poster:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07080bf2 0%,#07080bd9 42%,#07080b40 100%),repeating-linear-gradient(115deg,transparent 0 80px,#ffffff08 81px 82px);pointer-events:none}
-.closing-poster:after{content:"";position:absolute;right:8%;top:14%;width:min(42vw,520px);height:min(42vw,520px);border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 100px #168cff22,inset 0 0 80px #168cff16;pointer-events:none}
-.closing-inner{position:relative;z-index:1;max-width:660px}
-.closing-kicker{font-size:13px;letter-spacing:.28em;color:#e5a0a2}
-.closing-poster h2{font:800 clamp(64px,9vw,126px)/.82 'Barlow Condensed';letter-spacing:-.025em;margin:24px 0}
-.closing-poster h2 span{color:#d9d3cf}
-.closing-copy{font-size:18px;line-height:1.85;color:#d0c9c7;max-width:510px}
-.closing-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:34px}
-.closing-actions a{font-size:14px;padding:18px 22px;letter-spacing:.12em;font-weight:800}
-.closing-primary{background:#168cff;color:#fff}
-.closing-secondary{border:1px solid #ffffff80;color:#fff}
-.closing-note{font-size:12px;color:#a9a1a0;margin-top:24px;line-height:1.8}
-@media(max-width:760px){.closing-poster{min-height:580px;padding:82px 7vw}.closing-poster:after{width:70vw;height:70vw;right:-18%;top:10%}.closing-poster h2{font-size:clamp(62px,17vw,94px)}.closing-copy{font-size:16px}.closing-actions{flex-direction:column;align-items:stretch}.closing-actions a{text-align:center}}
-
-
-/* BLUE CODE — DARK EDITION visual direction */
-:root{--red:#238cff;--white:#f3f7ff;--muted:#a9bad1;--line:#8abfff30}
-body{background:#050b16;color:#f3f7ff}
-.topbar{background:linear-gradient(#030916e8,transparent);border-color:#8abfff24}
-.wordmark{color:#f5f9ff;text-shadow:0 0 22px #238cff40}
-.wordmark small{color:#8fa9c9}
-.nav a:hover,.ghost:hover{color:#68b7ff}
-.top-cta{border-color:#69baff88;background:#07172a66}
-.hero{background:radial-gradient(ellipse at 68% 54%,#123c70 0,#0a1b34 32%,#050b16 74%)}
-.hero:after{background:linear-gradient(90deg,#030916ed 0%,#061329b0 34%,transparent 75%),linear-gradient(0deg,#050b16 0%,transparent 38%,#050b1666 100%)}
-.eyebrow,.micro,.section-kicker,.video-status,.closing-kicker{color:#83c8ff}
-.eyebrow:before{background:#238cff}
-.hero h1 em,.section h2 span{color:#9ccfff}
-.hero-copy,.intro-grid p,.exp-card p,.model-band p{color:#c0cfe3}
-.btn,.closing-primary{background:linear-gradient(110deg,#1677e8,#28a8ff);box-shadow:0 10px 35px #0878e955;color:#fff}
-.ghost{border-color:#75bfff;color:#d7eaff}
-.sphere-tip{background:#06152be0;border-color:#65baff55;color:#e3f3ff}
-.sphere-tip b{color:#fff}
-.crosshair{border-color:#83c8ff66}
-.crosshair:before,.crosshair:after{background:#83c8ff88}
-.experience{background:linear-gradient(115deg,#09172a,#050b16 70%);border-color:#5caeff35}
-.experience-cards{background:#4c9ce833}
-.exp-card{background:linear-gradient(145deg,#0b1a30,#07101e)}
-.exp-card small{color:#75bdff}
-.model-band{background:linear-gradient(100deg,#0b1c33,#07101d);border-top:1px solid #65baff2b}
-.audio-control{background:#06152be8;border-color:#65baff77}
-.audio-control:before{background:#36a5ff;box-shadow:0 0 12px #36a5ff}
-.footer{border-color:#5caeff35;color:#9aadc7}
-.closing-poster{background:radial-gradient(ellipse at 76% 50%,#14569b 0%,#0b2443 28%,#050b16 72%)}
-.closing-poster:before{background:linear-gradient(90deg,#030916f5 0%,#061329d9 42%,#06132950 100%),repeating-linear-gradient(115deg,transparent 0 80px,#83c8ff0b 81px 82px)}
-.closing-poster:after{border-color:#83c8ff35;box-shadow:0 0 110px #168cff38,inset 0 0 90px #168cff20}
-.closing-secondary{border-color:#83c8ff99;color:#eaf5ff}
-.closing-copy{color:#c9d9ed}
-.closing-note{color:#9fb4cf}
-.sphere-tip,.audio-control,.top-cta{backdrop-filter:blur(14px)}
-.btn,.top-cta,.closing-actions a{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
-.btn:hover,.top-cta:hover,.closing-actions a:hover{transform:translateY(-3px);box-shadow:0 14px 38px #168cff66}
-@media(max-width:760px){.hero{background:radial-gradient(ellipse at 65% 48%,#123c70 0,#0a1b34 38%,#050b16 80%)}}
-
-
-/* Enforce BLUE DARK EDITION across every component */
-:root{--red:#168cff;--white:#f3f8ff;--muted:#a9bdd8;--line:#83c8ff35;color-scheme:dark}
-html,body{background:#040a14!important;color:#f3f8ff}
-.hero{background:radial-gradient(ellipse at 62% 52%,#123e70 0%,#0a1d37 38%,#040a14 78%)!important}
-.hero:after{background:linear-gradient(90deg,#030916ed 0%,#061329a8 35%,transparent 76%),linear-gradient(0deg,#040a14 0%,transparent 42%,#040a1466 100%)!important}
-.experience{background:linear-gradient(115deg,#0b1d35,#040a14 72%)!important;border-color:#65baff35!important}
-.exp-card{background:linear-gradient(145deg,#0d203a,#07111f)!important}
-.model-band{background:linear-gradient(100deg,#0c203a,#06101e)!important}
-.closing-poster{background:radial-gradient(ellipse at 76% 50%,#14569b 0%,#0b2443 30%,#040a14 74%)!important}
-.closing-poster:before{background:linear-gradient(90deg,#030916f5 0%,#061329d9 42%,#06132950 100%),repeating-linear-gradient(115deg,transparent 0 80px,#83c8ff0b 81px 82px)!important}
-.btn,.closing-primary{background:linear-gradient(110deg,#086bd6,#27a7ff)!important;box-shadow:0 10px 35px #0878e955!important}
-.audio-control:before{background:#39aaff!important;box-shadow:0 0 12px #39aaff}
-.eyebrow,.micro,.section-kicker,.video-status,.closing-kicker,.exp-card small{color:#83c8ff!important}
-.eyebrow:before{background:#168cff!important}
-
-
-/* BLUE DARK MOTORCYCLE SHOWROOM — remove all red styling */
-:root{--red:#238cff;--white:#f3f8ff;--muted:#afc5df;--line:#8bcaff36}
-html,body{background:#030914!important;color:#f3f8ff}
-.topbar{background:linear-gradient(180deg,#020813f2,#06152a88)!important;border-color:#77bfff35!important;backdrop-filter:blur(14px)}
-.top-cta{border-color:#75bfff99!important;color:#eaf5ff!important;background:#071a30aa!important}
-.hero{background:#030914!important}
-.hero-bike-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;filter:saturate(.78) contrast(1.08) brightness(.68)}
-.hero:after{background:linear-gradient(90deg,#020813ee 0%,#04142bb8 38%,#06162a22 82%),linear-gradient(0deg,#030914 0%,transparent 35%,#03091450 100%)!important}
-.hero-content{max-width:600px}
-.eyebrow,.section-kicker,.video-status,.closing-kicker,.exp-card small{color:#8dceff!important}
-.eyebrow:before{background:#258fff!important}
-.hero h1 em,.section h2 span{color:#9bd4ff!important}
-.hero-copy,.intro-grid p,.model-band p,.closing-copy{color:#d0deef!important}
-.btn,.closing-primary{background:linear-gradient(110deg,#086bd6,#269fff)!important;color:white!important;box-shadow:0 12px 34px #0878e955!important}
-.ghost{border-color:#8ccfff!important;color:#e3f3ff!important}
-.experience{background:linear-gradient(120deg,#091a30,#040b17 75%)!important;border-color:#75bfff35!important}
-.experience-cards{background:#5baeff35!important}
-.exp-card{background:linear-gradient(145deg,#0c1d33,#07111f)!important}
-.model-band{background:linear-gradient(100deg,#0b1d34,#050d1a)!important;border-color:#75bfff35!important}
-.footer{background:#030914;color:#9fb5d0!important;border-color:#75bfff35!important}
-.audio-control{background:#06172be8!important;border-color:#75bfff80!important;color:#edf7ff!important}
-.audio-control:before{background:#39aaff!important;box-shadow:0 0 12px #39aaff!important}
-.closing-poster{background:radial-gradient(ellipse at 78% 48%,#164d82 0%,#0a2341 32%,#030914 76%)!important}
-.closing-poster:before{background:linear-gradient(90deg,#020813f5 0%,#06152bda 48%,#06152b44 100%),repeating-linear-gradient(115deg,transparent 0 80px,#83c8ff0b 81px 82px)!important}
-.closing-poster:after{border-color:#83c8ff45!important;box-shadow:0 0 110px #168cff38,inset 0 0 90px #168cff20!important}
-.closing-kicker{color:#8dceff!important}
-.closing-poster h2 span{color:#b6ddff!important}
-.closing-secondary{border-color:#8bcaff!important;color:#f2f8ff!important}
-.closing-note{color:#b4c8df!important}
-.bike-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:52px}
-.bike-card{min-height:310px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;border:1px solid #82c7ff42;background:linear-gradient(145deg,#15385d,#071426 70%);isolation:isolate;transition:transform .3s,border-color .3s,box-shadow .3s}
-.bike-card:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 72% 32%,#3e8ed355,transparent 42%),linear-gradient(0deg,#020813f2 0%,#02081340 85%)}
-.bike-card:after{content:"";position:absolute;z-index:-1;right:-10%;top:12%;width:70%;height:55%;border:1px solid #9bd4ff30;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 50px #218fff1b}
-.bike-card:hover{transform:translateY(-5px);border-color:#9bd4ff;box-shadow:0 18px 50px #007bdb30}
-.bike-card span{font-size:12px;letter-spacing:.2em;color:#9bd4ff}
-.bike-card strong{font:800 clamp(42px,6vw,72px)/.95 'Barlow Condensed';letter-spacing:.02em;color:#f4f8ff;margin:16px 0 6px}
-.bike-card small{font-size:13px;letter-spacing:.16em;color:#bfd5ec}
-.bike-card b{font-size:12px;letter-spacing:.16em;color:#8dceff;margin-top:28px}
-.bike-speed{background:linear-gradient(135deg,#102d4b,#06101e)}
-.bike-tiger{background:linear-gradient(135deg,#173e62,#06101e)}
-.bike-bonneville{background:linear-gradient(135deg,#1b3551,#070f1b)}
-.bike-400{background:linear-gradient(135deg,#12406a,#07111f)}
-/* strip residual warm/red colours from earlier prototype */
-.closing-kicker,.closing-copy,.closing-note,.video-status span{color:#a8d8ff!important}
-@media(max-width:760px){.hero-bike-video{object-position:60% center}.bike-grid{grid-template-columns:1fr}.bike-card{min-height:260px}.hero:after{background:linear-gradient(90deg,#020813e8,#04142b66),linear-gradient(0deg,#030914 0%,transparent 50%)!important}}
-
+:root{--bg:#050d18;--panel:#0a1a2c;--blue:#2c9cff;--ice:#b9ddff;--white:#f4f8fc;--muted:#a9bacb;--line:#8fcaff30}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--white);font-family:Manrope,Arial,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}
+.header{height:82px;position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 5.5vw;background:#04101de8;border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:13px;font:800 27px 'Barlow Condensed';letter-spacing:.2em}.brand img{width:36px;height:36px;object-fit:contain}.brand small{display:block;font:700 8px Manrope;letter-spacing:.28em;color:#91b5d6;margin-top:2px}
+.nav{display:flex;align-items:center;gap:26px}.nav a{font-size:11px;font-weight:800;letter-spacing:.13em;color:#d5e5f5;transition:color .2s}.nav a:hover{color:#63baff}
+.header-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 20px;background:linear-gradient(110deg,#0875df,#31a8ff);color:#fff;font-size:11px;font-weight:800;letter-spacing:.14em;box-shadow:0 8px 28px #168cff30;transition:transform .2s,box-shadow .2s}.header-cta:hover,.button:hover{transform:translateY(-2px);box-shadow:0 14px 34px #168cff55}
+.hero{min-height:760px;height:100svh;position:relative;display:flex;align-items:center;overflow:hidden;background:#061426;padding:110px 9vw 70px}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%;filter:brightness(.58) saturate(.78) contrast(1.08)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#020916f5 0%,#06172bd9 34%,#06172b35 76%),linear-gradient(0deg,#050d18 0%,transparent 30%,#050d1850 100%);z-index:1}
+.hero-content{position:relative;z-index:2;max-width:660px;padding-top:45px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.25em;color:#8dceff}.kicker:before{content:"";display:inline-block;width:34px;height:2px;background:var(--blue);vertical-align:middle;margin-right:13px}
+.hero h1{font:900 clamp(76px,10.5vw,150px)/.78 'Barlow Condensed';letter-spacing:-.025em;margin:30px 0 26px;text-transform:uppercase}.hero h1 span{color:#8fcaff}
+.hero-copy{max-width:490px;color:#d3dfec;font-size:17px;line-height:1.9}.hero-actions{display:flex;align-items:center;gap:28px;margin-top:34px}.text-link{font-size:11px;font-weight:800;letter-spacing:.14em;border-bottom:1px solid #8fcaff;padding:0 0 8px}
+.hero-meta{position:absolute;z-index:2;bottom:34px;left:5.5vw;right:5.5vw;display:flex;justify-content:space-between;color:#d2e2f2;font-size:10px;font-weight:800;letter-spacing:.2em}
+.sound{position:absolute;z-index:3;right:5.5vw;bottom:88px;border:1px solid #a8d8ff80;background:#06172bd9;color:#fff;padding:13px 17px;font-size:10px;font-weight:800;letter-spacing:.15em;cursor:pointer}
+.sound:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#54b4ff;margin-right:10px;box-shadow:0 0 12px #54b4ff}
+.section{padding:110px 9vw}.section-head{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:44px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.23em;color:#80c6ff}.section h2{font:800 clamp(52px,7vw,92px)/.86 'Barlow Condensed';margin:17px 0 0;text-transform:uppercase}.section h2 span{color:#82c8ff}.section-intro{max-width:420px;color:var(--muted);font-size:15px;line-height:1.9}
+.range{background:linear-gradient(180deg,#071426,#050d18);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.range-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.range-item{min-height:185px;position:relative;padding:28px 30px;background:linear-gradient(110deg,#0d2742,#08182a 70%);border:1px solid #8fcaff2c;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .25s,border-color .25s,background .25s}
+.range-item:after{content:"";position:absolute;right:-35px;top:-65px;width:210px;height:210px;border:1px solid #8fcaff1c;border-radius:50%;box-shadow:0 0 55px #168cff12;pointer-events:none}
+.range-item:hover{transform:translateY(-4px);border-color:#62baff;background:linear-gradient(110deg,#12375b,#091a2d)}
+.range-top{display:flex;justify-content:space-between;align-items:center;color:#8fcaff;font-size:10px;font-weight:800;letter-spacing:.18em}
+.range-name{font:800 clamp(38px,5vw,64px)/.9 'Barlow Condensed';letter-spacing:.01em;margin-top:28px}
+.range-foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;color:#c3d8eb;font-size:11px;font-weight:700;letter-spacing:.1em}
+.range-foot b{color:#8fcaff;font-size:18px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center;background:#081526}
+.feature-copy p{font-size:16px;line-height:2;color:#b9cadd;max-width:550px}.feature-mark{min-height:390px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(140deg,#12365a,#071322);border:1px solid var(--line);overflow:hidden}
+.feature-mark:before,.feature-mark:after{content:"";position:absolute;border:1px solid #a5d7ff2c;border-radius:50%;width:330px;height:330px}.feature-mark:after{width:245px;height:245px}
+.feature-mark strong{position:relative;z-index:1;font:900 clamp(70px,10vw,130px)/.8 'Barlow Condensed';letter-spacing:.04em;color:#eaf5ff;text-shadow:0 0 50px #299dff66}
+.experience-links{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.experience-links a{background:#071322;padding:32px 25px;min-height:150px;transition:background .2s}.experience-links a:hover{background:#102b48}
+.experience-links small{display:block;color:#81c7ff;font-size:10px;font-weight:800;letter-spacing:.2em}.experience-links strong{display:block;font:700 29px 'Barlow Condensed';margin:18px 0 8px}.experience-links span{font-size:11px;color:#a9bacb}
+.cta{padding:100px 9vw;background:radial-gradient(ellipse at 80% 50%,#124879 0,#0a2039 30%,#050d18 72%);border-top:1px solid var(--line)}
+.cta h2{font:900 clamp(64px,10vw,130px)/.82 'Barlow Condensed';margin:20px 0;text-transform:uppercase}.cta h2 span{color:#8fcaff}.cta p{max-width:560px;color:#d1dfed;font-size:17px;line-height:1.9}.cta-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px}.outline{border:1px solid #8fcaff;padding:15px 20px;font-size:11px;font-weight:800;letter-spacing:.13em}
+.footer{padding:28px 5.5vw;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);color:#8fa6bf;font-size:10px;letter-spacing:.12em}
+@media(max-width:900px){.nav{gap:13px}.nav a{font-size:9px}.header-cta{padding:12px;font-size:9px}.experience-links{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.header{height:70px;padding:0 6vw}.brand{font-size:23px}.brand img{width:30px;height:30px}.nav{display:none}.header-cta{font-size:9px;padding:12px}.hero{min-height:720px;padding:120px 7vw 80px}.hero-video{object-position:61% center}.hero h1{font-size:clamp(78px,19vw,116px)}.hero-copy{font-size:15px}.hero-actions{align-items:flex-start;flex-direction:column;gap:22px}.hero-meta{left:7vw;right:7vw;bottom:25px;font-size:8px;gap:10px;flex-wrap:wrap}.sound{right:7vw;bottom:85px}.section{padding:75px 7vw}.section-head{display:block}.section-intro{margin-top:22px;font-size:14px}.range-grid{grid-template-columns:1fr}.range-item{min-height:160px}.feature{grid-template-columns:1fr;gap:32px}.feature-mark{min-height:270px}.experience-links{grid-template-columns:1fr 1fr}.experience-links a{padding:24px 18px;min-height:130px}.experience-links strong{font-size:24px}.cta{padding:80px 7vw}.cta h2{font-size:clamp(66px,18vw,100px)}.cta p{font-size:15px}.footer{padding:25px 7vw;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="topbar"><a class="wordmark" href="#home">TRIUMPH<small>MOTORCYCLES · EST. 1902</small></a><nav class="nav"><a href="#experience">EXPERIENCE</a><a href="#range">MOTORCYCLES</a><a href="https://www.triumphmotorcycles.in/accessories/triumph-genuine-parts" target="_blank" rel="noreferrer">ACCESSORIES</a><a href="https://www.triumphmotorcycles.in/owners/total-care" target="_blank" rel="noreferrer">OWNERS</a></nav><a class="top-cta" href="https://www.triumphmotorcycles.in/book-a-test-ride" target="_blank" rel="noreferrer">BOOK A TEST RIDE ↗</a></header>
+<header class="header">
+<a class="brand" href="#home"><img src="assets/triumph-emblem.webp" alt=""><span>TRIUMPH<small>MOTORCYCLES · EST. 1902</small></span></a>
+<nav class="nav" aria-label="Main navigation"><a href="#range">MOTORCYCLES</a><a href="#experience">EXPERIENCE</a><a href="https://www.triumphmotorcycles.in/accessories/triumph-genuine-parts" target="_blank" rel="noreferrer">ACCESSORIES</a><a href="https://www.triumphmotorcycles.in/clothing-collection" target="_blank" rel="noreferrer">CLOTHING</a><a href="https://www.triumphmotorcycles.in/owners/total-care" target="_blank" rel="noreferrer">OWNERS</a></nav>
+<a class="header-cta" href="https://www.triumphmotorcycles.in/book-a-test-ride" target="_blank" rel="noreferrer">BOOK A TEST RIDE ↗</a>
+</header>
 <main id="home">
-<section class="hero" aria-label="Interactive 360 degree Triumph video sphere">
-<video class="hero-bike-video" autoplay muted loop playsinline preload="metadata" poster="assets/triumph-tab.jpg"><source src="assets/TRIUMPH%20MOTORCYCLES%20%20FOR%20THOSE%20WHO%20KNOW%20THE%20DIFFERENCE%20(1).mp4" type="video/mp4"></video><div class="video-status">TRIUMPH MOTORCYCLES / <span>FOR THE RIDE</span></div>
-<div class="hero-content"><p class="eyebrow">ENTER THE WORLD OF TRIUMPH</p><h1>LIVE<br>TO <em>RIDE.</em></h1><p class="hero-copy">Explore the Triumph motorcycle range. Discover the details, character and performance behind every ride.</p><div class="hero-actions"><a class="btn" href="#range">EXPLORE MOTORCYCLES ↗</a><a class="ghost" href="#range">EXPLORE THE RANGE ↓</a></div></div>
-
-<div class="hero-foot"><span>TRIUMPH MOTORCYCLES</span><span>ENGINEERED FOR THE RIDE</span><span>DISCOVER THE RANGE ↓</span></div>
+<section class="hero">
+<video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/triumph-tab.jpg"><source src="assets/TRIUMPH%20MOTORCYCLES%20%20FOR%20THOSE%20WHO%20KNOW%20THE%20DIFFERENCE%20(1).mp4" type="video/mp4"></video>
+<div class="hero-content"><div class="kicker">THE TRIUMPH MOTORCYCLE EXPERIENCE</div><h1>MAKE<br>EVERY<br><span>RIDE</span><br>COUNT.</h1><p class="hero-copy">Distinctive British character. Engineering made to move you. Find the Triumph that turns every journey into something worth remembering.</p><div class="hero-actions"><a class="button" href="#range">EXPLORE MOTORCYCLES <span>↗</span></a><a class="text-link" href="https://www.triumphmotorcycles.in/book-a-test-ride" target="_blank" rel="noreferrer">BOOK YOUR TEST RIDE</a></div></div>
+<button class="sound" id="soundToggle" type="button" aria-pressed="false">SOUND OFF</button>
+<div class="hero-meta"><span>TRIUMPH MOTORCYCLES</span><span>BUILT FOR THE RIDE</span><span>SCROLL TO EXPLORE ↓</span></div>
 </section>
-
-<section class="section experience" id="experience">
-  <div class="section-kicker">DISCOVER YOUR NEXT RIDE</div>
-  <div class="intro-grid"><div><h2>BUILT FOR<br>EVERY KIND<br><span>OF RIDER.</span></h2></div><div><p>From modern classics to adventure motorcycles and road-focused performance, explore the character of the Triumph range. Select a family to view official models, details and specifications.</p></div></div>
-  <div class="bike-grid">
-    <a class="bike-card bike-speed" href="https://www.triumphmotorcycles.in/motorcycles/classic/speed" target="_blank" rel="noreferrer"><span>01 / MODERN CLASSIC</span><strong>SPEED</strong><small>AGILE. ICONIC. DISTINCTIVE.</small><b>EXPLORE THE RANGE ↗</b></a>
-    <a class="bike-card bike-tiger" href="https://www.triumphmotorcycles.in/motorcycles/adventure/tiger" target="_blank" rel="noreferrer"><span>02 / ADVENTURE</span><strong>TIGER</strong><small>GO BEYOND.</small><b>EXPLORE THE RANGE ↗</b></a>
-    <a class="bike-card bike-bonneville" href="https://www.triumphmotorcycles.in/our-story/bonneville" target="_blank" rel="noreferrer"><span>03 / MODERN CLASSIC</span><strong>BONNEVILLE</strong><small>TIMELESS BRITISH ICON.</small><b>EXPLORE THE RANGE ↗</b></a>
-    <a class="bike-card bike-400" href="https://www.triumphmotorcycles.in/motorcycles/classic/400cc" target="_blank" rel="noreferrer"><span>04 / 350–400 CC</span><strong>400 SERIES</strong><small>MADE FOR TODAY'S ORIGINALS.</small><b>EXPLORE THE RANGE ↗</b></a>
-  </div>
+<section class="section range" id="range">
+<div class="section-head"><div><div class="eyebrow">CHOOSE YOUR CHARACTER</div><h2>THE MOTORCYCLE<br><span>RANGE.</span></h2></div><p class="section-intro">Every Triumph has its own personality. Explore the families below and open the official model range for full details, specifications and available editions.</p></div>
+<div class="range-grid">
+<a class="range-item" href="https://www.triumphmotorcycles.in/motorcycles/classic/speed" target="_blank" rel="noreferrer"><div class="range-top"><span>01 / MODERN CLASSIC</span><span>ROADSTER</span></div><div class="range-name">SPEED</div><div class="range-foot"><span>Agile performance. Iconic style.</span><b>↗</b></div></a>
+<a class="range-item" href="https://www.triumphmotorcycles.in/motorcycles/adventure/tiger" target="_blank" rel="noreferrer"><div class="range-top"><span>02 / ADVENTURE</span><span>GO FURTHER</span></div><div class="range-name">TIGER</div><div class="range-foot"><span>Made for the road beyond.</span><b>↗</b></div></a>
+<a class="range-item" href="https://www.triumphmotorcycles.in/our-story/bonneville" target="_blank" rel="noreferrer"><div class="range-top"><span>03 / MODERN CLASSIC</span><span>TIMELESS ICON</span></div><div class="range-name">BONNEVILLE</div><div class="range-foot"><span>British design with a legacy.</span><b>↗</b></div></a>
+<a class="range-item" href="https://www.triumphmotorcycles.in/motorcycles/classic/400cc" target="_blank" rel="noreferrer"><div class="range-top"><span>04 / MODERN CLASSIC</span><span>NEW GENERATION</span></div><div class="range-name">350–400 CC</div><div class="range-foot"><span>Meet the next generation.</span><b>↗</b></div></a>
+<a class="range-item" href="https://www.triumphmotorcycles.in/motorcycles/classic/scrambler" target="_blank" rel="noreferrer"><div class="range-top"><span>05 / MODERN CLASSIC</span><span>ALL-ROAD SPIRIT</span></div><div class="range-name">SCRAMBLER</div><div class="range-foot"><span>Take the road less travelled.</span><b>↗</b></div></a>
+<a class="range-item" href="https://www.triumphmotorcycles.in/motorcycles/roadsters" target="_blank" rel="noreferrer"><div class="range-top"><span>06 / PERFORMANCE</span><span>PURE ROAD FOCUS</span></div><div class="range-name">ROADSTERS</div><div class="range-foot"><span>Precision with unmistakable attitude.</span><b>↗</b></div></a>
+</div>
 </section>
-<section class="model-band" id="range"><div><div class="section-kicker">02 — THE TRIUMPH RANGE</div><h3>FIND YOUR TRIUMPH.</h3></div><div><p>Explore the official motorcycle range, accessories, clothing, ownership support and racing stories.</p><a class="btn" href="https://www.triumphmotorcycles.in/" target="_blank" rel="noreferrer">EXPLORE TRIUMPH INDIA ↗</a></div></section>
+<section class="section feature" id="experience">
+<div class="feature-copy"><div class="eyebrow">MORE THAN A MOTORCYCLE</div><h2>YOUR RIDE.<br><span>YOUR STORY.</span></h2><p>Explore the world around your motorcycle — genuine accessories, riding clothing, ownership support, the latest stories and Triumph racing. Everything is connected to the ride.</p><a class="button" href="https://www.triumphmotorcycles.in/" target="_blank" rel="noreferrer">DISCOVER TRIUMPH ↗</a></div>
+<div class="feature-mark" aria-label="Triumph Motorcycles"><strong>FOR<br>THE<br>RIDE.</strong></div>
+</section>
+<section class="experience-links" aria-label="Explore Triumph">
+<a href="https://www.triumphmotorcycles.in/accessories/triumph-genuine-parts" target="_blank" rel="noreferrer"><small>01 / PERSONALISE</small><strong>ACCESSORIES</strong><span>Make it yours ↗</span></a>
+<a href="https://www.triumphmotorcycles.in/clothing-collection" target="_blank" rel="noreferrer"><small>02 / EQUIP</small><strong>CLOTHING</strong><span>Wear the ride ↗</span></a>
+<a href="https://www.triumphmotorcycles.in/owners/total-care" target="_blank" rel="noreferrer"><small>03 / OWNERSHIP</small><strong>OWNERS</strong><span>Care and support ↗</span></a>
+<a href="https://www.triumphmotorcycles.in/for-the-ride" target="_blank" rel="noreferrer"><small>04 / INSPIRATION</small><strong>DISCOVER & RACING</strong><span>Stories from the road ↗</span></a>
+</section>
+<section class="cta">
+<div class="eyebrow">THE NEXT MOVE IS YOURS</div><h2>FEEL THE<br><span>DIFFERENCE.</span></h2><p>Reading about a Triumph is only the beginning. Book a test ride and experience the character, response and feeling for yourself.</p><div class="cta-actions"><a class="button" href="https://www.triumphmotorcycles.in/book-a-test-ride" target="_blank" rel="noreferrer">BOOK A TEST RIDE ↗</a><a class="outline" href="https://www.triumphmotorcycles.in/find-a-dealer" target="_blank" rel="noreferrer">FIND A DEALER ↗</a></div>
+</section>
 </main>
-
-<section class="closing-poster" id="your-triumph">
-  <div class="closing-inner">
-    <div class="closing-kicker">YOUR NEXT CHAPTER STARTS HERE</div>
-    <h2>THE RIDE<br><span>NEVER ENDS.</span></h2>
-    <p class="closing-copy">You have heard the sound. You have explored the machines. Now experience the Triumph that feels like yours.</p>
-    <div class="closing-actions">
-      <a class="closing-primary" href="https://www.triumphmotorcycles.in/book-a-test-ride" target="_blank" rel="noreferrer">BOOK A TEST RIDE ↗</a>
-      <a class="closing-secondary" href="https://www.triumphmotorcycles.in/" target="_blank" rel="noreferrer">EXPLORE THE OFFICIAL RANGE ↗</a>
-    </div>
-    <p class="closing-note">Choose your motorcycle. Visit an authorised Triumph dealer. Take the next step.</p>
-  </div>
-</section>
-
-<footer class="footer"><span>TRIUMPH MOTORCYCLES · CONCEPT EXPERIENCE</span><span>UNOFFICIAL DESIGN CONCEPT · NOT AFFILIATED WITH TRIUMPH MOTORCYCLES</span><a href="#home">BACK TO TOP ↑</a></footer>
-<button class="audio-control" id="audioToggle" type="button" aria-pressed="false">SPATIAL AUDIO · OFF</button>
-
-<audio id="spatialAudio" loop preload="none"><source src="assets/triumph-spatial-audio.mp3" type="audio/mpeg"></audio>
-
+<footer class="footer"><span>TRIUMPH MOTORCYCLES · SAMPLE 2 CONCEPT</span><span>UNOFFICIAL DESIGN CONCEPT · NOT AFFILIATED WITH TRIUMPH MOTORCYCLES</span><a href="#home">BACK TO TOP ↑</a></footer>
 <script>
-(()=>{const audio=document.querySelector('#spatialAudio'),btn=document.querySelector('#audioToggle');if(!audio||!btn)return;btn.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();btn.textContent='SPATIAL AUDIO · ON';btn.setAttribute('aria-pressed','true')}catch{btn.textContent='ADD AUDIO FILE FIRST'}}else{audio.pause();btn.textContent='SPATIAL AUDIO · OFF';btn.setAttribute('aria-pressed','false')}});})();
+(()=>{const video=document.getElementById('heroVideo'),button=document.getElementById('soundToggle');if(!video||!button)return;button.addEventListener('click',()=>{video.muted=!video.muted;button.textContent=video.muted?'SOUND OFF':'SOUND ON';button.setAttribute('aria-pressed',String(!video.muted));if(!video.muted)video.play().catch(()=>{});});})();
 </script>
 </body></html>
