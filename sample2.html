@@ -56,6 +56,46 @@ body{font-size:16px}
 .closing-note{font-size:12px;color:#a9a1a0;margin-top:24px;line-height:1.8}
 @media(max-width:760px){.closing-poster{min-height:580px;padding:82px 7vw}.closing-poster:after{width:70vw;height:70vw;right:-18%;top:10%}.closing-poster h2{font-size:clamp(62px,17vw,94px)}.closing-copy{font-size:16px}.closing-actions{flex-direction:column;align-items:stretch}.closing-actions a{text-align:center}}
 
+
+/* BLUE CODE — DARK EDITION visual direction */
+:root{--red:#238cff;--white:#f3f7ff;--muted:#a9bad1;--line:#8abfff30}
+body{background:#050b16;color:#f3f7ff}
+.topbar{background:linear-gradient(#030916e8,transparent);border-color:#8abfff24}
+.wordmark{color:#f5f9ff;text-shadow:0 0 22px #238cff40}
+.wordmark small{color:#8fa9c9}
+.nav a:hover,.ghost:hover{color:#68b7ff}
+.top-cta{border-color:#69baff88;background:#07172a66}
+.hero{background:radial-gradient(ellipse at 68% 54%,#123c70 0,#0a1b34 32%,#050b16 74%)}
+.hero:after{background:linear-gradient(90deg,#030916ed 0%,#061329b0 34%,transparent 75%),linear-gradient(0deg,#050b16 0%,transparent 38%,#050b1666 100%)}
+.eyebrow,.micro,.section-kicker,.video-status,.closing-kicker{color:#83c8ff}
+.eyebrow:before{background:#238cff}
+.hero h1 em,.section h2 span{color:#9ccfff}
+.hero-copy,.intro-grid p,.exp-card p,.model-band p{color:#c0cfe3}
+.btn,.closing-primary{background:linear-gradient(110deg,#1677e8,#28a8ff);box-shadow:0 10px 35px #0878e955;color:#fff}
+.ghost{border-color:#75bfff;color:#d7eaff}
+.sphere-tip{background:#06152be0;border-color:#65baff55;color:#e3f3ff}
+.sphere-tip b{color:#fff}
+.crosshair{border-color:#83c8ff66}
+.crosshair:before,.crosshair:after{background:#83c8ff88}
+.experience{background:linear-gradient(115deg,#09172a,#050b16 70%);border-color:#5caeff35}
+.experience-cards{background:#4c9ce833}
+.exp-card{background:linear-gradient(145deg,#0b1a30,#07101e)}
+.exp-card small{color:#75bdff}
+.model-band{background:linear-gradient(100deg,#0b1c33,#07101d);border-top:1px solid #65baff2b}
+.audio-control{background:#06152be8;border-color:#65baff77}
+.audio-control:before{background:#36a5ff;box-shadow:0 0 12px #36a5ff}
+.footer{border-color:#5caeff35;color:#9aadc7}
+.closing-poster{background:radial-gradient(ellipse at 76% 50%,#14569b 0%,#0b2443 28%,#050b16 72%)}
+.closing-poster:before{background:linear-gradient(90deg,#030916f5 0%,#061329d9 42%,#06132950 100%),repeating-linear-gradient(115deg,transparent 0 80px,#83c8ff0b 81px 82px)}
+.closing-poster:after{border-color:#83c8ff35;box-shadow:0 0 110px #168cff38,inset 0 0 90px #168cff20}
+.closing-secondary{border-color:#83c8ff99;color:#eaf5ff}
+.closing-copy{color:#c9d9ed}
+.closing-note{color:#9fb4cf}
+.sphere-tip,.audio-control,.top-cta{backdrop-filter:blur(14px)}
+.btn,.top-cta,.closing-actions a{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.btn:hover,.top-cta:hover,.closing-actions a:hover{transform:translateY(-3px);box-shadow:0 14px 38px #168cff66}
+@media(max-width:760px){.hero{background:radial-gradient(ellipse at 65% 48%,#123c70 0,#0a1b34 38%,#050b16 80%)}}
+
 </style>
 </head>
 <body>
@@ -94,7 +134,7 @@ body{font-size:16px}
 (()=>{const canvas=document.querySelector('#sphere'),state=document.querySelector('#sphereState'),video=document.querySelector('#sphereVideo');if(!window.THREE){state.textContent='3D VIEW UNAVAILABLE';return}
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,1100);camera.position.set(0,0,.1);
 const geometry=new THREE.SphereGeometry(500,64,40);geometry.scale(-1,1,1);
-const fallback=document.createElement('canvas');fallback.width=2048;fallback.height=1024;const ctx=fallback.getContext('2d');const grad=ctx.createLinearGradient(0,0,0,1024);grad.addColorStop(0,'#090b10');grad.addColorStop(.45,'#3b171c');grad.addColorStop(1,'#08090c');ctx.fillStyle=grad;ctx.fillRect(0,0,2048,1024);for(let i=0;i<90;i++){ctx.beginPath();ctx.fillStyle='rgba(210,190,190,'+(Math.random()*.045)+')';ctx.arc(Math.random()*2048,Math.random()*1024,Math.random()*180+10,0,Math.PI*2);ctx.fill()}ctx.fillStyle='rgba(210,35,45,.13)';ctx.fillRect(650,390,750,5);const fallbackTexture=new THREE.CanvasTexture(fallback);let material=new THREE.MeshBasicMaterial({map:fallbackTexture});const sphere=new THREE.Mesh(geometry,material);scene.add(sphere);
+const fallback=document.createElement('canvas');fallback.width=2048;fallback.height=1024;const ctx=fallback.getContext('2d');const grad=ctx.createLinearGradient(0,0,0,1024);grad.addColorStop(0,'#090b10');grad.addColorStop(.45,'#3b171c');grad.addColorStop(1,'#08090c');ctx.fillStyle=grad;ctx.fillRect(0,0,2048,1024);for(let i=0;i<90;i++){ctx.beginPath();ctx.fillStyle='rgba(170,210,255,'+(Math.random()*.045)+')';ctx.arc(Math.random()*2048,Math.random()*1024,Math.random()*180+10,0,Math.PI*2);ctx.fill()}ctx.fillStyle='rgba(35,140,255,.18)';ctx.fillRect(650,390,750,5);const fallbackTexture=new THREE.CanvasTexture(fallback);let material=new THREE.MeshBasicMaterial({map:fallbackTexture});const sphere=new THREE.Mesh(geometry,material);scene.add(sphere);
 let lon=0,lat=0,targetLon=0,targetLat=0,down=false,lastX=0,lastY=0,zoom=72;const pointerDown=e=>{down=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture?.(e.pointerId)};const pointerMove=e=>{if(!down)return;targetLon-=(e.clientX-lastX)*.12;targetLat+=(e.clientY-lastY)*.12;targetLat=Math.max(-80,Math.min(80,targetLat));lastX=e.clientX;lastY=e.clientY};const pointerUp=()=>down=false;canvas.addEventListener('pointerdown',pointerDown);canvas.addEventListener('pointermove',pointerMove);canvas.addEventListener('pointerup',pointerUp);canvas.addEventListener('pointercancel',pointerUp);canvas.addEventListener('wheel',e=>{zoom=Math.max(48,Math.min(90,zoom+e.deltaY*.025));camera.fov=zoom;camera.updateProjectionMatrix()},{passive:true});
 video.addEventListener('loadeddata',()=>{const tex=new THREE.VideoTexture(video);tex.colorSpace=THREE.SRGBColorSpace;material.map=tex;material.needsUpdate=true;state.textContent='360° FILM LOADED'});video.addEventListener('error',()=>{state.textContent='ADD 360° FILM TO ASSETS'});video.play().catch(()=>{state.textContent='360° VIEW READY · FILM FILE REQUIRED'});
 function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}addEventListener('resize',resize);
