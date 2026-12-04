@@ -122,7 +122,7 @@
   </div>
  </div>
 </div>
-<audio id="entryMusic" src="assets/Triumph-Reveal-BGM%20(1).mp3" preload="none" loop></audio>
+
 
 <header class="header">\n<a class="brand" href="#home" aria-label="Triumph home"><img class="brand-logo" src="assets/triumph-emblem.webp" alt="Triumph logo"></a>
 <nav class="nav" aria-label="Main navigation"><div class="nav-drop"><a href="#range">MOTORCYCLES⌄</a><div class="nav-menu"><a href="#range">Adventure</a><a href="#range">Classic</a><a href="#range">Roadsters</a><a href="#range">Rocket 3</a><a href="#range">Reviews</a><a href="#offers">Offers</a></div></div><a href="#experience">ACCESSORIES</a><a href="#experience">CLOTHING</a><a href="#owners">OWNERS</a><a href="#discover">DISCOVER</a><a href="#racing">RACING</a><a href="#dealer">DEALER</a></nav><div class="header-tools"><a class="region" href="#dealer">⌖ INDIA</a><a class="header-cta" href="#contact">BOOK NOW ↗</a></div>
@@ -274,7 +274,6 @@
  const intro=document.getElementById('entryIntro');
  const clip=document.getElementById('entryVideo');
  const hero=document.getElementById('heroVideo');
- const music=document.getElementById('entryMusic');
  const start=document.getElementById('entryStart');
  const skip=document.getElementById('entrySkip');
  if(!intro||!clip)return;
@@ -299,10 +298,10 @@
    }
  };
  start.addEventListener('click',()=>{
-   music.volume=.42;
-   music.play().catch(()=>{});
-   playIntro();
-   start.textContent='INTRO PLAYING';
+   clip.muted=false;
+   clip.volume=1;
+   clip.play().catch(()=>{clip.muted=true;start.textContent='▶ TAP TO PLAY SOUND';});
+   start.textContent='SOUND ON · INTRO PLAYING';
  });
  skip.addEventListener('click',enter);
  clip.addEventListener('ended',enter);
