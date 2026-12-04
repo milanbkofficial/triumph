@@ -277,12 +277,13 @@
  const start=document.getElementById('entryStart');
  const skip=document.getElementById('entrySkip');
  if(!intro||!clip)return;
- if(hero){hero.pause();hero.currentTime=0;}
+ document.querySelectorAll('audio').forEach(a=>{a.pause();a.currentTime=0;a.removeAttribute('src');a.load();});
+ if(hero){hero.pause();hero.currentTime=0;hero.muted=true;hero.volume=0;}
  const enter=()=>{
    if(intro.classList.contains('is-leaving'))return;
    intro.classList.add('is-leaving');
    clip.pause();
-   if(hero){hero.currentTime=0;hero.muted=true;hero.play().catch(()=>{});}
+   if(hero){hero.currentTime=0;hero.muted=true;hero.volume=0;hero.play().catch(()=>{});}
    window.setTimeout(()=>intro.remove(),1200);
  };
  const playIntro=()=>{
@@ -298,6 +299,8 @@
    }
  };
  start.addEventListener('click',()=>{
+   document.querySelectorAll('audio').forEach(a=>{a.pause();a.currentTime=0;});
+   if(hero){hero.muted=true;hero.volume=0;}
    clip.muted=false;
    clip.volume=1;
    clip.play().catch(()=>{clip.muted=true;start.textContent='▶ TAP TO PLAY SOUND';});
