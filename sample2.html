@@ -283,18 +283,37 @@
    if(intro.classList.contains('is-leaving'))return;
    intro.classList.add('is-leaving');
    clip.pause();
-   if(hero){hero.currentTime=0;hero.play().catch(()=>{});}
+   if(hero){hero.currentTime=0;hero.muted=true;hero.play().catch(()=>{});}
    window.setTimeout(()=>intro.remove(),1200);
+ };
+ const playIntro=()=>{
+   clip.muted=true;
+   clip.autoplay=true;
+   clip.playsInline=true;
+   const attempt=clip.play();
+   if(attempt&&typeof attempt.catch==='function'){
+     attempt.catch(()=>{
+       start.textContent='▶ TAP TO PLAY INTRO';
+       start.disabled=false;
+     });
+   }
  };
  start.addEventListener('click',()=>{
    music.volume=.42;
    music.play().catch(()=>{});
-   clip.play().catch(()=>{});
-   start.textContent='PLAYING · ENTERING';
+   playIntro();
+   start.textContent='INTRO PLAYING';
  });
  skip.addEventListener('click',enter);
  clip.addEventListener('ended',enter);
- clip.play().catch(()=>{start.textContent='▶ PLAY INTRO';});
+ clip.addEventListener('error',()=>{
+   start.textContent='VIDEO UNAVAILABLE · TAP TO ENTER';
+   start.disabled=false;
+ });
+ clip.addEventListener('loadeddata',()=>{if(clip.paused)playIntro();},{once:true});
+ clip.muted=true;
+ clip.load();
+ playIntro();
 })();
 </script>
 
