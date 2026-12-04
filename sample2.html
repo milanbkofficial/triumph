@@ -39,6 +39,23 @@ body{font-size:16px}
   .hero-foot{gap:10px;flex-wrap:wrap}
 }
 
+
+/* Final purchase-intent poster */
+.closing-poster{position:relative;min-height:620px;overflow:hidden;display:flex;align-items:center;padding:110px 9vw;background:radial-gradient(ellipse at 76% 54%,#641b22 0%,#211014 25%,#090a0c 68%);border-top:1px solid #ffffff26}
+.closing-poster:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07080bf2 0%,#07080bd9 42%,#07080b40 100%),repeating-linear-gradient(115deg,transparent 0 80px,#ffffff08 81px 82px);pointer-events:none}
+.closing-poster:after{content:"";position:absolute;right:8%;top:14%;width:min(42vw,520px);height:min(42vw,520px);border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 100px #c51d2b22,inset 0 0 80px #c51d2b16;pointer-events:none}
+.closing-inner{position:relative;z-index:1;max-width:660px}
+.closing-kicker{font-size:13px;letter-spacing:.28em;color:#e5a0a2}
+.closing-poster h2{font:800 clamp(64px,9vw,126px)/.82 'Barlow Condensed';letter-spacing:-.025em;margin:24px 0}
+.closing-poster h2 span{color:#d9d3cf}
+.closing-copy{font-size:18px;line-height:1.85;color:#d0c9c7;max-width:510px}
+.closing-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:34px}
+.closing-actions a{font-size:14px;padding:18px 22px;letter-spacing:.12em;font-weight:800}
+.closing-primary{background:#d51f2a;color:#fff}
+.closing-secondary{border:1px solid #ffffff80;color:#fff}
+.closing-note{font-size:12px;color:#a9a1a0;margin-top:24px;line-height:1.8}
+@media(max-width:760px){.closing-poster{min-height:580px;padding:82px 7vw}.closing-poster:after{width:70vw;height:70vw;right:-18%;top:10%}.closing-poster h2{font-size:clamp(62px,17vw,94px)}.closing-copy{font-size:16px}.closing-actions{flex-direction:column;align-items:stretch}.closing-actions a{text-align:center}}
+
 </style>
 </head>
 <body>
@@ -54,6 +71,20 @@ body{font-size:16px}
 <div class="experience-cards"><article class="exp-card"><small>01 / VISUAL</small><h3>360° VIDEO SPHERE</h3><p>Drag to explore the full panoramic scene. Works with mouse, touch and mobile movement controls.</p></article><article class="exp-card"><small>02 / SOUND</small><h3>SPATIAL AUDIO</h3><p>A dedicated sound layer for compatible stereo or spatial mixes. Audio starts only when the visitor chooses.</p></article><article class="exp-card"><small>03 / REVEAL</small><h3>CINEMATIC MACHINE</h3><p>Use a high-quality Triumph film to bring the motorcycle reveal into the centre of the experience.</p></article></div></section>
 <section class="model-band" id="range"><div><div class="section-kicker">02 — THE TRIUMPH RANGE</div><h3>FIND YOUR TRIUMPH.</h3></div><div><p>Explore the official motorcycle range, accessories, clothing, ownership support and racing stories.</p><a class="btn" href="https://www.triumphmotorcycles.in/" target="_blank" rel="noreferrer">EXPLORE TRIUMPH INDIA ↗</a></div></section>
 </main>
+
+<section class="closing-poster" id="your-triumph">
+  <div class="closing-inner">
+    <div class="closing-kicker">YOUR NEXT CHAPTER STARTS HERE</div>
+    <h2>THE RIDE<br><span>NEVER ENDS.</span></h2>
+    <p class="closing-copy">You have heard the sound. You have explored the machines. Now experience the Triumph that feels like yours.</p>
+    <div class="closing-actions">
+      <a class="closing-primary" href="https://www.triumphmotorcycles.in/book-a-test-ride" target="_blank" rel="noreferrer">BOOK A TEST RIDE ↗</a>
+      <a class="closing-secondary" href="https://www.triumphmotorcycles.in/" target="_blank" rel="noreferrer">EXPLORE THE OFFICIAL RANGE ↗</a>
+    </div>
+    <p class="closing-note">Choose your motorcycle. Visit an authorised Triumph dealer. Take the next step.</p>
+  </div>
+</section>
+
 <footer class="footer"><span>TRIUMPH MOTORCYCLES · CONCEPT EXPERIENCE</span><span>UNOFFICIAL DESIGN CONCEPT · NOT AFFILIATED WITH TRIUMPH MOTORCYCLES</span><a href="#home">BACK TO TOP ↑</a></footer>
 <button class="audio-control" id="audioToggle" type="button" aria-pressed="false">SPATIAL AUDIO · OFF</button>
 <video id="sphereVideo" playsinline muted loop crossorigin="anonymous" style="display:none"><source src="assets/triumph-360-sphere.mp4" type="video/mp4"></video>
