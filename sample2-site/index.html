@@ -140,6 +140,7 @@
 </head>
 <body>
 
+<audio id="siteBgm" src="../assets/Triumph-Reveal-BGM%20(1).mp3" preload="auto" loop></audio>
 <div class="entry-intro" id="entryIntro" aria-label="Triumph cinematic introduction">
  <video id="entryVideo" autoplay muted playsinline preload="auto" poster="../assets/triumph-tab.jpg">
   <source src="../assets/Introducing-the-NEW-SnapYT.App%20(2).mp4" type="video/mp4">
@@ -224,7 +225,7 @@
 <div><h4>OWNERS & SUPPORT</h4><a href="#owners">Owners</a><a href="#owners">My Triumph App</a><a href="#owners">What3words</a><a href="#owners">Your Triumph</a><a href="#contact">WhatsApp</a><a href="#contact">Contact Us</a><a href="#owners">Legal · CSR Policy</a></div>
 </div><div class="footer-bottom"><span>TRIUMPH MOTORCYCLES · SAMPLE 2 CONCEPT</span><span>UNOFFICIAL DESIGN CONCEPT · NOT AFFILIATED WITH TRIUMPH MOTORCYCLES</span><a href="#home">BACK TO TOP ↑</a></div></footer>
 <script>
-(()=>{const video=document.getElementById('heroVideo'),button=document.getElementById('soundToggle');if(!video||!button)return;button.addEventListener('click',()=>{video.muted=!video.muted;button.textContent=video.muted?'▶ TAP FOR VIDEO SOUND':'■ VIDEO SOUND ON';button.setAttribute('aria-pressed',String(!video.muted));if(!video.muted)video.play().catch(()=>{});});})();
+(()=>{const video=document.getElementById('heroVideo'),button=document.getElementById('soundToggle'),bgm=document.getElementById('siteBgm');if(!button)return;let enabled=false;button.addEventListener('click',()=>{enabled=!enabled;if(bgm){bgm.volume=0.55;if(enabled)bgm.play().catch(()=>{});else bgm.pause();}if(video){video.muted=true;video.play().catch(()=>{});}button.textContent=enabled?'■ SOUND ON · TAP TO MUTE':'▶ TAP FOR SOUND';button.setAttribute('aria-pressed',String(enabled));});})();
 </script>
 
 <script>
@@ -308,46 +309,53 @@
  const hero=document.getElementById('heroVideo');
  const start=document.getElementById('entryStart');
  const skip=document.getElementById('entrySkip');
+ const bgm=document.getElementById('siteBgm');
  if(!intro||!clip)return;
- document.querySelectorAll('audio').forEach(a=>{a.pause();a.currentTime=0;a.removeAttribute('src');a.load();});
- if(hero){hero.pause();hero.currentTime=0;hero.muted=true;hero.volume=0;}
+ let soundEnabled=false;
+ const startMusic=()=>{
+   if(!bgm||!soundEnabled)return;
+   bgm.volume=0.55;
+   bgm.play().catch(()=>{});
+ };
  const enter=()=>{
    if(intro.classList.contains('is-leaving'))return;
    intro.classList.add('is-leaving');
    clip.pause();
-   if(hero){hero.currentTime=0;hero.muted=true;hero.volume=0;hero.play().catch(()=>{});}
+   if(hero){hero.muted=true;hero.volume=0;hero.play().catch(()=>{});}
+   if(soundEnabled)startMusic();
    window.setTimeout(()=>intro.remove(),1200);
  };
  const playIntro=()=>{
    clip.muted=true;
-   clip.autoplay=true;
    clip.playsInline=true;
-   const attempt=clip.play();
-   if(attempt&&typeof attempt.catch==='function'){
-     attempt.catch(()=>{
-       start.textContent='▶ TAP TO PLAY INTRO';
-       start.disabled=false;
-     });
-   }
+   clip.play().catch(()=>{
+     start.textContent='▶ TAP TO PLAY INTRO';
+     start.disabled=false;
+   });
  };
  start.addEventListener('click',()=>{
-   document.querySelectorAll('audio').forEach(a=>{a.pause();a.currentTime=0;});
-   if(hero){hero.muted=true;hero.volume=0;}
+   soundEnabled=true;
    clip.muted=false;
    clip.volume=1;
-   clip.play().catch(()=>{clip.muted=true;start.textContent='▶ TAP TO PLAY SOUND';});
-   start.textContent='SOUND ON · INTRO PLAYING';
+   clip.play().then(()=>{start.textContent='SOUND ON · INTRO PLAYING';}).catch(()=>{
+     clip.muted=true;
+     start.textContent='▶ TAP AGAIN FOR SOUND';
+   });
  });
- skip.addEventListener('click',enter);
+ skip.addEventListener('click',()=>{
+   soundEnabled=true;
+   enter();
+ });
  clip.addEventListener('ended',enter);
  clip.addEventListener('error',()=>{
-   start.textContent='VIDEO UNAVAILABLE · TAP TO ENTER';
+   start.textContent='VIDEO COULD NOT LOAD · TAP TO ENTER';
    start.disabled=false;
  });
  clip.addEventListener('loadeddata',()=>{if(clip.paused)playIntro();},{once:true});
  clip.muted=true;
  clip.load();
  playIntro();
+ window.addEventListener('pageshow',()=>{if(!intro.classList.contains('is-leaving'))playIntro();});
 })();
 </script>
 
