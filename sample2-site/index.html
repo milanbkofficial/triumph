@@ -422,6 +422,63 @@
 })();
 </script>
 
+
+<style>
+/* Sample 2 ride assistant */
+.ride-ai-launch{position:fixed;right:24px;bottom:24px;z-index:80;display:flex;align-items:center;gap:11px;padding:13px 17px;border:1px solid #83caff;background:linear-gradient(110deg,#075cae,#1689df);color:#fff;box-shadow:0 12px 38px #0009,0 0 24px #168cff35;cursor:pointer;font-size:10px;font-weight:900;letter-spacing:.16em}
+.ride-ai-launch .ai-orb{width:25px;height:25px;border:1px solid #c5e6ff;border-radius:50%;display:grid;place-items:center;font-size:13px}
+.ride-ai-panel{position:fixed;right:24px;bottom:84px;z-index:81;width:min(390px,calc(100vw - 28px));height:min(570px,calc(100svh - 120px));display:none;flex-direction:column;background:#061426;border:1px solid #70bfff80;box-shadow:0 24px 90px #000d;overflow:hidden}
+.ride-ai-panel.open{display:flex}
+.ride-ai-head{display:flex;align-items:center;justify-content:space-between;padding:17px 18px;background:linear-gradient(110deg,#0b3155,#07182a);border-bottom:1px solid #8fcaff35}
+.ride-ai-brand{display:flex;align-items:center;gap:11px}.ride-ai-brand .ai-orb{width:34px;height:34px;border:1px solid #8fcaff;border-radius:50%;display:grid;place-items:center;color:#bce2ff;font-size:15px;box-shadow:0 0 18px #168cff35}
+.ride-ai-brand strong{display:block;font-size:11px;letter-spacing:.14em}.ride-ai-brand small{display:block;color:#8fcaff;font-size:9px;letter-spacing:.1em;margin-top:4px}
+.ride-ai-close{border:1px solid #8fcaff50;background:transparent;color:#fff;padding:7px 10px;cursor:pointer}
+.ride-ai-messages{flex:1;overflow:auto;padding:17px;display:flex;flex-direction:column;gap:12px}
+.ride-ai-msg{max-width:90%;padding:12px 13px;font-size:12px;line-height:1.7;color:#d8e8f7;background:#0c2741;border:1px solid #8fcaff24;white-space:pre-wrap}
+.ride-ai-msg.user{align-self:flex-end;background:#0c4c80;border-color:#55adf3;color:#fff}
+.ride-ai-quick{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 13px}
+.ride-ai-quick button{border:1px solid #6abaff65;background:#0a2036;color:#b9ddff;padding:8px 10px;font-size:9px;letter-spacing:.05em;cursor:pointer}
+.ride-ai-form{display:flex;gap:8px;padding:13px;border-top:1px solid #8fcaff30;background:#04101d}
+.ride-ai-form input{min-width:0;flex:1;background:#0a2036;border:1px solid #8fcaff55;color:#fff;padding:12px;font-size:12px;outline:none}
+.ride-ai-form input:focus{border-color:#83caff}.ride-ai-form button{background:#1689df;color:white;border:0;padding:0 15px;font-size:10px;font-weight:900;letter-spacing:.1em;cursor:pointer}
+.ride-ai-note{padding:0 16px 11px;color:#7994ad;font-size:9px;line-height:1.5;background:#04101d}
+@media(max-width:600px){.ride-ai-launch{right:14px;bottom:14px;padding:11px 13px}.ride-ai-panel{right:14px;bottom:72px;width:calc(100vw - 28px);height:min(570px,calc(100svh - 100px))}}
+</style>
+<div class="ride-ai-panel" id="rideAiPanel" role="dialog" aria-label="Triumph ride assistant" aria-modal="false">
+ <div class="ride-ai-head"><div class="ride-ai-brand"><span class="ai-orb">✦</span><div><strong>TRIUMPH RIDE ASSISTANT</strong><small>SHOWROOM GUIDE · DEMO</small></div></div><button class="ride-ai-close" id="rideAiClose" type="button" aria-label="Close assistant">✕</button></div>
+ <div class="ride-ai-messages" id="rideAiMessages" aria-live="polite"><div class="ride-ai-msg">Welcome. I can help you explore the Triumph range, learn about model families, and find the booking or dealer sections. What would you like to know?</div></div>
+ <div class="ride-ai-quick"><button type="button" data-ai-prompt="Help me choose a bike">HELP ME CHOOSE</button><button type="button" data-ai-prompt="Show the 350cc range">350cc RANGE</button><button type="button" data-ai-prompt="How do I book a test ride?">BOOK A TEST RIDE</button></div>
+ <form class="ride-ai-form" id="rideAiForm"><input id="rideAiInput" type="text" maxlength="220" placeholder="Ask about the Triumph range..." autocomplete="off" aria-label="Ask the ride assistant"><button type="submit">SEND ↗</button></form>
+ <div class="ride-ai-note">Demo assistant with prepared showroom information. Live generative AI requires a secure AI service connection.</div>
+</div>
+<button class="ride-ai-launch" id="rideAiLaunch" type="button" aria-expanded="false" aria-controls="rideAiPanel"><span class="ai-orb">✦</span> AI RIDE ASSISTANT</button>
+
+<script>
+(()=>{
+ const panel=document.getElementById('rideAiPanel'),launch=document.getElementById('rideAiLaunch'),close=document.getElementById('rideAiClose'),messages=document.getElementById('rideAiMessages'),form=document.getElementById('rideAiForm'),input=document.getElementById('rideAiInput');
+ if(!panel||!launch||!messages||!form||!input)return;
+ const answers=[
+  {keys:['350','t40','tracker','thruxton','speed 400','scrambler 400'],text:'The 350cc / TR Series section is a good place to start. Open OUR RANGE and choose “350 CC RANGE” to explore the models listed in this concept.',go:'#range'},
+  {keys:['adventure','tiger'],text:'For adventure touring, explore the TIGER family. Open OUR RANGE and choose “TIGER” to view the Tiger 900 and Tiger 1200 models in this concept.',go:'#range'},
+  {keys:['roadster','street triple','speed triple','trident','daytona'],text:'For a road-focused motorcycle, explore ROADSTERS. Open OUR RANGE to see Street Triple, Speed Triple, Trident and Daytona entries.',go:'#range'},
+  {keys:['rocket'],text:'The ROCKET 3 section highlights the Rocket 3 Storm R and GT. Open OUR RANGE and choose ROCKET 3.',go:'#range'},
+  {keys:['classic','bonneville','scrambler'],text:'Explore MODERN CLASSICS for Bonneville, Speed Twin and Scrambler models. Open OUR RANGE to see the catalogue in this concept.',go:'#range'},
+  {keys:['book','test ride','ride'],text:'You can use the BOOK A TEST RIDE section near the bottom of the page. Select the contact section to continue. A real booking needs dealer confirmation.',go:'#contact'},
+  {keys:['dealer','location','showroom','find'],text:'Use the FIND A DEALER section to reach the dealer enquiry area. This concept does not yet have live dealer-location lookup.',go:'#dealer'},
+  {keys:['price','cost','on road','finance','emi'],text:'Prices shown in the model viewer are reference figures and may change by location, model year and availability. Open a model in OUR RANGE and check with an authorised dealer for a current on-road quote.',go:'#range'},
+  {keys:['accessor','clothing','owner','service','support'],text:'The page has dedicated links for ACCESSORIES, CLOTHING and OWNERS support. Scroll to the “Your Ride. Your Story.” area or use the OWNERS section.',go:'#experience'},
+  {keys:['compare','choose','recommend','which bike','help me'],text:'Start with how you plan to ride: Modern Classics for heritage style, Roadsters for road-focused performance, Tiger for adventure touring, or Rocket 3 for a muscle-roadster character. Open OUR RANGE to compare the listed models.',go:'#range'}
+ ];
+ function add(text,who){const el=document.createElement('div');el.className='ride-ai-msg'+(who==='user'?' user':'');el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;}
+ function reply(q){const s=q.toLowerCase();let hit=answers.find(a=>a.keys.some(k=>s.includes(k)));if(!hit)hit={text:'I can help with bike families, the 350cc range, model details, prices, test rides, dealers and ownership support. Try asking “Help me choose a bike” or “How do I book a test ride?”',go:null};add(hit.text,'bot');if(hit.go){const old=messages.querySelector('.ride-ai-action');if(old)old.remove();const a=document.createElement('button');a.type='button';a.className='ride-ai-quick ride-ai-action';a.textContent='OPEN THIS SECTION ↗';a.style.alignSelf='flex-start';a.addEventListener('click',()=>{panel.classList.remove('open');launch.setAttribute('aria-expanded','false');document.querySelector(hit.go)?.scrollIntoView({behavior:'smooth'});});messages.appendChild(a);messages.scrollTop=messages.scrollHeight;}}
+ function send(q){const clean=q.trim();if(!clean)return;add(clean,'user');input.value='';reply(clean);}
+ function toggle(open){panel.classList.toggle('open',open);launch.setAttribute('aria-expanded',String(open));if(open)input.focus();}
+ launch.addEventListener('click',()=>toggle(!panel.classList.contains('open')));close.addEventListener('click',()=>toggle(false));
+ form.addEventListener('submit',e=>{e.preventDefault();send(input.value);});
+ panel.querySelectorAll('[data-ai-prompt]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.aiPrompt)));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))toggle(false);});
+})();
+</script>
 </body></html>
 <style>
 /* User-provided Triumph lockup */
