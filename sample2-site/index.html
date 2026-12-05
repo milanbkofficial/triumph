@@ -117,6 +117,18 @@
 .entry-emblem{filter:none!important;opacity:1!important;background:transparent!important}
 @media(max-width:760px){.brand{min-width:0;gap:8px}.brand-logo{width:36px!important;height:36px!important}.brand-wordmark{font-size:21px}}
 /* Cinematic topic-to-topic transitions */
+/* Premium section-to-section navigation transition */
+.section-wipe{z-index:95!important;inset:0!important;opacity:0!important;transform:translateX(-130%) skewX(-14deg)!important;
+ background:linear-gradient(90deg,transparent 0%,#0b5da522 28%,#168cff55 44%,#e7f6ffcc 50%,#168cff66 56%,#0b5da522 72%,transparent 100%)!important;
+ filter:drop-shadow(0 0 26px #38aaffaa);mix-blend-mode:screen}
+.section-wipe:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,#5bbaff18 50%,transparent 65%);transform:skewX(14deg)}
+.section-wipe:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:#e8f7ff;box-shadow:0 0 18px 5px #62bdff,0 0 70px 18px #168cff88;transform:skewX(14deg)}
+.section-wipe.play{opacity:1!important;animation:sectionWipe .9s cubic-bezier(.18,.72,.22,1) both}
+@keyframes sectionWipe{0%{transform:translateX(-130%) skewX(-14deg);opacity:0}15%{opacity:1}78%{opacity:.9}100%{transform:translateX(130%) skewX(-14deg);opacity:0}}
+.tab-arrive{animation:tabArrive .95s cubic-bezier(.2,.75,.2,1) both}
+@keyframes tabArrive{0%{filter:brightness(1.55) saturate(1.25);transform:translateY(12px)}45%{filter:brightness(1.18) saturate(1.12)}100%{filter:none;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.section-wipe{display:none!important}.tab-arrive{animation:none!important}}
+
 .section-wipe{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0;background:linear-gradient(100deg,transparent 8%,#168cff18 38%,#b9ddff55 50%,#168cff18 62%,transparent 92%);transform:translateX(-120%) skewX(-12deg)}
 .section-wipe.play{opacity:1;animation:sectionWipe .82s cubic-bezier(.22,.75,.25,1) both}
 @keyframes sectionWipe{0%{transform:translateX(-120%) skewX(-12deg);opacity:0}18%{opacity:1}100%{transform:translateX(120%) skewX(-12deg);opacity:0}}
@@ -379,13 +391,21 @@
    },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
    revealTargets.forEach(el=>observer.observe(el));
  }else revealTargets.forEach(el=>el.classList.add('is-visible'));
- document.querySelectorAll('a[href^="#"]').forEach(link=>{
+
+ // A cinematic blue light-sweep whenever a navigation tab changes section.
+ document.querySelectorAll('header a[href^="#"], .hero a[href^="#"], .cta a[href^="#"]').forEach(link=>{
    link.addEventListener('click',()=>{
-     const target=document.querySelector(link.getAttribute('href'));
+     const selector=link.getAttribute('href');
+     if(!selector || selector==='#')return;
+     const target=document.querySelector(selector);
      if(!target)return;
      wipe.classList.remove('play');
      void wipe.offsetWidth;
      wipe.classList.add('play');
+     target.classList.remove('tab-arrive');
+     void target.offsetWidth;
+     target.classList.add('tab-arrive');
+     window.setTimeout(()=>target.classList.remove('tab-arrive'),1050);
    });
  });
 })();
