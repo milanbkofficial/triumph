@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#061426">
-<link rel="icon" type="image/png" href="../assets/triumph-for-the-ride.png?v=2">
-<link rel="apple-touch-icon" href="../assets/triumph-for-the-ride.png?v=2">
+<link rel="icon" type="image/png" href="../assets/triumph-for-the-ride.svg">
+<link rel="apple-touch-icon" href="../assets/triumph-for-the-ride.svg">
 <title>TRIUMPH MOTORCYCLES — Sample 2</title>
 <meta name="description" content="A premium blue-dark Triumph motorcycle showroom concept.">
 
@@ -147,7 +147,7 @@
  </video>
  <div class="entry-copy">
   <div class="entry-kicker">A NEW RIDING EXPERIENCE BEGINS</div>
-  <div class="entry-title-wrap"><img class="entry-emblem" src="../assets/triumph-for-the-ride.png?v=2" alt="Triumph — For the Ride"><div class="entry-title">FEEL THE<br><span>THUNDER.</span></div></div>
+  <div class="entry-title-wrap"><img class="entry-emblem" src="../assets/triumph-for-the-ride.svg" alt="Triumph — For the Ride"><div class="entry-title">FEEL THE<br><span>THUNDER.</span></div></div>
   <div class="entry-sub">TRIUMPH MOTORCYCLES · MIDNIGHT BLUE EDITION</div>
   <div class="entry-actions">
    <button class="entry-start" id="entryStart" type="button">▶ START EXPERIENCE</button>
@@ -157,7 +157,7 @@
 </div>
 
 
-<header class="header">\n<a class="brand" href="#home" aria-label="Triumph home"><img class="brand-logo" src="../assets/triumph-for-the-ride.png?v=2" alt="Triumph — For the Ride"></a>
+<header class="header">\n<a class="brand" href="#home" aria-label="Triumph home"><img class="brand-logo" src="../assets/triumph-for-the-ride.svg" alt="Triumph — For the Ride"></a>
 <nav class="nav" aria-label="Main navigation"><div class="nav-drop"><a href="#range">MOTORCYCLES⌄</a><div class="nav-menu"><a href="#range">Adventure</a><a href="#range">Classic</a><a href="#range">Roadsters</a><a href="#range">Rocket 3</a><a href="#range">Reviews</a><a href="#offers">Offers</a></div></div><a href="#experience">ACCESSORIES</a><a href="#experience">CLOTHING</a><a href="#owners">OWNERS</a><a href="#discover">DISCOVER</a><a href="#racing">RACING</a><a href="#dealer">DEALER</a></nav><div class="header-tools"><a class="region" href="#dealer">⌖ INDIA</a><a class="header-cta" href="#contact">BOOK NOW ↗</a></div>
 </header>
 <main id="home">
@@ -225,7 +225,7 @@
 <div><h4>OWNERS & SUPPORT</h4><a href="#owners">Owners</a><a href="#owners">My Triumph App</a><a href="#owners">What3words</a><a href="#owners">Your Triumph</a><a href="#contact">WhatsApp</a><a href="#contact">Contact Us</a><a href="#owners">Legal · CSR Policy</a></div>
 </div><div class="footer-bottom"><span>TRIUMPH MOTORCYCLES · SAMPLE 2 CONCEPT</span><span>UNOFFICIAL DESIGN CONCEPT · NOT AFFILIATED WITH TRIUMPH MOTORCYCLES</span><a href="#home">BACK TO TOP ↑</a></div></footer>
 <script>
-(()=>{const video=document.getElementById('heroVideo'),button=document.getElementById('soundToggle'),bgm=document.getElementById('siteBgm');if(!button)return;let enabled=false;button.addEventListener('click',()=>{enabled=!enabled;if(bgm){bgm.volume=0.55;if(enabled)bgm.play().catch(()=>{});else bgm.pause();}if(video){video.muted=true;video.play().catch(()=>{});}button.textContent=enabled?'■ SOUND ON · TAP TO MUTE':'▶ TAP FOR SOUND';button.setAttribute('aria-pressed',String(enabled));});})();
+(()=>{const button=document.getElementById('soundToggle');const bgm=document.getElementById('siteBgm');const intro=document.getElementById('entryIntro');const introVideo=document.getElementById('entryVideo');const hero=document.getElementById('heroVideo');if(!button)return;let enabled=false;const apply=()=>{if(bgm){bgm.volume=0.65;if(enabled){const p=bgm.play();if(p&&p.catch)p.catch(()=>{});}else{bgm.pause();}}if(introVideo){introVideo.muted=!enabled;introVideo.volume=1;}if(hero){hero.muted=true;hero.volume=0;const p=hero.play();if(p&&p.catch)p.catch(()=>{});}button.textContent=enabled?'■ SOUND ON · TAP TO MUTE':'▶ TAP FOR SOUND';button.setAttribute('aria-pressed',String(enabled));};button.addEventListener('click',()=>{enabled=!enabled;apply();});window.triumphEnableSound=()=>{enabled=true;apply();};})();
 </script>
 
 <script>
@@ -310,52 +310,45 @@
  const start=document.getElementById('entryStart');
  const skip=document.getElementById('entrySkip');
  const bgm=document.getElementById('siteBgm');
- if(!intro||!clip)return;
- let soundEnabled=false;
+ if(!intro||!clip||!start||!skip)return;
+ let entered=false;
  const startMusic=()=>{
-   if(!bgm||!soundEnabled)return;
-   bgm.volume=0.55;
-   bgm.play().catch(()=>{});
+   if(!bgm)return;
+   bgm.volume=0.65;
+   const p=bgm.play();
+   if(p&&p.catch)p.catch(()=>{});
  };
  const enter=()=>{
-   if(intro.classList.contains('is-leaving'))return;
+   if(entered)return;
+   entered=true;
    intro.classList.add('is-leaving');
    clip.pause();
-   if(hero){hero.muted=true;hero.volume=0;hero.play().catch(()=>{});}
-   if(soundEnabled)startMusic();
-   window.setTimeout(()=>intro.remove(),1200);
- };
- const playIntro=()=>{
-   clip.muted=true;
-   clip.playsInline=true;
-   clip.play().catch(()=>{
-     start.textContent='▶ TAP TO PLAY INTRO';
-     start.disabled=false;
-   });
+   if(hero){hero.muted=true;hero.volume=0;const p=hero.play();if(p&&p.catch)p.catch(()=>{});}
+   window.setTimeout(()=>intro.remove(),1150);
  };
  start.addEventListener('click',()=>{
-   soundEnabled=true;
+   if(window.triumphEnableSound)window.triumphEnableSound();
+   else startMusic();
    clip.muted=false;
    clip.volume=1;
-   clip.play().then(()=>{start.textContent='SOUND ON · INTRO PLAYING';}).catch(()=>{
-     clip.muted=true;
-     start.textContent='▶ TAP AGAIN FOR SOUND';
-   });
+   const p=clip.play();
+   if(p&&p.catch)p.catch(()=>{clip.muted=true;start.textContent='VIDEO STARTED · SOUND ENABLED BY BUTTON';});
+   start.textContent='SOUND ON · INTRO PLAYING';
  });
  skip.addEventListener('click',()=>{
-   soundEnabled=true;
+   if(window.triumphEnableSound)window.triumphEnableSound();
+   else startMusic();
    enter();
  });
  clip.addEventListener('ended',enter);
  clip.addEventListener('error',()=>{
-   start.textContent='VIDEO COULD NOT LOAD · TAP TO ENTER';
-   start.disabled=false;
+   start.textContent='INTRO VIDEO UNAVAILABLE · TAP TO ENTER';
  });
- clip.addEventListener('loadeddata',()=>{if(clip.paused)playIntro();},{once:true});
  clip.muted=true;
+ clip.playsInline=true;
  clip.load();
- playIntro();
- window.addEventListener('pageshow',()=>{if(!intro.classList.contains('is-leaving'))playIntro();});
+ const p=clip.play();
+ if(p&&p.catch)p.catch(()=>{start.textContent='▶ TAP TO PLAY INTRO';});
 })();
 </script>
 
