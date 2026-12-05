@@ -370,17 +370,19 @@
 
 
 <script>
-(()=> {
+(()=>{
+ const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const wipe=document.createElement('div');
  wipe.className='section-wipe';
  wipe.setAttribute('aria-hidden','true');
  document.body.appendChild(wipe);
- document.querySelectorAll('main section, main .promo-strip, main .experience-links, main .discover-grid, main .story-grid').forEach(el=>{
+
+ const revealTargets=[...document.querySelectorAll('main section, main .promo-strip, main .experience-links, main .discover-grid, main .story-grid')];
+ revealTargets.forEach(el=>{
    el.classList.add('topic-reveal');
    if(el.matches('.range,.promo-grid,.experience-links,.discover-grid,.story-grid')) el.classList.add('topic-stagger');
  });
- const revealTargets=[...document.querySelectorAll('.topic-reveal')];
- if('IntersectionObserver' in window){
+ if(!reduceMotion && 'IntersectionObserver' in window){
    const observer=new IntersectionObserver(entries=>{
      entries.forEach(entry=>{
        if(entry.isIntersecting){
@@ -388,26 +390,35 @@
          observer.unobserve(entry.target);
        }
      });
-   },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+   },{threshold:.08,rootMargin:'0px 0px -5% 0px'});
    revealTargets.forEach(el=>observer.observe(el));
  }else revealTargets.forEach(el=>el.classList.add('is-visible'));
 
- // A cinematic blue light-sweep whenever a navigation tab changes section.
- document.querySelectorAll('header a[href^="#"], .hero a[href^="#"], .cta a[href^="#"]').forEach(link=>{
-   link.addEventListener('click',()=>{
-     const selector=link.getAttribute('href');
-     if(!selector || selector==='#')return;
-     const target=document.querySelector(selector);
-     if(!target)return;
-     wipe.classList.remove('play');
-     void wipe.offsetWidth;
-     wipe.classList.add('play');
-     target.classList.remove('tab-arrive');
-     void target.offsetWidth;
-     target.classList.add('tab-arrive');
-     window.setTimeout(()=>target.classList.remove('tab-arrive'),1050);
-   });
- });
+ // Animate every in-page navigation link, not just links inside selected sections.
+ document.addEventListener('click',event=>{
+   const link=event.target.closest('a[href^="#"]');
+   if(!link)return;
+   const selector=link.getAttribute('href');
+   if(!selector || selector==='#')return;
+   let target;
+   try{target=document.querySelector(selector)}catch(e){return}
+   if(!target)return;
+   if(reduceMotion)return;
+
+   // Web Animations API avoids conflicts with existing page CSS.
+   wipe.getAnimations().forEach(animation=>animation.cancel());
+   wipe.animate([
+     {transform:'translate3d(-115%,0,0) skewX(-13deg)',opacity:0},
+     {transform:'translate3d(-12%,0,0) skewX(-13deg)',opacity:1,offset:.28},
+     {transform:'translate3d(115%,0,0) skewX(-13deg)',opacity:0}
+   ],{duration:900,easing:'cubic-bezier(.18,.72,.22,1)'});
+
+   target.animate([
+     {filter:'brightness(1.5) saturate(1.25)',opacity:.82},
+     {filter:'brightness(1.18) saturate(1.1)',opacity:1,offset:.4},
+     {filter:'none',opacity:1}
+   ],{duration:850,easing:'ease-out'});
+ },true);
 })();
 </script>
 
