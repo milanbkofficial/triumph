@@ -140,7 +140,6 @@
 </head>
 <body>
 
-<audio id="siteBgm" src="assets/Triumph-Reveal-BGM%20(1).mp3" preload="auto" loop></audio>
 <div class="entry-intro" id="entryIntro" aria-label="Triumph cinematic introduction">
  <video id="entryVideo" autoplay muted playsinline preload="auto" poster="assets/triumph-tab.jpg">
   <source src="assets/Introducing-the-NEW-SnapYT.App%20(2).mp4" type="video/mp4">
@@ -225,7 +224,7 @@
 <div><h4>OWNERS & SUPPORT</h4><a href="#owners">Owners</a><a href="#owners">My Triumph App</a><a href="#owners">What3words</a><a href="#owners">Your Triumph</a><a href="#contact">WhatsApp</a><a href="#contact">Contact Us</a><a href="#owners">Legal · CSR Policy</a></div>
 </div><div class="footer-bottom"><span>TRIUMPH MOTORCYCLES · SAMPLE 2 CONCEPT</span><span>UNOFFICIAL DESIGN CONCEPT · NOT AFFILIATED WITH TRIUMPH MOTORCYCLES</span><a href="#home">BACK TO TOP ↑</a></div></footer>
 <script>
-(()=>{const button=document.getElementById('soundToggle');const bgm=document.getElementById('siteBgm');const intro=document.getElementById('entryIntro');const introVideo=document.getElementById('entryVideo');const hero=document.getElementById('heroVideo');if(!button)return;let enabled=false;const apply=()=>{if(bgm){bgm.volume=0.65;if(enabled){const p=bgm.play();if(p&&p.catch)p.catch(()=>{});}else{bgm.pause();}}if(introVideo){introVideo.muted=!enabled;introVideo.volume=1;}if(hero){hero.muted=true;hero.volume=0;const p=hero.play();if(p&&p.catch)p.catch(()=>{});}button.textContent=enabled?'■ SOUND ON · TAP TO MUTE':'▶ TAP FOR SOUND';button.setAttribute('aria-pressed',String(enabled));};button.addEventListener('click',()=>{enabled=!enabled;apply();});window.triumphEnableSound=()=>{enabled=true;apply();};})();
+(()=>{const button=document.getElementById('soundToggle');const introVideo=document.getElementById('entryVideo');const hero=document.getElementById('heroVideo');if(!button||!hero)return;let enabled=false;const apply=()=>{hero.muted=!enabled;hero.volume=1;if(enabled){const p=hero.play();if(p&&p.catch)p.catch(()=>{});}if(introVideo)introVideo.muted=true;button.textContent=enabled?'■ VIDEO SOUND ON · TAP TO MUTE':'▶ TAP FOR VIDEO SOUND';button.setAttribute('aria-pressed',String(enabled));};button.addEventListener('click',()=>{enabled=!enabled;apply();});window.triumphEnableSound=()=>{enabled=true;apply();};})();
 </script>
 
 <script>
@@ -309,41 +308,29 @@
  const hero=document.getElementById('heroVideo');
  const start=document.getElementById('entryStart');
  const skip=document.getElementById('entrySkip');
- const bgm=document.getElementById('siteBgm');
  if(!intro||!clip||!start||!skip)return;
  let entered=false;
- const startMusic=()=>{
-   if(!bgm)return;
-   bgm.volume=0.65;
-   const p=bgm.play();
-   if(p&&p.catch)p.catch(()=>{});
- };
  const enter=()=>{
    if(entered)return;
    entered=true;
    intro.classList.add('is-leaving');
    clip.pause();
-   if(hero){hero.muted=true;hero.volume=0;const p=hero.play();if(p&&p.catch)p.catch(()=>{});}
+   if(hero){const p=hero.play();if(p&&p.catch)p.catch(()=>{});}
    window.setTimeout(()=>intro.remove(),1150);
  };
  start.addEventListener('click',()=>{
-   if(window.triumphEnableSound)window.triumphEnableSound();
-   else startMusic();
    clip.muted=false;
    clip.volume=1;
    const p=clip.play();
-   if(p&&p.catch)p.catch(()=>{clip.muted=true;start.textContent='VIDEO STARTED · SOUND ENABLED BY BUTTON';});
-   start.textContent='SOUND ON · INTRO PLAYING';
+   if(p&&p.catch)p.catch(()=>{clip.muted=true;start.textContent='VIDEO STARTED · USE VIDEO SOUND CONTROL';});
+   start.textContent='INTRO VIDEO SOUND ON';
  });
  skip.addEventListener('click',()=>{
    if(window.triumphEnableSound)window.triumphEnableSound();
-   else startMusic();
    enter();
  });
  clip.addEventListener('ended',enter);
- clip.addEventListener('error',()=>{
-   start.textContent='INTRO VIDEO UNAVAILABLE · TAP TO ENTER';
- });
+ clip.addEventListener('error',()=>{start.textContent='INTRO VIDEO UNAVAILABLE · TAP TO ENTER';});
  clip.muted=true;
  clip.playsInline=true;
  clip.load();
