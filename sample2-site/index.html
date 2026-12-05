@@ -288,7 +288,22 @@
   const bikes=catalogue[family]||[];list.innerHTML='';
   bikes.forEach((bike,i)=>{const b=document.createElement('button');b.className='bike-choice'+(i===index?' active':'');b.type='button';b.textContent=bike.n;b.addEventListener('click',()=>showBike(family,i));list.appendChild(b)});
   const b=bikes[index];if(!b)return;
-  const photo='';detail.innerHTML=(photo?'<img class="bike-photo" src="'+photo+'" alt="'+b.n+' official Triumph motorcycle photograph" loading="lazy" referrerpolicy="no-referrer"><p class="bike-photo-caption">Sample motorcycle imagery</p>':'')+'<div class="eyebrow">'+family.toUpperCase()+' / MOTORCYCLE DETAILS</div><h2>'+b.n+'</h2><p>'+b.d+'</p><div class="bike-price">'+b.p+'</div><div class="bike-facts">'+b.facts.map(x=>'<div class="bike-fact"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('')+'</div><p class="bike-note">Specifications and prices shown are a concise reference from publicly available Triumph India information where verified. Equipment, pricing and availability can vary by model year and location. This concept uses original summaries, not a copy of Triumph&#39;s full copyrighted page.</p><div class="bike-actions"><a href="#contact" target="_blank" rel="noreferrer">BOOK A TEST RIDE ↗</a><a href="#contact" target="_blank" rel="noreferrer">FIND A DEALER ↗</a></div>';
+  const imageRules = [
+   [/speed 400|speed t4/i,'https://d1uzk9o9cg136f.cloudfront.net/f/16782548/rc/2023/10/20/14901faf53fad15a272b24cc70da5d41389d8a9f.jpg'],
+   [/scrambler 400/i,'https://media.triumphmotorcycles.co.uk/image/upload/f_auto/q_auto/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/t%20series/scrambler%20400%20x/scrambler-400-x_my24_matt-khaki-green_rhs_1080.jpg?bc=transparent&mw=1200'],
+   [/tracker 400|thruxton 400|bonneville t40/i,'https://asset.autocarindia.com/static/news/images/20261006_064228_51066665.jpg?fm=auto&q=85&w=1200'],
+   [/bonneville|speed twin/i,'https://www.triumphpraha.cz/images/sku/A92EF499-650B-E596-EC89-6A3771048A2E.webp'],
+   [/street triple/i,'https://image.blob.ix.co.za/Variant/32445/1/Triumph-Street-Triple-765-RS-1-1920x1080.png'],
+   [/speed triple/i,'https://cdni.autocarindia.com/utils/imageresizer.ashx?n=http%3A%2F%2Fcms.haymarketindia.net%2Fmodel%2Fuploads%2Fmodelimages%2FTriumph-Speed-Triple-1200-RS-030320211437.jpg'],
+   [/trident/i,'https://storage.googleapis.com/car-inventory-images/bikes/triumph/trident-660/3b081cd5-830f-46f2-982a-df7a8f78da7e.webp'],
+   [/daytona/i,'https://cdni.autocarindia.com/ExtraImages/20240828114525_1_3_.png?q=85&w=1200'],
+   [/tiger 1200/i,'https://media.triumphmotorcycles.co.uk/image/upload/f_auto/q_auto/sitecoremedialibrary/media-library/images/motorcycles/adventure-touring/my22/2022%20tiger%201200/base%20images/rally%20pro/my22-tiger-1200-rally-pro-matt-khaki-promo-955x537.jpg'],
+   [/tiger 900/i,'https://images5.1000ps.net/images_bikekat/2020/37-Triumph/9979-Tiger_900_GT_Pro/008-637109222339854876.jpg'],
+   [/rocket 3/i,'https://media.triumphmotorcycles.co.uk/image/upload/v1745395253/Rocket%203%20R_MY26_Satin%20Baja%20Orange_RHS_t1ip39.png']
+  ];
+  const photoRule=imageRules.find(([pattern])=>pattern.test(b.n));
+  const photo=photoRule?photoRule[1]:'';
+  detail.innerHTML=(photo?'<img class="bike-photo" src="'+photo+'" alt="'+b.n+' official Triumph motorcycle photograph" loading="lazy" referrerpolicy="no-referrer"><p class="bike-photo-caption">Sample motorcycle imagery</p>':'')+'<div class="eyebrow">'+family.toUpperCase()+' / MOTORCYCLE DETAILS</div><h2>'+b.n+'</h2><p>'+b.d+'</p><div class="bike-price">'+b.p+'</div><div class="bike-facts">'+b.facts.map(x=>'<div class="bike-fact"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('')+'</div><p class="bike-note">Specifications and prices shown are a concise reference from publicly available Triumph India information where verified. Equipment, pricing and availability can vary by model year and location. This concept uses original summaries, not a copy of Triumph&#39;s full copyrighted page.</p><div class="bike-actions"><a href="#contact" target="_blank" rel="noreferrer">BOOK A TEST RIDE ↗</a><a href="#contact" target="_blank" rel="noreferrer">FIND A DEALER ↗</a></div>';
   [...list.children].forEach((el,i)=>el.classList.toggle('active',i===index));
  }
  function openFamily(family){modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('bikeModalTitle').textContent=family.toUpperCase()+' / EXPLORE THE RANGE';showBike(family)}
