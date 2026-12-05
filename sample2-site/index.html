@@ -482,14 +482,14 @@
 
 <style id="triumph-spatial-audio-style">
 .spatial-sound-spheres{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;perspective:900px}
-.spatial-sound-spheres .sound-sphere{position:absolute;width:clamp(24px,4vw,58px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(180,225,255,.8);background:radial-gradient(circle at 32% 28%,#fff 0%,#a8dcff 8%,#328bd2 24%,rgba(15,77,137,.22) 58%,transparent 72%);box-shadow:0 0 18px #5cbcff99,0 0 54px #238bdf55,inset 0 0 18px #d5f0ff99;opacity:0;filter:blur(.15px);animation:sphereOrbit var(--duration,8s) ease-in-out infinite;animation-delay:var(--delay,0s)}
+.spatial-sound-spheres .sound-sphere{position:absolute;left:var(--x);top:var(--y);width:clamp(24px,4vw,58px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(180,225,255,.8);background:radial-gradient(circle at 32% 28%,#fff 0%,#a8dcff 8%,#328bd2 24%,rgba(15,77,137,.22) 58%,transparent 72%);box-shadow:0 0 18px #5cbcff99,0 0 54px #238bdf55,inset 0 0 18px #d5f0ff99;opacity:0;filter:blur(.15px);animation:sphereOrbit var(--duration,8s) ease-in-out infinite;animation-delay:var(--delay,0s)}
 .spatial-sound-spheres .sound-sphere:nth-child(1){--x:16%;--y:35%;--duration:7.5s;--delay:-2s}
 .spatial-sound-spheres .sound-sphere:nth-child(2){--x:78%;--y:27%;--duration:9s;--delay:-5s;width:clamp(18px,2.8vw,42px)}
 .spatial-sound-spheres .sound-sphere:nth-child(3){--x:64%;--y:72%;--duration:8.5s;--delay:-3s;width:clamp(14px,2.2vw,34px)}
 .spatial-sound-spheres.is-active .sound-sphere{opacity:.78}
 .spatial-audio-label{position:absolute;z-index:5;left:50%;bottom:13%;transform:translateX(-50%);padding:8px 13px;border:1px solid #9bd5ff66;background:#03101b88;color:#d9efff;font:700 9px/1.2 Manrope,Arial,sans-serif;letter-spacing:.22em;white-space:nowrap;opacity:0;transition:opacity .5s}
 .spatial-sound-spheres.is-active .spatial-audio-label{opacity:.9}
-@keyframes sphereOrbit{0%,100%{transform:translate3d(calc(var(--x) - 50%),calc(var(--y) - 50%),-80px) scale(.72)}25%{transform:translate3d(calc(var(--x) - 50% + 24px),calc(var(--y) - 50% - 18px),80px) scale(1.05)}50%{transform:translate3d(calc(var(--x) - 50% - 18px),calc(var(--y) - 50% + 15px),20px) scale(.86)}75%{transform:translate3d(calc(var(--x) - 50% + 12px),calc(var(--y) - 50% + 20px),-30px) scale(1.12)}}
+@keyframes sphereOrbit{0%,100%{transform:translate3d(-50%,-50%,-80px) scale(.72)}25%{transform:translate3d(calc(-50% + 24px),calc(-50% - 18px),80px) scale(1.05)}50%{transform:translate3d(calc(-50% - 18px),calc(-50% + 15px),20px) scale(.86)}75%{transform:translate3d(calc(-50% + 12px),calc(-50% + 20px),-30px) scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.spatial-sound-spheres .sound-sphere{animation:none}}
 </style>
 <script id="triumph-spatial-audio">
